@@ -1,0 +1,25 @@
+{
+  "profiles": {
+    "smoke": {
+      "contracts": 3,
+      "generated_quotes": 172,
+      "distinct_quotes": 160,
+      "duplicate_quotes": 12,
+      "accepted_distinct_values": 68,
+      "unsupported_distinct_quotes": 92,
+      "distinct_quote_source_verification_rate": 0.425,
+      "generated_quote_acceptance_after_deduplication": 0.3953488372093023
+    },
+    "development": {
+      "contracts": 10,
+      "generated_quotes": 619,
+      "distinct_quotes": 570,
+      "duplicate_quotes": 49,
+      "accepted_distinct_values": 246,
+      "unsupported_distinct_quotes": 324,
+      "distinct_quote_source_verification_rate": 0.43157894736842106,
+      "generated_quote_acceptance_after_deduplication": 0.3974151857835218
+    }
+  },
+  "legacy_metric_note": "evidence_verification_rate is accepted deduplicated values / generated quotes; evidence_rejection_count includes duplicate discards. Use distinct_quote_source_verification_rate for source verification of unique quotes."
+}

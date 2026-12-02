@@ -24,11 +24,11 @@ With actual native API/worker and frontend on 8000/3000, set RUN_LAYOUT_E2E=1 an
 
 Ruff, Mypy (16 app files), pip check and npm production audit passed. Gitleaks v8.30.1 was downloaded from its official release with a verified release checksum: source candidate scan (265 paths at that point) and four-commit history scan found no leaks. Reports contain redacted results. The supplemental source scanner also passed. Re-run scanners after final staging. No scanner guarantees absence of secrets or hostile-PDF exploits.
 
-Alembic upgrade/no-drift ran on PostgreSQL; disposable SQLite also passed downgrade/upgrade. Implementation commit 4257253 passed the remote GitHub Verify workflow (backend and frontend), run 46986147629. No optional OCR/model benchmark is attributed to ordinary CI.
+Alembic upgrade/no-drift ran on PostgreSQL; disposable SQLite also passed downgrade/upgrade. Implementation commit 4257253 passed the remote GitHub Verify workflow (backend and frontend), run 46992839730. No optional OCR/model benchmark is attributed to ordinary CI.
 
 ## Remote browser verification
 
-The existing Browser smoke workflow also completed successfully on implementation commit 4257253: https://github.com/dansonofbass/dockument.ai/actions/runs/46987291054 . It starts actual HTTP API/worker/static frontend in CI. Optional OCR/model assets are absent there; the local 35-test and 16-browser runs separately verify those genuine integrations. See reports/ci-verification.json for returned commit/status provenance.
+The existing Browser smoke workflow also completed successfully on implementation commit bea0772: https://github.com/dansonofbass/dockument.ai/actions/runs/46993204418 . It starts actual HTTP API/worker/static frontend in CI. Optional OCR/model assets are absent there; the local 35-test and 16-browser runs separately verify those genuine integrations. See reports/ci-verification.json for returned commit/status provenance.
 
 ## Public-build regression checks
 
@@ -39,3 +39,5 @@ Validation metrics were also corrected: schema_failure_count now counts only JSO
 ## Hosted version 6 verification
 
 Four production browser checks passed against the actual public Site on desktop/mobile, covering five-route automated accessibility, working client navigation with no missing segment payloads, no upload inputs and zero private API traffic. The corresponding local public-build checks also passed four tests. The full genuine PostgreSQL/model/OCR suite passed 35 tests with six upstream warnings in 111.37 seconds.
+
+The final Docker upload-to-export verification passed again after the static payload fix. Its focused desktop/mobile journeys passed six tests. The reused persistent database exposed a harness assumption: checksum deduplication preserves the original stored filename, so upload journeys now follow the actual registration response document ID instead of assuming the newly selected filename becomes a new row. No stored data was removed to make a test pass.

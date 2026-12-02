@@ -532,3 +532,85 @@ ABILITYINC_06_15_2020-EX-4.25-SERVICES AGREEMENT,Warranty Duration,validation_fa
 ABILITYINC_06_15_2020-EX-4.25-SERVICES AGREEMENT,Insurance,found,False,False,2,2,12.699952199996915,False,True,0.0,0.0
 ABILITYINC_06_15_2020-EX-4.25-SERVICES AGREEMENT,Covenant Not to Sue,found,False,True,2,1,18.698977999971248,False,True,0.0,0.0
 ABILITYINC_06_15_2020-EX-4.25-SERVICES AGREEMENT,Third Party Beneficiary,found,False,False,2,2,11.67824280000059,False,True,0.0,0.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Document Name,found,False,False,2,2,5.141661199973896,True,True,0,0.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Parties,validation_failed,False,True,2,0,10.004410499997903,True,False,0.0,0.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Agreement Date,validation_failed,False,True,2,0,11.133656499965582,True,False,0.0,0.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Effective Date,validation_failed,False,True,2,0,9.324240199988708,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Expiration Date,validation_failed,False,True,2,0,7.993092999968212,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Renewal Term,not_found,False,False,0,0,0.001526899985037744,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Notice Period to Terminate Renewal,validation_failed,False,True,2,0,13.624066399992444,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Governing Law,not_found,False,False,0,0,0.0018174999859184027,True,False,0.0,0.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Most Favored Nation,not_found,False,False,0,0,0.0015362999984063208,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Non-Compete,not_found,False,False,0,0,0.0018158000311814249,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Exclusivity,not_found,False,False,0,0,0.0011909000459127128,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,No-Solicit of Customers,validation_failed,False,True,2,0,11.591338700032793,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Competitive Restriction Exception,not_found,False,False,0,0,0.0015909000067040324,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,No-Solicit of Employees,validation_failed,False,True,2,0,11.751777299970854,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Non-Disparagement,not_found,False,False,0,0,0.0013648999738506973,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Termination for Convenience,found,False,False,2,2,9.975222399982158,False,True,0.0,0.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Rofr/Rofo/Rofn,not_found,False,False,0,0,0.0011128000332973897,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Change of Control,validation_failed,False,True,2,0,9.272439199965447,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Anti-Assignment,not_found,False,False,0,0,0.0011896999785676599,True,False,0.0,0.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Revenue/Profit Sharing,not_found,False,False,0,0,0.0015143000055104494,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Price Restrictions,not_found,False,False,0,0,0.0010718000121414661,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Minimum Commitment,not_found,False,False,0,0,0.04845190001651645,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Volume Restriction,not_found,False,False,0,0,0.0011026000138372183,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,IP Ownership Assignment,not_found,False,False,0,0,0.0012224000529386103,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Joint IP Ownership,not_found,False,False,0,0,0.0010476000024937093,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,License Grant,not_found,False,False,0,0,0.07042820000788197,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Non-Transferable License,not_found,False,False,0,0,0.0011155999964103103,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Affiliate License-Licensor,not_found,False,False,0,0,0.001288499974180013,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Affiliate License-Licensee,not_found,False,False,0,0,0.0010855000000447035,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Unlimited/All-You-Can-Eat-License,validation_failed,False,True,2,0,8.043424899980891,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Irrevocable or Perpetual License,validation_failed,False,True,2,0,7.880888299958315,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Source Code Escrow,not_found,False,False,0,0,0.0014406999689526856,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Post-Termination Services,not_found,False,False,0,0,0.001122899993788451,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Audit Rights,validation_failed,False,True,2,0,6.250478599977214,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Uncapped Liability,found,False,False,2,2,4.629848599957768,False,True,0.0,0.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Cap on Liability,found,False,False,2,2,8.307159599964507,False,True,0.0,0.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Liquidated Damages,not_found,False,False,0,0,0.0013216000515967607,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Warranty Duration,not_found,False,False,0,0,0.0010796000133268535,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Insurance,not_found,False,False,0,0,0.0008885000133886933,False,False,1.0,1.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Covenant Not to Sue,found,False,True,2,1,12.031533900008071,False,True,0.0,0.0
+PACIFICSYSTEMSCONTROLTECHNOLOGYINC_08_24_2000-EX-10.53-SPONSORSHIP AGREEMENT,Third Party Beneficiary,validation_failed,False,True,2,0,7.671218300005421,False,False,1.0,1.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Document Name,not_found,False,False,0,0,0.011662400036584586,True,False,0.0,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Parties,found,False,True,2,1,9.233933300012723,True,True,0.04166666666666667,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Agreement Date,validation_failed,False,True,2,0,7.508719200035557,True,False,0.0,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Effective Date,validation_failed,False,True,2,0,5.771931399998721,True,False,0.0,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Expiration Date,found,False,True,2,1,10.605431700008921,True,True,0.3384615384615385,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Renewal Term,validation_failed,False,True,1,0,6.162732299999334,False,False,1.0,1.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Notice Period to Terminate Renewal,validation_failed,False,True,1,0,8.300936800020281,False,False,1.0,1.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Governing Law,found,False,True,2,1,8.931924499978777,True,True,0.06060606060606061,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Most Favored Nation,not_found,False,False,0,0,0.016117699968162924,False,False,1.0,1.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Non-Compete,found,False,False,2,2,8.357925599964801,False,True,0.0,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Exclusivity,found,False,True,2,1,5.552758599980734,False,True,0.0,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,No-Solicit of Customers,found,False,False,2,2,10.045874000003096,False,True,0.0,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Competitive Restriction Exception,not_found,False,False,0,0,0.013862600026186556,False,False,1.0,1.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,No-Solicit of Employees,found,False,False,2,2,9.834125699999277,False,True,0.0,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Non-Disparagement,validation_failed,False,True,2,0,10.29661620000843,True,False,0.0,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Termination for Convenience,validation_failed,False,True,2,0,8.953365699970163,True,False,0.0,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Rofr/Rofo/Rofn,not_found,False,False,0,0,0.015596700017340481,False,False,1.0,1.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Change of Control,found,False,False,2,2,10.7858459999552,False,True,0.0,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Anti-Assignment,validation_failed,False,True,2,0,10.131931899988558,True,False,0.0,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Revenue/Profit Sharing,not_found,False,False,0,0,0.012167599983513355,False,False,1.0,1.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Price Restrictions,not_found,False,False,0,0,0.009616499999538064,False,False,1.0,1.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Minimum Commitment,found,False,False,2,2,5.96739190001972,False,True,0.0,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Volume Restriction,not_found,False,False,0,0,0.010750999965239316,False,False,1.0,1.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,IP Ownership Assignment,validation_failed,False,True,2,0,9.448161200038157,True,False,0.0,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Joint IP Ownership,found,False,False,2,2,9.686395399970934,False,True,0.0,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,License Grant,found,False,True,2,1,9.406853499996942,True,True,0.7422364217252396,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Non-Transferable License,found,False,True,2,1,12.31272159999935,False,True,0.0,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Affiliate License-Licensor,found,False,True,2,1,11.382675900007598,False,True,0.0,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Affiliate License-Licensee,found,False,False,2,2,11.484673500002827,False,True,0.0,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Unlimited/All-You-Can-Eat-License,found,False,True,2,1,10.451956500008237,False,True,0.0,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Irrevocable or Perpetual License,found,False,True,2,1,11.414534999988973,False,True,0.0,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Source Code Escrow,found,False,True,2,1,11.019500700000208,False,True,0.0,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Post-Termination Services,validation_failed,False,True,2,0,9.871686300029978,True,False,0.0,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Audit Rights,validation_failed,False,True,2,0,8.835475099971518,False,False,1.0,1.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Uncapped Liability,found,False,True,2,1,3.841681999969296,False,True,0.0,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Cap on Liability,found,False,True,2,1,8.526611700013746,False,True,0.0,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Liquidated Damages,validation_failed,False,True,2,0,10.037064000032842,False,False,1.0,1.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Warranty Duration,not_found,False,False,0,0,0.012101100001018494,False,False,1.0,1.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Insurance,not_found,False,False,0,0,0.006687399989459664,False,False,1.0,1.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Covenant Not to Sue,found,False,False,2,2,13.42636310000671,False,True,0.0,0.0
+PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2,Third Party Beneficiary,validation_failed,False,True,1,0,17.70673670002725,False,False,1.0,1.0

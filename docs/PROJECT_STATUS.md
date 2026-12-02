@@ -5,7 +5,7 @@
 ## Verified checklist
 
 - [x] Local-first modular monolith, free local inference, default loopback binding, original branding/dark palette, self-hosted Ubuntu and Ubuntu Mono.
-- [x] Public GitHub: https://github.com/dansonofbass/dockument.ai ; existing history and identity preserved. Implementation commit 4257253 passed both remote Verify jobs: https://github.com/dansonofbass/dockument.ai/actions/runs/46986147629 . Documentation-only follow-ups are recorded separately.
+- [x] Public GitHub: https://github.com/dansonofbass/dockument.ai ; existing history and identity preserved. Implementation commit bea0772 passed both remote Verify jobs: https://github.com/dansonofbass/dockument.ai/actions/runs/46992839730 . Documentation-only follow-ups are recorded separately.
 - [x] Public synthetic demo: https://dockument-ai-contracts.elegantninja256.chatgpt.site . Live upload and inference are disabled in the hosted build. Publication provenance is recorded in `reports/site-publication.json`; an external browser received landing 200, found the real GitHub link and zero upload inputs on the hosted documents page. Earlier execution-environment 403 probes are historical.
 - [x] All 510 original CUAD PDFs acquired and hash-verified; 510/510 annotation titles mapped, no missing/ambiguous/low-coverage records. One explicit Harpoon filename alias. Official 408/102 split preserved. One duplicate text pair remains entirely within training. Manifests are public; PDFs/text/weights are ignored.
 - [x] Native pypdf, real Docling ONNX layout and real Tesseract English OCR on native, scanned and mixed two-page synthetic PDFs. Nine parser comparisons, real page dimensions, offsets, block geometry and table representation. OCR of arbitrary real scanned contracts and complex tables is not established by these fixtures.
@@ -32,7 +32,7 @@
 
 - [ ] Complete remaining 25/50 Qwen runs and full official model test where practical; preserve checkpoints and disclose every incomplete profile. The completed ten-contract run has presence F1 0.446541, positive exact match 0 and 162 validation failures; quality remains experimental.
 - [x] Conservative date normalization with tests: one valid English/ISO date becomes ISO; ambiguous/multiple dates stay unchanged. Entity alias normalization remains unimplemented.
-- [ ] Establish reliable category-specific extraction beyond evidence-backed excerpts. The deterministic baseline supports 11/41; the model path attempts 41/41 experimentally and still fails schema/semantic checks.
+- [ ] Establish reliable category-specific extraction beyond evidence-backed excerpts. The deterministic baseline supports 11/41; the model path attempts 41/41 experimentally and still rejects unsupported evidence and has weak semantic/span quality.
 - [ ] Broad original scanned contracts, complex tables, rotated pages and hostile-file memory isolation. Current parser deadlines do not enforce an OS memory ceiling.
 - [ ] Multi-user authentication/authorization, tenant isolation, distributed storage and hardened public API deployment. These are outside the supported local single-user boundary.
 
@@ -40,7 +40,7 @@ A lack of broad model quality is a correctness limitation, not permission to inv
 
 ## Remote browser verification
 
-The existing Browser smoke workflow also completed successfully on implementation commit 4257253: https://github.com/dansonofbass/dockument.ai/actions/runs/46987291054 . It starts actual HTTP API/worker/static frontend in CI. Optional OCR/model assets are absent there; the local 35-test and 16-browser runs separately verify those genuine integrations. See reports/ci-verification.json for returned commit/status provenance.
+The existing Browser smoke workflow also completed successfully on implementation commit bea0772: https://github.com/dansonofbass/dockument.ai/actions/runs/46993204418 . It starts actual HTTP API/worker/static frontend in CI. Optional OCR/model assets are absent there; the local 35-test and 16-browser runs separately verify those genuine integrations. See reports/ci-verification.json for returned commit/status provenance.
 
 ## Hosted version 6 verification
 

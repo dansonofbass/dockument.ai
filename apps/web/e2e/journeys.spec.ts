@@ -30,10 +30,13 @@ test("landing, sample evidence and export", async ({ page }, testInfo) => {
 });
 test("upload, process, review and export", async ({ page }) => {
   await page.goto("/documents");
+  const registration = page.waitForResponse(response => response.request().method() === "POST" && response.url().endsWith("/api/v1/documents"));
   await page
     .locator("input[type=file]")
     .setInputFiles(path.resolve("public/samples/contract.pdf"));
-  const link = page.getByRole("link", { name: "contract.pdf", exact: true });
+  const uploaded = await (await registration).json();
+  // Checksum deduplication preserves the first stored filename; follow the actual document ID.
+  const link = page.locator(`a[href="/documents/review?id=${uploaded.id}"]`);
   await expect(link).toBeVisible();
   await link.click();
   await page.waitForURL("**/documents/review?id=*");

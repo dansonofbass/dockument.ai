@@ -4,7 +4,7 @@
 
 ## 1. Actual source repository
 
-https://github.com/dansonofbass/dockument.ai — public repository created with explicit user authorization. Existing Git history/identity preserved. Implementation commit 4257253 passed both GitHub Actions Verify jobs: https://github.com/dansonofbass/dockument.ai/actions/runs/46986147629 . Documentation-only follow-ups do not change that tested source result.
+https://github.com/dansonofbass/dockument.ai — public repository created with explicit user authorization. Existing Git history/identity preserved. Implementation commit bea0772 passed both GitHub Actions Verify jobs: https://github.com/dansonofbass/dockument.ai/actions/runs/46992839730 . Documentation-only follow-ups do not change that tested source result.
 
 ## 2. Public demo
 
@@ -28,18 +28,17 @@ Measured host: Windows 11, Intel Core Ultra 5 135U, 15.43 GiB total RAM, CPU inf
 
 ## 7. Actual CUAD evaluation
 
-| Run | Contracts completed/requested | Complete | Presence precision | Recall | F1 | Positive token F1 |
+| Run | Contracts | Complete | Presence precision | Recall | F1 | Positive token F1 |
 | --- | --- | --- | --- | --- | --- | --- |
-| baseline-development-structure | 10/10 | True | 0.789474 | 0.103448 | 0.182927 | 0.053132 |
-| baseline-extended-structure | 25/25 | True | 0.879310 | 0.154545 | 0.262887 | 0.074195 |
-| baseline-full-test-structure | 102/102 | True | 0.889796 | 0.175241 | 0.292814 | 0.076319 |
-| baseline-heldout-structure | 50/50 | True | 0.918699 | 0.189597 | 0.314325 | 0.086079 |
-| baseline-smoke-structure | 3/3 | True | 0.500000 | 0.069767 | 0.122449 | 0.033567 |
-| ollama-development-structure | 10/10 | True | 0.410405 | 0.489655 | 0.446541 | 0.135656 |
-| ollama-extended-structure | 10/25 | False | 0.410405 | 0.489655 | 0.446541 | 0.135656 |
-| ollama-smoke-structure | 3/3 | True | 0.433962 | 0.534884 | 0.479167 | 0.113673 |
+| baseline-development-structure | 10 | True | 0.789474 | 0.103448 | 0.182927 | 0.053132 |
+| baseline-extended-structure | 25 | True | 0.879310 | 0.154545 | 0.262887 | 0.074195 |
+| baseline-full-test-structure | 102 | True | 0.889796 | 0.175241 | 0.292814 | 0.076319 |
+| baseline-heldout-structure | 50 | True | 0.918699 | 0.189597 | 0.314325 | 0.086079 |
+| baseline-smoke-structure | 3 | True | 0.500000 | 0.069767 | 0.122449 | 0.033567 |
+| ollama-development-structure | 10 | True | 0.410405 | 0.489655 | 0.446541 | 0.135656 |
+| ollama-smoke-structure | 3 | True | 0.433962 | 0.534884 | 0.479167 | 0.113673 |
 
-Scores are custom symmetric span/presence metrics, not the official CUAD scorer. Baseline includes unsupported categories in the denominator. Its full official held-out run has 27 false positives, 1,026 false negatives and 218 true positives; positive exact match 0.015273. Qwen smoke has positive exact match 0, 43 evidence-validation failures and valid-raw-quote source verification rate 0.395349. Source existence does not prove category correctness. The Qwen development row is a completed 10-contract benchmark. The extended row remains partial and must never be called a completed 25-contract benchmark. All configurations and per-category CSVs are saved; raw contract text/checkpoints are ignored.
+Scores are custom symmetric span/presence metrics, not the official CUAD scorer. Baseline includes unsupported categories in the denominator. Its full official held-out run has 27 false positives, 1,026 false negatives and 218 true positives; positive exact match 0.015273. Qwen smoke has positive exact match 0, 43 evidence-validation failures and valid-raw-quote source verification rate 0.395349. Source existence does not prove category correctness. The Qwen development row is a completed 10-contract benchmark. The extended 25-contract run remains partial; inspect its live summary for progress and do not call it complete. All configurations and per-category CSVs are saved; raw contract text/checkpoints are ignored.
 
 Fixed/structure × keyword/semantic/hybrid retrieval was genuinely compared on three training-derived validation contracts. Best observed Recall@3 was structure+semantic 0.424359; keyword structure 0.354293. Default retrieval remains keyword pending broader evidence. Evidence replay ablation reduced model false positives from 55 to 30 but lowered presence F1. No held-out labels enter inference, examples or retrieval hints. CUAD scoring uses official text, not OCR text.
 
@@ -91,7 +90,7 @@ Complete the Phase 1 ledger and review results with the user first. Keep forms/i
 
 ## Remote browser verification
 
-The existing Browser smoke workflow also completed successfully on implementation commit 4257253: https://github.com/dansonofbass/dockument.ai/actions/runs/46987291054 . It starts actual HTTP API/worker/static frontend in CI. Optional OCR/model assets are absent there; the local 35-test and 16-browser runs separately verify those genuine integrations. See reports/ci-verification.json for returned commit/status provenance.
+The existing Browser smoke workflow also completed successfully on implementation commit bea0772: https://github.com/dansonofbass/dockument.ai/actions/runs/46993204418 . It starts actual HTTP API/worker/static frontend in CI. Optional OCR/model assets are absent there; the local 35-test and 16-browser runs separately verify those genuine integrations. See reports/ci-verification.json for returned commit/status provenance.
 
 ## Checkpoint reuse and active evaluation
 
@@ -101,8 +100,10 @@ Date canonicalization of the final baseline against mechanically transformed CUA
 
 Seven of the 510 aligned original PDFs exceed the API's retained 100-page limit (corpus range 1–154 pages). Dataset alignment and official-text evaluation are separate from API upload acceptance.
 
-The final model JSON/schema failure count is zero; its 162 failed categories are evidence failures, with 373 raw quote rejections in total. Earlier archived reports used a conflated schema_failure_count field. Current reports separate the causes; raw scores were unchanged by re-scoring.
+The final model JSON/schema failure count is zero; its 162 failed categories are evidence failures, with 373 discarded generated quotes, including duplicate discards in total. Earlier archived reports used a conflated schema_failure_count field. Current reports separate the causes; raw scores were unchanged by re-scoring.
 
 ## Hosted version 6 verification
 
 Four production browser checks passed against the actual public Site on desktop/mobile, covering five-route automated accessibility, working client navigation with no missing segment payloads, no upload inputs and zero private API traffic. The corresponding local public-build checks also passed four tests. The full genuine PostgreSQL/model/OCR suite passed 35 tests with six upstream warnings in 111.37 seconds.
+
+Evidence accounting audit: ten contracts generated 619 quotes (570 distinct), accepted 246 distinct values, discarded 49 duplicates and 324 unsupported distinct quotes. Pure distinct-quote verification was 0.431579; the legacy displayed acceptance rate 0.397415 includes duplicate discards in its denominator. See reports/evidence-accounting.json and evaluation/scripts/evidence_accounting.py.

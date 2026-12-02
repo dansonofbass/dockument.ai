@@ -36,7 +36,7 @@ Qwen2.5:0.5b Q4_K_M on Ollama 0.40.19 CPU, about 398 MB downloaded, Apache-2.0. 
 
 ## 9. Why not fine-tune immediately?
 
-A weak baseline and unverified serving stack are not a stable foundation for training. Establish retrieval and extraction error attribution first.
+The serving stack is verified, but weak legal/span results are not a stable foundation for fine-tuning. Establish retrieval and extraction error attribution first.
 
 ## 10. Why structured output?
 
@@ -192,7 +192,7 @@ Real failures included empty quotes from an optional schema field, truncated mod
 
 ## 48. What tests are real?
 
-The latest full real stack test passed 33 tests with six dependency warnings. PostgreSQL, local model, real scans/mixed conversion and worker tests are genuine. Checkpoint orchestration and browser error-state tests use controlled inputs and are labeled accordingly.
+The latest full real stack test passed 35 tests with six dependency warnings. PostgreSQL, local model, real scans/mixed conversion and worker tests are genuine. Checkpoint orchestration and browser error-state tests use controlled inputs and are labeled accordingly.
 
 ## 49. What does the public sample prove?
 
@@ -204,11 +204,11 @@ Reliable category-specific legal extraction remains the hardest gap: all 41 cate
 
 ## Project explanation: 30 seconds
 
-dockument.ai turns contract PDFs into reviewable category records while keeping the source quote and page. The working local flow uses FastAPI, a durable worker, native parsing and deterministic extraction. Humans can correct results without overwriting machine output. A small CPU model smoke passed; OCR and real PostgreSQL acceptance remain unfinished.
+dockument.ai turns contract PDFs into reviewable category records while keeping the source quote and page. The working local flow uses FastAPI, a durable worker, native parsing and deterministic extraction. Humans can correct results without overwriting machine output. Real native/scanned OCR, PostgreSQL/Docker and three-/ten-contract Qwen runs passed execution checks. Model legal/span quality remains experimental.
 
 ## Two-minute explanation
 
-Start with the trust problem: a value without source context is difficult to review. Explain PDF validation, the canonical page model, bounded retrieval and evidence verification. Describe immutable results and separate review history. Finish with the actual poor baseline scores and the next required genuine model/OCR experiments. Do not imply the 41-category registry proves all-category extraction quality.
+Start with the trust problem: a value without source context is difficult to review. Explain PDF validation, the canonical page model, bounded retrieval and evidence verification. Describe immutable results and separate review history. Finish with measured baseline/model scores, actual evidence rejection, and the remaining 25-/50-contract model experiments. Do not imply the 41-category registry proves all-category extraction quality.
 
 ## Five-minute architecture walkthrough
 
@@ -226,10 +226,10 @@ Ask about document volume, privacy, acceptable latency and tenant boundaries. Es
 
 - Implemented a local PDF upload-to-review-to-export workflow using FastAPI, SQLAlchemy and a separate durable worker.
 - Built source-indexed quotation verification and append-only review history with JSON and sanitized CSV exports.
-- Integrated the official CUAD v1 taxonomy and training/test archive and measured a disclosed three-document validation baseline.
+- Integrated the official CUAD v1 taxonomy and training/test archive and evaluated the full 102-contract official test baseline and disclosed three-/ten-contract local-model validation profiles.
 
-Do not claim production accuracy, labeled labeled model benchmarks, OCR acceptance or successful public deployment without corresponding evidence.
+State the actual subset and fixture scope: full baseline test, small labeled model validation, synthetic OCR and hosted sample are verified. Do not claim production legal accuracy, full model test or broad scanned-contract accuracy.
 
 ## Study order
 
-schemas.py → parsing.py → retrieval.py → extraction.py → workers.py → db.py → main.py → review.tsx → evaluation/scripts/run.py. Then read security, known limitations, ADRs and the actual saved reports.
+schemas.py → parsing.py → retrieval.py → extraction.py → workers.py → db.py → main.py → review.tsx → evaluation/scripts/resumable.py. Then read security, known limitations, ADRs and the actual saved reports.
