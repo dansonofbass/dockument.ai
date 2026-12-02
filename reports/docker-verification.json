@@ -1,0 +1,13 @@
+{
+  "database": "PostgreSQL 17.7 in Docker",
+  "frontend_status": 200,
+  "readiness": {
+    "database": true,
+    "ollama_model": true
+  },
+  "job_state": "completed",
+  "results": 41,
+  "review_status": "edited",
+  "json_export_status": 200,
+  "document_id": "bc9a58e2-b972-4a9f-997e-68c7cf746673"
+}

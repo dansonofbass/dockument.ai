@@ -1,15 +1,17 @@
-# Database and transactions
+# Database and workers
 
-documents holds metadata and a canonical JSON projection. processing_jobs holds configuration, lease, retry state and a unique cache key. extraction_results records category outputs by job; human_reviews is append-only. Foreign keys cascade deletion. Structured JSON avoids unused entity fragmentation in this initial implementation; page and evidence normalization into separate tables remains future work. Worker completion and results commit together. UUID lease fencing prevents revoked workers from committing.
+`apps/api/app/db.py` defines document metadata/canonical JSON, durable processing jobs, immutable extraction result rows and append-only human review rows. Alembic manages schema revision 0001. PostgreSQL is the primary shared-worker path; SQLite is a convenient single-user development fallback. JSON stores nested canonical/evidence structures, so this is not a fully relational table per page/value/span design.
 
-## Implementation
+Jobs use compare-and-set claims, UUID lease fencing, heartbeat, bounded retry and cancellation. Result insertion and completed state commit in one transaction. A stale worker cannot commit after its token is revoked. File deletion and database deletion use controlled generated paths; tests exercise cleanup and cascade behavior.
 
-`apps/api/app/db.py`
+## Actual verification
 
-## Reproduce and verify
+PostgreSQL 17.7 ran through Docker Desktop. Migrations upgraded successfully and Alembic reported no drift. The actual PostgreSQL + local model + Docling test suite passed 28 tests (four dependency deprecation warnings). Tests are destructive: use a separate `dockument_test` database, never a user's data database.
 
-Apply Alembic revision 0001. Test cancellation, stale recovery, duplicate requests and cascade deletion. PostgreSQL concurrent-worker tests remain required.
+`scripts/verify_postgres_recovery.py` used a separate `dockument_recovery_test` database. A real child claimed a job then exited with code 7. Its lease was deliberately aged rather than waiting five minutes. Four concurrent claim attempts produced exactly one new lease, attempts=2; cancellation and fencing were checked. See `reports/postgres-recovery.json`.
 
-## Trade-off and next decision
+`scripts/verify_compose.py` exercised actual HTTP upload, a separate container worker, 41 baseline result rows, human edit and JSON export with PostgreSQL. See `reports/docker-verification.json`. An initial named-volume ownership defect caused upload failure; the image now creates/chowns the files directory before switching to its non-root user.
 
-Read the related ADR and `docs/PROJECT_STATUS.md` before changing supported behavior. Adapter existence is separate from verified runtime compatibility. Changes to parsing, schema, prompts or extraction require cache-version changes and a new saved evaluation run.
+## Trade-offs and growth
+
+A database queue keeps deployment small and transactions simple. Redis/Celery add another service and are unnecessary before measured contention. PostgreSQL provides shared persistence but does not make local filesystem storage multi-host safe. Move to object storage, migrations for queryable nested entities, separate worker pools and tenant authorization only when needed. Recovery tests validate consistency, not exactly-once external side effects.

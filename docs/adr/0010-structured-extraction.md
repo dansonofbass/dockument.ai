@@ -1,43 +1,19 @@
-# ADR 0010: Quote-only local model output validated with Pydantic
+# ADR 0010: Schema-constrained evidence candidates
 
-Status: accepted for the initial implementation; unverified integrations remain conditional.
+Status: accepted and verified within the disclosed local scope, 2026-12-03.
 
-## Context and problem
+## Decision and evidence
 
-The downstream API needs consistent types.
+Official CUAD definitions drive 41 category-specific requests over bounded retrieved context. Pydantic validates JSON, then source verification accepts only real quotes. Baseline explicitly supports 11 categories; Ollama is experimental for all 41. Date normalization accepts one unambiguous English/ISO date; source text and human corrections remain separate.
 
-## Options considered
+## Alternatives and trade-offs
 
-Quote-only local model output validated with Pydantic; Free-form text / huge all-category prompt.
+One giant prompt risks lost fields and unbounded output. Two short excerpts improve bounded execution but miss full legal clauses. Invalid category JSON becomes validation_failed rather than erasing all document results. No model confidence percentages are used.
 
-## Decision and rationale
+## Implementation and verification
 
-Quote-only local model output validated with Pydantic. Limits output complexity and rejects malformed responses.
+`apps/api/app/extraction.py; apps/api/app/normalization.py; apps/api/app/schemas.py`. Follow docs/TESTING.md and the linked reports. Real OCR/model tests are opt-in and use local dependencies; ordinary CI cannot prove their runtime behavior.
 
-## Advantages
+## Operational consequences
 
-Limits output complexity and rejects malformed responses.
-
-## Disadvantages
-
-Valid JSON and source presence do not prove semantic correctness.
-
-## Cost implications
-
-No mandatory paid service is introduced. Local hardware, storage and electricity still have costs.
-
-## Performance implications
-
-Do not assume a speedup without measurement. See the saved smoke run and current limitations; unsupported comparisons have no reported numbers.
-
-## Security implications
-
-Keep processing bound to localhost, treat document text as untrusted and preserve the explicit single-user boundary. No automatic remote fallback.
-
-## Revisit when
-
-A real acceptance test fails, measured quality is insufficient, resource usage exceeds host capacity or multi-user deployment is required. Update this record with measured evidence rather than replacing limitations with claims.
-
-## Implementation
-
-`apps/api/app/providers.py`. See `docs/PROJECT_STATUS.md` for verified behavior and `docs/TESTING.md` for reproduction.
+No mandatory paid service. Models and documents remain local, ignored by Git. CPU/RAM limits and parser deadlines constrain concurrency. Revisit after a broader measured failure or a requirement for multi-user/distributed operation; preserve evidence and change configuration hashes when behavior changes.

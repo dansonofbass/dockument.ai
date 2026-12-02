@@ -7,16 +7,19 @@ export default function PdfViewer({
   url,
   page,
   zoom,
+  highlight,
 }: {
   url: string;
   page: number;
   zoom: number;
+  highlight?: { box: number[]; origin: string } | null;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const host = useRef<HTMLDivElement>(null);
   const [error, setError] = useState("");
   const [ready, setReady] = useState(false);
   const [width, setWidth] = useState(600);
+  const [view, setView] = useState({ width: 0, scale: 1, naturalHeight: 0 });
   useEffect(() => {
     const element = host.current;
     if (!element) return;
@@ -30,12 +33,12 @@ export default function PdfViewer({
     let disposed = false;
     let loading: PDFDocumentLoadingTask | undefined;
     let render: RenderTask | undefined;
-    setReady(false);
-    setError("");
     async function draw() {
       try {
         const pdfjs = await import("pdfjs-dist");
         if (disposed) return;
+        setReady(false);
+        setError("");
         pdfjs.GlobalWorkerOptions.workerSrc = "/pdfjs/pdf.worker.min.mjs";
         loading = pdfjs.getDocument({
           url,
@@ -50,6 +53,11 @@ export default function PdfViewer({
         const scale =
           Math.max(0.1, (width - 24) / natural.width) * (zoom / 100);
         const viewport = source.getViewport({ scale });
+        setView({
+          width: viewport.width,
+          scale,
+          naturalHeight: natural.height,
+        });
         const element = canvas.current;
         const ratio = Math.min(window.devicePixelRatio || 1, 2);
         element.width = Math.floor(viewport.width * ratio);
@@ -83,11 +91,41 @@ export default function PdfViewer({
       ) : (
         <>
           {!ready && <p className="caption">Rendering original PDF…</p>}
-          <canvas
-            ref={canvas}
-            aria-label={`Original PDF page ${page}`}
-            data-rendered={ready ? "true" : "false"}
-          />
+          <div
+            style={{
+              position: "relative",
+              width: view.width || "auto",
+              margin: "auto",
+            }}
+          >
+            <canvas
+              ref={canvas}
+              aria-label={`Original PDF page ${page}`}
+              data-rendered={ready ? "true" : "false"}
+            />
+            {ready && highlight && (
+              <div
+                aria-label="Verified source block highlight"
+                style={{
+                  position: "absolute",
+                  pointerEvents: "none",
+                  border: "2px solid #F05454",
+                  background: "#F0545426",
+                  left: highlight.box[0] * view.scale,
+                  top:
+                    (highlight.origin === "BOTTOMLEFT"
+                      ? view.naturalHeight -
+                        Math.max(highlight.box[1], highlight.box[3])
+                      : Math.min(highlight.box[1], highlight.box[3])) *
+                    view.scale,
+                  width:
+                    Math.abs(highlight.box[2] - highlight.box[0]) * view.scale,
+                  height:
+                    Math.abs(highlight.box[3] - highlight.box[1]) * view.scale,
+                }}
+              />
+            )}
+          </div>
         </>
       )}
       <a className="text-link" href={url} target="_blank" rel="noreferrer">

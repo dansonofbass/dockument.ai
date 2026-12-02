@@ -52,3 +52,20 @@ Added model digest to new job cache configuration and verified it before worker 
 ## Labeled local-model experiment did not complete
 
 Attempted the same three CUAD validation contracts with the CPU model. On the first contract, a response exhausted the 600-token output budget and produced incomplete JSON. No completed-document metrics were generated. Added a regression test and category-level validation_failed handling so malformed output does not erase the rest of a document run. Network/model availability failures still fail the job and use durable retries. See reports/errors/local-model-cuad-attempt.json.
+
+
+## Phase 1 completion pass — actual new evidence
+
+User explicitly authorized public GitHub creation/push. Created dansonofbass/dockument.ai, preserved history and identity and pushed main. Initial remote Verify run succeeded. Replaced active typography with self-hosted Ubuntu/Ubuntu Mono and real repository links.
+
+Acquired/hash-verified all 510 original CUAD PDFs; alignment mapped 510/510 with one explicit Harpoon alias, zero missing/ambiguous/low-vocabulary-coverage records. Re-hashed the complete local corpus. Downloaded local optional Docling models and installed the actual layout stack. RapidOCR timed out; Tesseract plus ONNX Heron completed all nine native/scanned/mixed comparisons. Geometry and table data now retain real provenance; the 4×3 synthetic table recovered all 12 expected cells.
+
+Started Docker Desktop and verified actual PostgreSQL migrations, queue concurrency, native integration and container upload/review/export. Initial Docker volume ownership broke upload; fixed image directory ownership without deleting data. A real child crash and four-claimer race verified one stale-lease replacement in an isolated database.
+
+Baseline now covers the full 102-contract official held-out test. A complete three-contract Qwen labeled run measured presence F1 0.510204 with zero positive-span exact matches and 41 schema failures. Bounded short evidence excerpts traded completeness for output limits after the earlier malformed-JSON failure. Expanded Qwen evaluation runs category checkpoints and publishes only completed aggregates. Code formatting invalidated an earlier hash correctly; frozen source copies and additional output-schema/normalization hashes now make that boundary explicit.
+
+Actual retrieval ablations compared fixed/structure × keyword/semantic/hybrid on three training-derived validation contracts. Semantic structure Recall@3 was highest at 0.424359, insufficient evidence to change the application's default. Evidence verification replay reduced model false positives but also recall; no one-number quality claim hides that trade-off.
+
+Browser checks fixed tablet overflow, low-contrast small text, keyboard focus for the evaluation table, and stale completed status while starting a new job. Sixteen browser checks passed with real OCR/geometry and persisted review, plus deliberately intercepted failure tests. Date normalization is conservative and preserves raw evidence; ambiguous/multiple dates are unchanged. No entity alias or legal-semantic correctness is claimed.
+
+Memory reached 96% (0.51 GiB free of 15.43 GiB) and disk 1.71 GiB free during concurrent verification. Removed a redundant failed Ollama distribution archive, preserving CPU executable, weights, corpus and checkpoints. Larger Qwen experiments must disclose actual progress and host limitations. Original journal entries above describe historical states, superseded by the acceptance ledger and latest artifacts.

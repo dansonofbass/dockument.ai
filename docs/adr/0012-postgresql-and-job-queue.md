@@ -1,43 +1,19 @@
-# ADR 0012: SQLAlchemy queue with CAS leases; SQLite native fallback
+# ADR 0012: Verified PostgreSQL durable leases
 
-Status: accepted for the initial implementation; unverified integrations remain conditional.
+Status: accepted and verified within the disclosed local scope, 2026-12-03.
 
-## Context and problem
+## Decision and evidence
 
-Jobs must survive worker restarts without Redis.
+PostgreSQL 17.7 is the shared durable queue and persistence store; SQLite remains a development fallback. Claims use compare-and-set and UUID fencing. Results and completed state commit together; reviews append instead of replacing machine outputs.
 
-## Options considered
+## Alternatives and trade-offs
 
-SQLAlchemy queue with CAS leases; SQLite native fallback; Redis/Celery / in-process task list.
+A real process exited after claiming. Four concurrent recovery claimers produced exactly one replacement lease after deliberately aging the old lease. Actual Docker HTTP upload/worker/review/export passed. Redis/Celery would add a service before measured contention warrants it. Local filesystem storage still prevents multi-host scaling.
 
-## Decision and rationale
+## Implementation and verification
 
-SQLAlchemy queue with CAS leases; SQLite native fallback. Durable state and fenced transactions.
+`apps/api/app/db.py; apps/api/app/workers.py; scripts/verify_postgres_recovery.py; reports/docker-verification.json`. Follow docs/TESTING.md and the linked reports. Real OCR/model tests are opt-in and use local dependencies; ordinary CI cannot prove their runtime behavior.
 
-## Advantages
+## Operational consequences
 
-Durable state and fenced transactions.
-
-## Disadvantages
-
-PostgreSQL concurrency and container flow still unverified.
-
-## Cost implications
-
-No mandatory paid service is introduced. Local hardware, storage and electricity still have costs.
-
-## Performance implications
-
-Do not assume a speedup without measurement. See the saved smoke run and current limitations; unsupported comparisons have no reported numbers.
-
-## Security implications
-
-Keep processing bound to localhost, treat document text as untrusted and preserve the explicit single-user boundary. No automatic remote fallback.
-
-## Revisit when
-
-A real acceptance test fails, measured quality is insufficient, resource usage exceeds host capacity or multi-user deployment is required. Update this record with measured evidence rather than replacing limitations with claims.
-
-## Implementation
-
-`apps/api/app/workers.py`. See `docs/PROJECT_STATUS.md` for verified behavior and `docs/TESTING.md` for reproduction.
+No mandatory paid service. Models and documents remain local, ignored by Git. CPU/RAM limits and parser deadlines constrain concurrency. Revisit after a broader measured failure or a requirement for multi-user/distributed operation; preserve evidence and change configuration hashes when behavior changes.

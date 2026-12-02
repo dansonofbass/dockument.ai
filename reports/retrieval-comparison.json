@@ -1,0 +1,44 @@
+{
+  "split": "training-derived validation",
+  "contracts": 3,
+  "scope": "positive-category answer-span coverage; custom retrieval metrics",
+  "embedding": "all-MiniLM-L6-v2 int8 AVX2 ONNX; mean pool and L2 normalize; 256-token embedding window",
+  "summary": {
+    "fixed-keyword": {
+      "recall_at_3": 0.3556052474657126,
+      "precision_at_3": 0.27906976744186046,
+      "mrr": 0.40310077519379844,
+      "search_seconds": 0.18132899069974504
+    },
+    "fixed-semantic": {
+      "recall_at_3": 0.36001788908765653,
+      "precision_at_3": 0.19379844961240308,
+      "mrr": 0.38372093023255816,
+      "search_seconds": 0.015325890695622062
+    },
+    "fixed-hybrid": {
+      "recall_at_3": 0.3964519976147883,
+      "precision_at_3": 0.22480620155038758,
+      "mrr": 0.375968992248062,
+      "search_seconds": 0.19790521162415875
+    },
+    "structure-keyword": {
+      "recall_at_3": 0.3542933810375671,
+      "precision_at_3": 0.27906976744186046,
+      "mrr": 0.40310077519379844,
+      "search_seconds": 0.17848539766638952
+    },
+    "structure-semantic": {
+      "recall_at_3": 0.4243589743589743,
+      "precision_at_3": 0.24031007751937983,
+      "mrr": 0.4147286821705426,
+      "search_seconds": 0.012811374420105198
+    },
+    "structure-hybrid": {
+      "recall_at_3": 0.3641323792486583,
+      "precision_at_3": 0.22480620155038758,
+      "mrr": 0.4108527131782946,
+      "search_seconds": 0.18546167441622116
+    }
+  }
+}

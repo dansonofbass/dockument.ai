@@ -1,47 +1,89 @@
-# Delivery report
+# Phase 1 delivery and verification report — 2026-12-03
 
-Read `PROJECT_STATUS.md` for the acceptance ledger and exact limits. The project is **not Phase 1 complete**.
+**Phase 1 is not complete.** This report distinguishes actual working integrations from remaining model quality and scope. Read PROJECT_STATUS.md for the current acceptance ledger. Historical failed experiments remain in IMPLEMENTATION_JOURNAL.md.
 
-## Delivered
+## 1. Actual source repository
 
-Working local native-PDF baseline upload-to-review-to-export, durable SQLite jobs, source evidence checks, CUAD annotated-text integration, generated evaluation, Next.js application and static hosted demonstration, original SVG branding, deployment configuration, tests and bilingual documentation.
+https://github.com/dansonofbass/dockument.ai — public repository created with explicit user authorization. Existing Git history/identity preserved. Initial GitHub Actions Verify run succeeded: https://github.com/dansonofbass/dockument.ai/actions/runs/46970464170 . Final changes require their own CI run; do not attribute the old green check to new commits.
 
-## Links and startup
+## 2. Public demo
 
-- Public synthetic sample: https://dockument-ai-contracts.elegantninja256.chatgpt.site (Sites reports successful publication; direct hosted probe from this environment returned 403).
-- GitHub project: not created; authenticated Windows Git session is available, but automatic approval review requires explicit public-creation/push approval. No invented URL.
-- Startup: README.md and QUICKSTART.md provide three terminals: API, worker and Next.js frontend. Default ports are localhost 8000 and 3000.
+https://dockument-ai-contracts.elegantninja256.chatgpt.site — Sites version 4 returned succeeded. The external Edge browser received landing HTTP 200, found the real repository header link and zero upload inputs on the documents route. Five packaged routes returned 200 locally with no private API requests. It contains synthetic precomputed samples and aggregate metrics; uploads and live inference are disabled. Exact publication IDs/source commit are in reports/site-publication.json.
 
-## Hardware and model
+## 3. Implemented features
 
-Windows 11, Python 3.14.7, Node 24.18.0, Intel Core Ultra 5 135U, 16 GB RAM with about 1 GB initially free, approximately 15 GB disk initially free. GPU information could not be verified. qwen2.5:0.5b Q4_K_M ran through Ollama 0.40.19 on CPU. Its retrieved license is Apache-2.0. A synthetic 41-category pass took 28.50 seconds and found eight source-backed category results, while one category failed evidence validation. This is not labeled accuracy. Allow free RAM beyond weight size.
+Local FastAPI/Next.js modular monolith; PostgreSQL/SQLite; generated filesystem paths, PDF limits, deduplication, durable leases/retries/cancel/fencing; native and real scanned/mixed processing; local Docling ONNX layout/Tesseract; canonical page/block/table/geometry representation; 41 official CUAD categories; 11-category deterministic baseline; experimental 41-category Ollama; source evidence checks, Unicode/cross-page offsets; conservative date normalization; immutable machine outputs; append-only review and notes; JSON/CSV export; responsive Ubuntu/Ubuntu Mono interface, local PDF.js canvas and real source block highlight. All 510 original CUAD PDFs are hash-verified and aligned to annotations, with one explicit filename alias and no missing/ambiguous/low-coverage records.
 
-## Data and architecture
+## 4. Remaining incomplete features
 
-CUAD v1 upstream commit `67faa0e6023b04fcaae6cc09497ab00e5d63a2a2`, archive SHA-256 `f8161d18bea4e9c05e78fa6dda61c19c846fb8087ea969c172753bc2f45b999a`. Official 408 training/102 test documents, 41 registry categories. Original PDF corpus acquisition remains unfinished.
+Experimental category extraction has weak legal/span correctness. Larger Qwen 10/25/50/full-test experiments are unfinished unless their report below declares completion. Entity alias normalization, broad rotated/complex scans and tables, calibrated routing/quality, OS memory isolation and shared/tenant authorization remain unimplemented or unverified. No claim of reliable legal interpretation or production multi-user service is made.
 
-The modular monolith separates FastAPI, filesystem storage, SQLAlchemy persistence, durable worker, parsing, retrieval, extraction, providers, source verification and review. SQLite native behavior is verified; PostgreSQL/Docker and optional layout stack are configured but unverified.
+## 5. Actual model configuration
 
-## Measured results and observations
+Qwen2.5:0.5b, 494.03M parameters, Q4_K_M, 397,821,319 bytes, Apache-2.0; Ollama 0.40.19 CPU. Digest a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67. Temperature 0, context 2048, output 256 tokens, four threads; two evidence excerpts up to 280 characters each. No paid/cloud fallback. The earlier 600-token attempt truncated JSON. Invalid category output becomes validation_failed; it does not erase other categories. Human review is required.
 
-24 backend tests passed with the genuine local model enabled; ordinary model-free CI reports 23 passed and one skipped. Two frontend tests and six Playwright journeys passed. Lint, types, production builds, migration roundtrip, pip check and supplemental secret scan passed. npm audit reported zero known vulnerabilities. Three validation contracts/123 questions produced presence F1 0.122449 and positive span F1 0.033567. These poor baseline results and their small scope are disclosed. Timing is persisted in the sample and report, with no throughput guarantee.
+## 6. Hardware and resource limits
 
-Observed failed attempts included a nondeterministic synthetic PDF, a category capitalization join mismatch, browser test navigation races, Git Schannel errors and the unavailable in-app browser pipe. Fixes are in IMPLEMENTATION_JOURNAL.md. No model experiment is claimed.
+Measured host: Windows 11, Intel Core Ultra 5 135U, 15.43 GiB total RAM, CPU inference. During concurrent work, free RAM fell to 0.51 GiB (96% use) and disk to 1.71 GiB. A redundant failed distribution archive was removed; documents/weights/checkpoints retained. Fresh setup needs core Python/Node dependencies; optional layout/model/Docker layers require multiple additional GB and free RAM. No universal minimum or GPU benchmark was established. Model three-contract category durations sum to 28.27 minutes; larger runs can take many CPU hours. This is measured scope, not a throughput guarantee.
 
-## Security, licenses and remaining bugs
+## 7. Actual CUAD evaluation
 
-Trusted single-user local use only. Missing hard parser memory isolation and multi-user authorization prevent a production live API claim. Evidence existence is not legal correctness. Richer canonical tables/geometry, genuine OCR and real PostgreSQL remain unfinished. MIT original source; CUAD CC BY 4.0 definitions/annotations with separate underlying contract rights; IBM Plex SIL OFL; psycopg LGPL; optional model/layout audits remain separate. FUNSD is not downloaded.
+| Run | Contracts completed/requested | Complete | Presence precision | Recall | F1 | Positive token F1 |
+| --- | --- | --- | --- | --- | --- | --- |
+| baseline-development-structure | 10/10 | True | 0.789474 | 0.103448 | 0.182927 | 0.053132 |
+| baseline-extended-structure | 25/25 | True | 0.879310 | 0.154545 | 0.262887 | 0.074195 |
+| baseline-full-test-structure | 102/102 | True | 0.889796 | 0.175241 | 0.292814 | 0.076319 |
+| baseline-heldout-structure | 50/50 | True | 0.918699 | 0.189597 | 0.314325 | 0.086079 |
+| baseline-smoke-structure | 3/3 | True | 0.500000 | 0.069767 | 0.122449 | 0.033567 |
+| ollama-development-structure | 6/10 | False | 0.463636 | 0.495146 | 0.478873 | 0.129650 |
+| ollama-smoke-structure | 3/3 | True | 0.454545 | 0.581395 | 0.510204 | 0.122126 |
 
-## Documentation, screenshots and study order
+Scores are custom symmetric span/presence metrics, not the official CUAD scorer. Baseline includes unsupported categories in the denominator. Its full official held-out run has 27 false positives, 1,026 false negatives and 218 true positives; positive exact match 0.015273. Qwen smoke has positive exact match 0, 41 schema failures and valid-raw-quote source verification rate 0.404624. Source existence does not prove category correctness. The Qwen development row is partial and must never be called a completed 10-contract benchmark. All configurations and per-category CSVs are saved; raw contract text/checkpoints are ignored.
 
-Start at INDEX.md. Inspect `design/screenshots/landing-desktop.png`, `landing-mobile.png`, playground screenshots and the two rendered sample PDF pages. Study schemas.py, parsing.py, extraction.py, workers.py, db.py, main.py and review.tsx, followed by evaluation/scripts/run.py, the ADRs and interview guides.
+Fixed/structure × keyword/semantic/hybrid retrieval was genuinely compared on three training-derived validation contracts. Best observed Recall@3 was structure+semantic 0.424359; keyword structure 0.354293. Default retrieval remains keyword pending broader evidence. Evidence replay ablation reduced model false positives from 55 to 30 but lowered presence F1. No held-out labels enter inference, examples or retrieval hints. CUAD scoring uses official text, not OCR text.
 
-## Phase 2
+## 8. Parser comparison
 
-Use the disabled DocumentProcessor/DatasetAdapter interfaces. Add form-specific key-value relationships, spatial evidence, a versioned result schema, licensed synthetic fixtures and dedicated metrics before exposing a forms UI. FUNSD remains isolated research-only pending explicit license clearance. Invoices need separate line items and financial consistency rules.
+Nine genuine native/scanned/mixed × pypdf/Docling/auto runs completed in reports/parser-comparison.json. Native pypdf 0.033 s; explicit native Docling 41.21 s; auto native 0.0179 s. Native-only scanned text was empty and warned. Explicit scanned Docling 50.89 s; auto scanned 35.96 s; explicit mixed 33.01 s; auto mixed 37.20 s. These synthetic fixture timings include startup under variable load.
 
+## 9. OCR and layout results
 
-The attempted labeled CUAD model run did not complete: output-budget truncation caused invalid JSON on the first contract. No model accuracy metrics are reported. A regression test now verifies that malformed responses are flagged per category.
+Tesseract English + local ONNX Docling succeeded on scanned and mixed two-page fixtures. Scan had OCR on both pages; mixed had OCR on page 2. Text offsets, real boxes/origins, source quote and actual browser highlight passed. RapidOCR repeatedly exceeded the conversion budget; Tesseract emitted small-region orientation warnings before successful conversion. A real synthetic ruled table conversion recovered 4×3 cells with all 12 expected strings in 53.49 s (reports/table-verification.json). This is not a corpus-wide OCR or table accuracy claim.
 
+## 10. PostgreSQL verification
 
-The genuine local-model API/worker journey completed in 40.43 seconds observed, preserving all 41 category outcomes and rejecting one unsupported-evidence category. See reports/local-model-api.json. Local project source has been committed; public GitHub creation/push remains blocked on the explicit pending approval.
+PostgreSQL 17.7 migrations upgrade/no-drift passed. Real API persistence, atomic worker results, human review/export and concurrency passed. A child process claimed then exited with code 7; after deliberate lease aging, exactly one of four concurrent claimers acquired a new token (attempts=2). Tests use separate destructive databases. See reports/postgres-recovery.json and DATABASE.md.
+
+## 11. Docker verification
+
+Core Compose image build and HTTP upload→separate worker→41 results→edit→export succeeded. Initial files-volume ownership caused upload failure; the image now creates/chowns the directory before switching to its non-root user. Persistent volumes were preserved. The core image excludes optional large OCR dependencies/weights; full native OCR/model verification does not prove a layout-enabled container. Latest rebuild/verification is tracked separately in reports/docker-verification.json.
+
+## 12. Actual checks
+
+33 backend tests passed against real PostgreSQL with RUN_LAYOUT=1 and RUN_LOCAL_MODEL=1 in 125.92 s; six upstream deprecation warnings. 16 Edge browser checks passed across desktop/mobile, including real OCR, persisted review, exports, five responsive widths, five-route axe checks and controlled failure states. Vitest: 2 passed. Ruff, Mypy (16 app files), frontend ESLint/TypeScript, pip check and npm production audit passed (0 reported vulnerabilities). Production sample Next build generated 15 static pages. Gitleaks v8.30.1 source candidate and Git history scans found no leaks; supplemental scanner passed. Scanner coverage is not a security guarantee. Mocked error/orchestration tests are described separately in TESTING.md.
+
+## 13. Actual screenshots
+
+- [Desktop landing](../design/screenshots/landing-desktop.png) and [mobile landing](../design/screenshots/landing-mobile.png), captured after sample/fonts loaded from the production build.
+- [Desktop sample](../design/screenshots/playground-desktop.png) and [mobile sample](../design/screenshots/playground-mobile.png).
+- [Desktop OCR review](../design/screenshots/ocr-review-desktop.png) and [mobile OCR review](../design/screenshots/ocr-review-mobile.png), real canvas and source block overlay.
+
+## 14. Security and licensing limits
+
+Supported boundary: trusted single user on localhost. Optional bearer token is not tenant authorization. Parser 110/120-second and job 15-minute limits bound time, not native-library memory or hostile-file execution. Public API exposure is unsupported. Project/synthetic code MIT; CUAD annotations CC BY 4.0, original contracts separate rights; Qwen Apache-2.0; Ubuntu UFL; dependency/model notices in LICENSES.md and manifests. No AGPL detected in the installed optional inventory. No datasets, weights, secrets, raw predictions or sensitive environment files are published. FUNSD remains isolated/undownloaded pending rights review.
+
+## 15. Local startup
+
+Follow README.md/QUICKSTART.md: create venv, install core dev lock and editable API, migrate, start localhost API, start worker, then npm ci/npm run dev. Set DATABASE_URL consistently for API and worker. For Docker, start Docker Desktop then docker compose up --build; stop native port 8000/3000 services first. For OCR install optional Docling/Tesseract and acquire local models; for inference install official Ollama and pull qwen2.5:0.5b. Model and OCR assets are intentionally absent from Git. Do not point destructive tests at real document databases.
+
+## 16. Bilingual documentation
+
+[English/Persian index](INDEX.md), [Persian OCR](fa/04-ocr-and-layout.md), [local models](fa/06-local-models.md), [database/workers](fa/10-database-and-workers.md), [evaluation](fa/11-evaluation-explained.md), [Docker](fa/13-deployment.md), [English interview guide](INTERVIEW_GUIDE.md), [Persian interview guide](fa/15-interview-preparation.md), and 16 ADRs. Updated decisions describe actual RapidOCR timeout, Tesseract success, bounded Qwen output, PG recovery, retrieval ablations and their trade-offs.
+
+## 17. Remaining blockers
+
+Model quality and expanded CPU evaluation remain the main acceptance gaps; low available RAM/disk constrain additional heavy comparisons. No authentication/publication blocker remains. Baseline full test is complete; model full test is not. Do not substitute three-document metrics for 50/102, or describe checkpoint progress as completion. Broad hostile-file/multi-user hardening needs explicit future design. The current reports disclose exactly what ran.
+
+## 18. Exact Phase 2 gate
+
+Complete the Phase 1 ledger and review results with the user first. Keep forms/invoices disabled. Then verify FUNSD rights for isolated research (or use commercially permitted synthetic forms), define typed key/value/relationship results, geometry/IoU and relationship evaluation, form-specific splits and review UX. Reuse ingestion, OCR/layout, canonical blocks/boxes, storage, durable workers, checkpointing and PDF/review components as detailed in PHASE2_REUSE.md. Do not repurpose CUAD scores as form accuracy or begin invoice extraction during this gate.

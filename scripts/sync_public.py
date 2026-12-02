@@ -8,7 +8,7 @@ shutil.copytree(
     dst,
     dirs_exist_ok=True,
     ignore=shutil.ignore_patterns(
-        "node_modules", ".next", "out", ".git", "test-results", "playwright-report", "*.tsbuildinfo"
+        "node_modules", ".next", "out", ".git", "test-results", "playwright-report", "*.tsbuildinfo", ".env", ".env.*", "*.log"
     ),
 )
 shutil.copytree(src / "out", dst / "out", dirs_exist_ok=True)

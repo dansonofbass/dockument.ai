@@ -1,0 +1,124 @@
+[
+  {
+    "fixture": "native",
+    "strategy": "pypdf",
+    "parser": "pypdf",
+    "pages": 2,
+    "characters": 838,
+    "seconds": 0.03304589999606833,
+    "ocr_pages": [],
+    "source_quote_verified": true,
+    "blocks_with_geometry": 0,
+    "warnings": []
+  },
+  {
+    "fixture": "native",
+    "strategy": "docling",
+    "parser": "docling+tesseract",
+    "pages": 2,
+    "characters": 779,
+    "seconds": 41.21150189999025,
+    "ocr_pages": [],
+    "source_quote_verified": true,
+    "blocks_with_geometry": 21,
+    "warnings": []
+  },
+  {
+    "fixture": "native",
+    "strategy": "auto",
+    "parser": "pypdf",
+    "pages": 2,
+    "characters": 838,
+    "seconds": 0.017907299974467605,
+    "ocr_pages": [],
+    "source_quote_verified": true,
+    "blocks_with_geometry": 0,
+    "warnings": []
+  },
+  {
+    "fixture": "scanned",
+    "strategy": "pypdf",
+    "parser": "pypdf",
+    "pages": 2,
+    "characters": 0,
+    "seconds": 0.014431699994020164,
+    "ocr_pages": [],
+    "source_quote_verified": false,
+    "blocks_with_geometry": 0,
+    "warnings": [
+      "Sparse pages [1, 2]; explicit native override bypassed OCR"
+    ]
+  },
+  {
+    "fixture": "scanned",
+    "strategy": "docling",
+    "parser": "docling+tesseract",
+    "pages": 2,
+    "characters": 791,
+    "seconds": 50.89189709996572,
+    "ocr_pages": [
+      1,
+      2
+    ],
+    "source_quote_verified": true,
+    "blocks_with_geometry": 21,
+    "warnings": []
+  },
+  {
+    "fixture": "scanned",
+    "strategy": "auto",
+    "parser": "docling+tesseract",
+    "pages": 2,
+    "characters": 791,
+    "seconds": 35.95645709999371,
+    "ocr_pages": [
+      1,
+      2
+    ],
+    "source_quote_verified": true,
+    "blocks_with_geometry": 21,
+    "warnings": []
+  },
+  {
+    "fixture": "mixed",
+    "strategy": "pypdf",
+    "parser": "pypdf",
+    "pages": 2,
+    "characters": 404,
+    "seconds": 0.012994999997317791,
+    "ocr_pages": [],
+    "source_quote_verified": true,
+    "blocks_with_geometry": 0,
+    "warnings": [
+      "Sparse pages [2]; explicit native override bypassed OCR"
+    ]
+  },
+  {
+    "fixture": "mixed",
+    "strategy": "docling",
+    "parser": "docling+tesseract",
+    "pages": 2,
+    "characters": 779,
+    "seconds": 33.00611160002882,
+    "ocr_pages": [
+      2
+    ],
+    "source_quote_verified": true,
+    "blocks_with_geometry": 21,
+    "warnings": []
+  },
+  {
+    "fixture": "mixed",
+    "strategy": "auto",
+    "parser": "docling+tesseract",
+    "pages": 2,
+    "characters": 779,
+    "seconds": 37.200202199979685,
+    "ocr_pages": [
+      2
+    ],
+    "source_quote_verified": true,
+    "blocks_with_geometry": 21,
+    "warnings": []
+  }
+]

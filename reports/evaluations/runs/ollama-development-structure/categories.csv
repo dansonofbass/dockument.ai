@@ -1,0 +1,247 @@
+document,category,status,raw_quotes,verified_quotes,seconds,positive,predicted_positive,token_f1,exact_match
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Document Name,validation_failed,2,0,3.9241239999537356,True,False,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Parties,validation_failed,2,0,4.615590300003532,True,False,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Agreement Date,found,2,2,4.809399400022812,True,True,0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Effective Date,found,2,2,4.542898900050204,True,True,0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Expiration Date,found,2,2,5.043864200008102,True,True,0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Renewal Term,validation_failed,2,0,6.027481500001159,False,False,1.0,1.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Notice Period to Terminate Renewal,found,2,2,2.6787180000101216,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Governing Law,validation_failed,2,0,4.709864100033883,True,False,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Most Favored Nation,not_found,0,0,0.013324500003363937,False,False,1.0,1.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Non-Compete,validation_failed,1,0,10.954076599969994,True,False,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Exclusivity,found,2,1,7.050228099978995,True,True,0.14712548328321506,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,No-Solicit of Customers,found,2,1,4.196797500015236,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Competitive Restriction Exception,found,2,1,9.252730300009716,True,True,0.4145781991372306,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,No-Solicit of Employees,found,2,1,4.612857199972495,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Non-Disparagement,validation_failed,2,0,8.972284600022249,False,False,1.0,1.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Termination for Convenience,validation_failed,2,0,2.4597937000216916,False,False,1.0,1.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Rofr/Rofo/Rofn,not_found,0,0,0.0161581999855116,False,False,1.0,1.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Change of Control,found,2,1,3.463298599992413,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Anti-Assignment,validation_failed,2,0,12.767889000009745,True,False,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Revenue/Profit Sharing,not_found,0,0,0.0412466999841854,False,False,1.0,1.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Price Restrictions,not_found,0,0,0.02605390001554042,False,False,1.0,1.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Minimum Commitment,validation_failed,2,0,8.18935409997357,True,False,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Volume Restriction,not_found,0,0,0.013960300013422966,True,False,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,IP Ownership Assignment,found,2,1,12.848445200012065,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Joint IP Ownership,found,2,1,16.535979600041173,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,License Grant,found,2,1,10.805407500010915,True,True,0.14285714285714285,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Non-Transferable License,found,2,1,9.241265400021803,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Affiliate License-Licensor,found,2,2,10.025505800032988,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Affiliate License-Licensee,found,2,1,5.446516800031532,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Unlimited/All-You-Can-Eat-License,found,2,1,4.1774883000180125,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Irrevocable or Perpetual License,validation_failed,2,0,4.28685899998527,False,False,1.0,1.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Source Code Escrow,not_found,0,0,0.013500900007784367,False,False,1.0,1.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Post-Termination Services,found,2,1,2.154463400016539,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Audit Rights,found,2,1,7.9551573999924585,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Uncapped Liability,found,2,1,9.603475800016895,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Cap on Liability,found,2,1,6.793167700001504,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Liquidated Damages,validation_failed,2,0,3.9272944999975152,False,False,1.0,1.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Warranty Duration,not_found,0,0,0.012188100023195148,False,False,1.0,1.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Insurance,not_found,0,0,0.008969900023657829,False,False,1.0,1.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Covenant Not to Sue,found,2,1,8.808672800019849,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Third Party Beneficiary,validation_failed,1,0,4.549609799985774,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Document Name,found,2,1,10.162620700022671,True,True,0.09523809523809523,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Parties,found,1,1,4.411385300045367,True,True,0.04324324324324325,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Agreement Date,validation_failed,2,0,6.266762200044468,True,False,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Effective Date,validation_failed,2,0,4.46422069997061,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Expiration Date,validation_failed,1,0,1.649951900006272,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Renewal Term,validation_failed,1,0,5.829524900007527,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Notice Period to Terminate Renewal,found,2,2,6.749914700048976,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Governing Law,validation_failed,2,0,2.6274682999937795,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Most Favored Nation,not_found,0,0,0.002434200025163591,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Non-Compete,found,2,2,5.7732889000326395,True,True,0.2726868391120375,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Exclusivity,not_found,0,0,0.0024935000110417604,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,No-Solicit of Customers,found,2,2,5.172938400006387,True,True,0.2159875892752605,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Competitive Restriction Exception,validation_failed,1,0,4.967065999982879,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,No-Solicit of Employees,found,2,2,6.413538199965842,True,True,0.25867012444581383,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Non-Disparagement,found,2,1,7.550507000007201,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Termination for Convenience,validation_failed,1,0,5.837406300008297,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Rofr/Rofo/Rofn,not_found,0,0,0.003404600021895021,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Change of Control,validation_failed,1,0,4.820504100003745,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Anti-Assignment,not_found,0,0,0.0029016000335104764,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Revenue/Profit Sharing,not_found,0,0,0.0028423999901860952,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Price Restrictions,not_found,0,0,0.0025893999845720828,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Minimum Commitment,not_found,0,0,0.002790300000924617,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Volume Restriction,validation_failed,2,0,6.341494899999816,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,IP Ownership Assignment,not_found,0,0,0.003055599983781576,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Joint IP Ownership,not_found,0,0,0.004343700013123453,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,License Grant,not_found,0,0,0.0033875000081025064,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Non-Transferable License,found,2,1,7.474201400007587,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Affiliate License-Licensor,not_found,0,0,0.004799399990588427,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Affiliate License-Licensee,not_found,0,0,0.0031349000055342913,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Unlimited/All-You-Can-Eat-License,found,2,1,6.85131649998948,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Irrevocable or Perpetual License,validation_failed,2,0,7.175286100013182,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Source Code Escrow,found,2,1,5.500826800009236,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Post-Termination Services,validation_failed,2,0,6.966731799999252,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Audit Rights,not_found,0,0,0.005446800030767918,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Uncapped Liability,not_found,0,0,0.0028494999860413373,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Cap on Liability,validation_failed,2,0,3.3154940000385977,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Liquidated Damages,not_found,0,0,0.0026516999932937324,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Warranty Duration,not_found,0,0,0.0024688999983482063,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Insurance,not_found,0,0,0.0021501000155694783,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Covenant Not to Sue,found,2,1,8.342426799994428,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Third Party Beneficiary,found,2,2,6.609491200011689,True,True,0.7155963302752294,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Document Name,found,2,2,3.2879139999859035,True,True,0.060606060606060615,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Parties,validation_failed,2,0,1.9267642999766394,True,False,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Agreement Date,found,2,2,2.761571300041396,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Effective Date,found,2,1,3.6668092999607325,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Expiration Date,validation_failed,1,0,3.957582500006538,True,False,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Renewal Term,found,2,1,5.5393666999880224,True,True,0.2857142857142857,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Notice Period to Terminate Renewal,found,1,1,2.1074996000388637,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Governing Law,validation_failed,2,0,2.2508294000290334,True,False,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Most Favored Nation,found,2,1,4.957958200015128,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Non-Compete,found,1,1,2.0722458999953233,True,True,0.18246126061885715,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Exclusivity,not_found,0,0,0.11089959996752441,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,No-Solicit of Customers,found,2,1,5.839687799976673,True,True,0.1865203761755486,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Competitive Restriction Exception,validation_failed,2,0,6.978137700003572,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,No-Solicit of Employees,validation_failed,1,0,4.5379366999841295,True,False,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Non-Disparagement,found,2,2,3.737809899961576,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Termination for Convenience,validation_failed,1,0,4.181793299969286,True,False,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Rofr/Rofo/Rofn,not_found,0,0,0.3789894999936223,True,False,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Change of Control,validation_failed,2,0,5.231806299998425,True,False,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Anti-Assignment,found,2,1,5.462658000004012,True,True,0.07692307692307693,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Revenue/Profit Sharing,found,2,1,5.234059999987949,True,True,0.2946104494540523,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Price Restrictions,validation_failed,2,0,2.2106013000011444,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Minimum Commitment,validation_failed,2,0,1.8049377999850549,True,False,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Volume Restriction,found,1,1,3.4520756999845617,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,IP Ownership Assignment,validation_failed,1,0,4.4556392999948,True,False,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Joint IP Ownership,validation_failed,2,0,2.2387963000219315,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,License Grant,found,2,1,5.492631300003268,True,True,0.2071981621713605,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Non-Transferable License,validation_failed,2,0,3.0655292000155896,True,False,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Affiliate License-Licensor,found,1,1,3.2374378999811597,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Affiliate License-Licensee,found,1,1,3.1842249000328593,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Unlimited/All-You-Can-Eat-License,found,2,2,3.75401370000327,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Irrevocable or Perpetual License,validation_failed,2,0,2.8655604000086896,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Source Code Escrow,validation_failed,1,0,3.6705572999780998,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Post-Termination Services,found,2,1,6.228075599996373,True,True,0.22042353670354967,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Audit Rights,found,2,1,6.012242599972524,True,True,0.5154330446084342,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Uncapped Liability,validation_failed,2,0,4.149839500023518,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Cap on Liability,found,2,1,4.726018899993505,True,True,0.13166760247052217,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Liquidated Damages,found,2,2,7.411056499986444,True,True,0.42041230185049167,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Warranty Duration,validation_failed,2,0,5.689860300044529,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Insurance,validation_failed,1,0,5.689896299969405,True,False,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Covenant Not to Sue,validation_failed,2,0,6.62691160000395,True,False,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Third Party Beneficiary,validation_failed,1,0,5.480417400016449,False,False,1.0,1.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Document Name,found,2,2,17.234700400033034,True,True,0.11127819548872181,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Parties,found,2,2,18.74585379997734,True,True,0.026146010186757215,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Agreement Date,validation_failed,2,0,10.605647199961822,True,False,0.0,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Effective Date,found,2,2,12.101703200023621,True,True,0,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Expiration Date,found,2,2,11.250754299981054,True,True,0.8,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Renewal Term,found,1,1,11.845083400025032,True,True,0.5773195876288659,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Notice Period to Terminate Renewal,found,2,1,15.229156500019599,True,True,0.7073170731707317,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Governing Law,validation_failed,2,0,11.887762099970132,True,False,0.0,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Most Favored Nation,not_found,0,0,0.06617880001431331,False,False,1.0,1.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Non-Compete,found,2,2,10.801542199973483,False,True,0.0,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Exclusivity,not_found,0,0,0.015344000014010817,False,False,1.0,1.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,No-Solicit of Customers,found,2,1,7.436295699968468,False,True,0.0,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Competitive Restriction Exception,validation_failed,2,0,5.239653599972371,False,False,1.0,1.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,No-Solicit of Employees,found,2,1,10.268325500015635,False,True,0.0,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Non-Disparagement,found,1,1,5.420376800000668,False,True,0.0,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Termination for Convenience,found,2,1,8.429405600007158,False,True,0.0,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Rofr/Rofo/Rofn,not_found,0,0,0.037962499947752804,False,False,1.0,1.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Change of Control,validation_failed,2,0,8.647954199986998,True,False,0.0,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Anti-Assignment,found,2,1,7.089221799978986,True,True,0.29297124600638974,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Revenue/Profit Sharing,validation_failed,2,0,8.653894899995066,True,False,0.0,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Price Restrictions,found,2,1,9.250868499977514,False,True,0.0,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Minimum Commitment,found,2,2,6.52033880003728,False,True,0.0,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Volume Restriction,validation_failed,2,0,5.725576900003944,False,False,1.0,1.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,IP Ownership Assignment,found,2,1,8.131924199988134,True,True,0.7113182635616563,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Joint IP Ownership,found,2,1,9.464736699999776,True,True,0.3823529411764706,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,License Grant,validation_failed,2,0,10.369854599994142,True,False,0.0,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Non-Transferable License,found,2,2,9.446072600025218,True,True,0.5625732253813504,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Affiliate License-Licensor,found,2,2,10.002645500004292,False,True,0.0,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Affiliate License-Licensee,found,2,2,9.023443999991287,False,True,0.0,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Unlimited/All-You-Can-Eat-License,found,2,1,12.019188400008716,True,True,0.6288917851010571,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Irrevocable or Perpetual License,validation_failed,2,0,9.016379999986384,True,False,0.0,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Source Code Escrow,found,2,2,12.50739910005359,True,True,0.38880084399093556,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Post-Termination Services,found,2,1,11.898395400028676,True,True,0.5306122448979592,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Audit Rights,found,2,1,13.249590200022794,True,True,0.5598072110267868,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Uncapped Liability,validation_failed,2,0,11.561202599958051,True,False,0.0,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Cap on Liability,validation_failed,2,0,9.565179000026546,True,False,0.0,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Liquidated Damages,validation_failed,2,0,11.859673099999782,False,False,1.0,1.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Warranty Duration,found,2,2,8.92538329999661,True,True,0.5810223267834413,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Insurance,found,1,1,3.714868299954105,False,True,0.0,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Covenant Not to Sue,found,2,1,15.044863899995107,True,True,0.32558139534883723,0.0
+CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT,Third Party Beneficiary,validation_failed,2,0,11.56178779999027,False,False,1.0,1.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Document Name,found,2,2,10.800501000019722,True,True,0.034188034188034185,0.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Parties,found,2,2,8.94975390000036,True,True,0.025641025641025644,0.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Agreement Date,validation_failed,2,0,9.277990000031423,True,False,0.0,0.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Effective Date,validation_failed,2,0,8.9357390999794,True,False,0.0,0.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Expiration Date,validation_failed,2,0,9.342805599968415,True,False,0.0,0.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Renewal Term,validation_failed,2,0,8.932085699983872,True,False,0.0,0.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Notice Period to Terminate Renewal,validation_failed,1,0,11.340104200004134,True,False,0.0,0.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Governing Law,found,2,1,9.647115400002804,True,True,0.06451612903225806,0.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Most Favored Nation,not_found,0,0,0.014413899974897504,False,False,1.0,1.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Non-Compete,found,2,2,11.203701600024942,False,True,0.0,0.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Exclusivity,not_found,0,0,0.0046024000039324164,False,False,1.0,1.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,No-Solicit of Customers,validation_failed,2,0,9.788507999968715,False,False,1.0,1.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Competitive Restriction Exception,validation_failed,1,0,4.687777000013739,False,False,1.0,1.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,No-Solicit of Employees,found,2,2,12.08801389997825,False,True,0.0,0.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Non-Disparagement,found,2,2,14.759685400000308,False,True,0.0,0.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Termination for Convenience,validation_failed,2,0,12.092489600006957,False,False,1.0,1.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Rofr/Rofo/Rofn,not_found,0,0,0.018135099962819368,False,False,1.0,1.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Change of Control,found,2,2,12.32744249998359,False,True,0.0,0.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Anti-Assignment,validation_failed,2,0,5.716322000022046,True,False,0.0,0.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Revenue/Profit Sharing,not_found,0,0,0.01833609997993335,False,False,1.0,1.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Price Restrictions,validation_failed,2,0,7.421810899977572,False,False,1.0,1.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Minimum Commitment,validation_failed,2,0,4.99764190003043,True,False,0.0,0.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Volume Restriction,validation_failed,1,0,5.685615900030825,False,False,1.0,1.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,IP Ownership Assignment,found,2,2,16.357767100038473,False,True,0.0,0.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Joint IP Ownership,found,2,2,15.375986200000625,False,True,0.0,0.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,License Grant,validation_failed,2,0,13.443728499987628,True,False,0.0,0.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Non-Transferable License,validation_failed,2,0,16.46690179995494,False,False,1.0,1.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Affiliate License-Licensor,found,2,2,14.773477200011257,False,True,0.0,0.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Affiliate License-Licensee,found,2,2,19.874247499974445,False,True,0.0,0.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Unlimited/All-You-Can-Eat-License,found,2,1,14.71338359999936,False,True,0.0,0.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Irrevocable or Perpetual License,validation_failed,2,0,15.370543600001838,False,False,1.0,1.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Source Code Escrow,found,2,2,12.677508499997202,False,True,0.0,0.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Post-Termination Services,found,2,1,11.075379299989436,False,True,0.0,0.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Audit Rights,found,2,2,11.827756400045473,False,True,0.0,0.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Uncapped Liability,validation_failed,2,0,9.995092900004238,False,False,1.0,1.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Cap on Liability,found,2,2,10.899816100019962,True,True,0.16122600803451867,0.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Liquidated Damages,not_found,0,0,0.011339100019540638,False,False,1.0,1.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Warranty Duration,validation_failed,2,0,5.709093399986159,False,False,1.0,1.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Insurance,not_found,0,0,0.007308900007046759,False,False,1.0,1.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Covenant Not to Sue,validation_failed,2,0,12.723905500024557,False,False,1.0,1.0
+BNCMORTGAGEINC_05_17_1999-EX-10.4-LICENSING AND WEB SITE HOSTING AGREEMENT,Third Party Beneficiary,validation_failed,1,0,11.284306299989112,False,False,1.0,1.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Document Name,validation_failed,1,0,15.12346690002596,True,False,0.0,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Parties,validation_failed,2,0,13.760234699991997,True,False,0.0,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Agreement Date,validation_failed,2,0,19.565232599969022,True,False,0.0,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Effective Date,validation_failed,2,0,15.341264399990905,True,False,0.0,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Expiration Date,validation_failed,1,0,14.359735500009265,True,False,0.0,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Renewal Term,validation_failed,2,0,16.843999200034887,True,False,0.0,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Notice Period to Terminate Renewal,found,1,1,14.503526499960572,True,True,0.20000000000000004,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Governing Law,validation_failed,2,0,12.363909299951047,True,False,0.0,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Most Favored Nation,not_found,0,0,0.04925280000315979,False,False,1.0,1.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Non-Compete,found,2,2,7.981727799982764,True,True,0.13467811879249084,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Exclusivity,validation_failed,1,0,6.7792069999850355,True,False,0.0,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,No-Solicit of Customers,found,2,1,12.672991600004025,True,True,0.15518239722061378,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Competitive Restriction Exception,found,2,2,6.695978799951263,False,True,0.0,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,No-Solicit of Employees,found,2,2,12.742107700032648,False,True,0.0,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Non-Disparagement,found,2,2,6.042342100001406,False,True,0.0,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Termination for Convenience,found,2,2,11.21775280003203,False,True,0.0,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Rofr/Rofo/Rofn,not_found,0,0,0.03303400002187118,False,False,1.0,1.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Change of Control,validation_failed,2,0,13.39922189997742,False,False,1.0,1.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Anti-Assignment,validation_failed,2,0,6.186855599982664,True,False,0.0,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Revenue/Profit Sharing,not_found,0,0,0.03190090000862256,True,False,0.0,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Price Restrictions,validation_failed,2,0,10.286951399990357,False,False,1.0,1.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Minimum Commitment,found,2,1,14.69183280004654,True,True,0.0484100073148088,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Volume Restriction,found,2,1,8.92317159997765,True,True,0.04292089924223143,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,IP Ownership Assignment,found,2,2,11.156855000008363,True,True,0.10172311348781937,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Joint IP Ownership,validation_failed,2,0,14.586212100053672,True,False,0.0,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,License Grant,found,2,1,15.14452239999082,True,True,0.3114754098360656,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Non-Transferable License,found,2,2,19.49614369997289,False,True,0.0,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Affiliate License-Licensor,validation_failed,2,0,11.764332799997646,False,False,1.0,1.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Affiliate License-Licensee,validation_failed,2,0,14.79536819999339,False,False,1.0,1.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Unlimited/All-You-Can-Eat-License,found,2,1,18.536729900049977,False,True,0.0,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Irrevocable or Perpetual License,validation_failed,1,0,19.822302200016566,False,False,1.0,1.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Source Code Escrow,found,1,1,18.963891399966087,False,True,0.0,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Post-Termination Services,found,2,1,19.072994699992705,True,True,0,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Audit Rights,validation_failed,2,0,20.200675799977034,True,False,0.0,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Uncapped Liability,validation_failed,2,0,9.993353400030173,True,False,0.0,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Cap on Liability,validation_failed,2,0,13.053638599987607,True,False,0.0,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Liquidated Damages,validation_failed,1,0,12.286663400009274,False,False,1.0,1.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Warranty Duration,validation_failed,1,0,6.757711499987636,False,False,1.0,1.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Insurance,validation_failed,2,0,9.909745599958114,True,False,0.0,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Covenant Not to Sue,validation_failed,2,0,13.851733799965587,True,False,0.0,0.0
+LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement,Third Party Beneficiary,validation_failed,2,0,19.578271800011862,False,False,1.0,1.0

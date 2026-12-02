@@ -1,43 +1,19 @@
-# ADR 0009: Per-document BM25-like ranking
+# ADR 0009: Keyword default with measured optional semantic study
 
-Status: accepted for the initial implementation; unverified integrations remain conditional.
+Status: accepted and verified within the disclosed local scope, 2026-12-03.
 
-## Context and problem
+## Decision and evidence
 
-Model context is bounded and categories differ.
+Keep paragraph/structure chunks and BM25-like keyword retrieval as the application default. An optional local ONNX MiniLM int8 encoder compares semantic and hybrid retrieval offline. No remote embeddings.
 
-## Options considered
+## Alternatives and trade-offs
 
-Per-document BM25-like ranking; Semantic embeddings / entire document.
+Three validation contracts gave structure+semantic Recall@3 0.424359 versus structure+keyword 0.354293. Structure+hybrid was 0.364132, so hybrid was not automatically superior. The small study cannot establish a production default; query timing excludes acquisition/index costs. Fixed/structure alternatives and MRR are recorded.
 
-## Decision and rationale
+## Implementation and verification
 
-Per-document BM25-like ranking. No embedding model download or vector database.
+`apps/api/app/retrieval.py; apps/api/app/semantic.py; evaluation/scripts/retrieval_compare.py; reports/retrieval-comparison.json`. Follow docs/TESTING.md and the linked reports. Real OCR/model tests are opt-in and use local dependencies; ordinary CI cannot prove their runtime behavior.
 
-## Advantages
+## Operational consequences
 
-No embedding model download or vector database.
-
-## Disadvantages
-
-Terminology mismatch lowers recall; semantic comparison remains undone.
-
-## Cost implications
-
-No mandatory paid service is introduced. Local hardware, storage and electricity still have costs.
-
-## Performance implications
-
-Do not assume a speedup without measurement. See the saved smoke run and current limitations; unsupported comparisons have no reported numbers.
-
-## Security implications
-
-Keep processing bound to localhost, treat document text as untrusted and preserve the explicit single-user boundary. No automatic remote fallback.
-
-## Revisit when
-
-A real acceptance test fails, measured quality is insufficient, resource usage exceeds host capacity or multi-user deployment is required. Update this record with measured evidence rather than replacing limitations with claims.
-
-## Implementation
-
-`apps/api/app/retrieval.py`. See `docs/PROJECT_STATUS.md` for verified behavior and `docs/TESTING.md` for reproduction.
+No mandatory paid service. Models and documents remain local, ignored by Git. CPU/RAM limits and parser deadlines constrain concurrency. Revisit after a broader measured failure or a requirement for multi-user/distributed operation; preserve evidence and change configuration hashes when behavior changes.

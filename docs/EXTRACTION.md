@@ -8,7 +8,7 @@ The baseline uses explicit phrase dictionaries for 11 categories. Other categori
 
 ## Reproduce and verify
 
-Test invented quotations, Unicode ligatures, cross-page spans, unsupported categories and missing fields. No date/entity semantic normalization is claimed; normalized_value currently normalizes text whitespace.
+Test invented quotations, Unicode ligatures, cross-page spans, unsupported categories and missing fields. Conservative date normalization in normalization.py converts a single unambiguous valid English/ISO date to ISO. Numeric locale ambiguity and multiple dates retain source text. Entity alias inference is not implemented.
 
 ## Trade-off and next decision
 

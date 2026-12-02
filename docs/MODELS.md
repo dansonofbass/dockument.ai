@@ -15,3 +15,7 @@ Set RUN_LOCAL_MODEL=1 and run the local integration test. Run scripts/local_mode
 The synthetic 41-category pass took 28.50 seconds, returned eight source-backed categories and one category-level evidence validation failure. See reports/local-model-smoke.json. Exact digest: `a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67`. New jobs include the available model digest in their cache configuration and the worker rejects a digest mismatch before processing.
 
 Model loading and sustained throughput were not separately benchmarked. Host free memory was approximately 1–2 GB during this experiment. No GPU inference or larger-model comparison is claimed.
+
+## Current measured configuration
+
+The provider bounds output to two verbatim excerpts of at most 280 characters each, temperature 0, num_ctx 2048, num_predict 256 and four CPU threads. This avoids unbounded clause JSON but truncates legal coverage. The three-contract CUAD model smoke completed with presence F1 0.510204, positive exact match 0 and 41 category validation failures. See EVALUATION.md.

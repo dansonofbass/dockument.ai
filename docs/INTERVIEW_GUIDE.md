@@ -4,7 +4,7 @@ This guide describes the implemented initial system and its explicit gaps. Consu
 
 ## 1. Why two PDF parsers?
 
-pypdf is a small native-text baseline; optional Docling targets structure and OCR. Only pypdf has runtime verification here. Compare quality and latency before selecting layout parsing by default.
+pypdf is the fast native-text route; actual Docling ONNX/Tesseract supplies OCR and real layout. Nine synthetic native/scanned/mixed comparisons completed. Native pypdf took 0.033 seconds versus 41.21 seconds explicit Docling on the same native fixture.
 
 ## 2. Why not OCR every PDF?
 
@@ -12,11 +12,11 @@ OCR adds CPU cost and recognition errors to already readable text. The router ch
 
 ## 3. How does OCR affect accuracy?
 
-Wrong characters alter dates, names and matching. Real scan evaluation is still open, so this project reports no OCR accuracy number.
+Scanned and mixed synthetic PDFs genuinely passed OCR, quote and offset checks. We have not measured character error rate across a broad scanned-contract corpus. Recognition errors can still corrupt names, dates and evidence.
 
 ## 4. How is structure represented?
 
-CanonicalDocument holds pages, ordered blocks, offsets and parser metadata. Full table and geometry preservation remains incomplete, and absent coordinates are null.
+Canonical pages include ordered blocks, Unicode offsets, OCR flags, real dimensions, optional table data and provenance boxes with their coordinate origin. pypdf leaves boxes absent; Docling supplies actual boxes. Table-cell accuracy remains unbenchmarked.
 
 ## 5. What does a source offset mean?
 
@@ -32,7 +32,7 @@ The user's constraints require offline operation after setup and no mandatory pa
 
 ## 8. Which model was chosen?
 
-Qwen2.5 0.5B Q4_K_M is the verified CPU smoke model, served through Ollama 0.40.19. The synthetic full pass took 28.50 seconds; general labeled model accuracy remains unmeasured.
+Qwen2.5:0.5b Q4_K_M on Ollama 0.40.19 CPU, about 398 MB downloaded, Apache-2.0. The three-contract CUAD validation run had presence F1 0.510204, positive span token F1 0.122126, zero positive exact match and 41 schema failures. It remains experimental.
 
 ## 9. Why not fine-tune immediately?
 
@@ -84,11 +84,11 @@ Validation derives only from official training documents using a stable title ha
 
 ## 21. Which categories are difficult?
 
-The current baseline does not support 30 of 41 registry categories. Category-specific model difficulty cannot be claimed without a model evaluation.
+Clause excerpts can exist in the source but answer the wrong legal category. The three-contract model run had zero positive-span exact matches. Per-category reports disclose FP/FN; tiny-category counts do not establish robust category rankings.
 
 ## 22. What did evaluation change?
 
-It exposed low recall and the official CSV/question capitalization mismatch. It supports keeping explicit unsupported states and prioritizing real model evaluation.
+The 600-token model response truncated JSON. We bounded output to two excerpts of 280 characters and retained category-level validation failures. Evidence replay reduced false positives from 55 to 30 while lowering presence F1: source checking has a recall trade-off.
 
 ## 23. Retrieval failure or extraction failure?
 
@@ -96,7 +96,7 @@ First test whether gold spans overlap retrieved candidates, then score extractio
 
 ## 24. Which performance claims are supported?
 
-Actual sample parse duration and small evaluation duration are recorded. There is no justified P99, GPU utilization, sustained throughput or model latency measurement.
+Baseline full test: 102 contracts/4182 questions, presence F1 0.292814, positive token F1 0.076319. Qwen smoke: three validation contracts and 1696.48 seconds summed category processing. Nine parser runs and real recovery are recorded. No p95 SLA or GPU speed is claimed.
 
 ## 25. Why FastAPI?
 
@@ -104,7 +104,7 @@ Pydantic schemas provide validation and generated OpenAPI with a small API surfa
 
 ## 26. Why PostgreSQL?
 
-It is the production-oriented durable store with transactions and concurrent update support. SQLite is the verified zero-service native fallback; PostgreSQL runtime acceptance remains open.
+PostgreSQL 17.7 was genuinely exercised with migration/no-drift, API persistence, worker processing and review/export. SQLite remains a convenient development fallback; JSON canonical payloads are intentionally not fully normalized span tables.
 
 ## 27. Why a background worker?
 
@@ -124,11 +124,11 @@ A unique cache key combines input checksum, configuration, schema hash and versi
 
 ## 31. What happens after a worker crash?
 
-The job lease expires; a later claim recovers or fails it according to attempt count. Fenced completion prevents an old token from writing after revocation.
+A real child claimed a PostgreSQL job then exited with code 7. We deliberately aged the lease; four concurrent claimers produced exactly one replacement claim with attempts=2. UUID fencing prevents revoked workers from committing. This is recovery correctness, not throughput.
 
 ## 32. How is cache invalidated?
 
-Pipeline, parser, chunking, retrieval, prompt and registry versions participate in the hash. New jobs also record the installed model digest; the worker rejects a mismatch before extraction.
+Job keys include input checksum, registry, model digest, parser/prompt versions and hashes of parsing/extraction/retrieval/provider/schema/normalization source. Evaluation checkpoints similarly freeze configuration; changed hashes invalidate cached categories. Formatting changes can conservatively invalidate too.
 
 ## 33. How would one million documents change the design?
 
@@ -176,7 +176,7 @@ An unprotected inference server can leak data and consume host resources. Only e
 
 ## 44. What licensing risks exist?
 
-CUAD annotations are CC BY 4.0, but underlying contracts have separate rights. Fonts, model weights and optional Docling transitive dependencies require their own notices and checks.
+Original source and synthetic fixtures are MIT. CUAD annotation CC BY 4.0 is separate from contract rights. Qwen 0.5B is Apache-2.0; layout model manifests record Apache/CDLA notices. Ubuntu uses UFL. psycopg is LGPL. No weights or original contracts are committed; FUNSD stays disabled.
 
 ## 45. How is human review stored?
 
@@ -188,11 +188,11 @@ Spreadsheet applications may execute cells beginning with =, +, -, or @. Export 
 
 ## 47. What failed in implementation?
 
-A synthetic PDF test was nondeterministic, a category join was case-sensitive, and browser assertions raced navigation. These were observed failures and fixed; no failed model experiment is invented.
+Real failures included empty quotes from an optional schema field, truncated model JSON, RapidOCR timeout, Docker named-volume ownership upload failure, tablet navigation overflow, contrast failures and keyboard-inaccessible table scrolling. Each fix has a concrete check, not just a claim.
 
 ## 48. What tests are real?
 
-PDF generation, SQLite transactions, worker execution and browser upload/review/export run real code. The genuine local-model test passed when explicitly enabled; ordinary CI skips it. Mocks are not model proof.
+The latest full real stack test passed 33 tests with six dependency warnings. PostgreSQL, local model, real scans/mixed conversion and worker tests are genuine. Checkpoint orchestration and browser error-state tests use controlled inputs and are labeled accordingly.
 
 ## 49. What does the public sample prove?
 
@@ -200,7 +200,7 @@ It demonstrates actual precomputed baseline evidence on a synthetic contract. It
 
 ## 50. What is the hardest remaining challenge?
 
-Completing genuine local model/OCR acceptance under hardware limits, then improving recall without weakening evidence or leaking test labels. The status ledger keeps those gaps visible.
+Reliable category-specific legal extraction remains the hardest gap: all 41 categories have experimental routing, but evidence-backed excerpts have weak exact match. Larger resumable runs, conservative normalization and broad document validation are required before claiming Phase 1 complete.
 
 ## Project explanation: 30 seconds
 

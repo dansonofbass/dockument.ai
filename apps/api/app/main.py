@@ -318,18 +318,39 @@ def export(identifier: str, format: Literal["json", "csv"]):
 @app.get(PREFIX + "/schemas")
 @app.get(PREFIX + "/schemas/contracts")
 def schema():
-    return {"version": "1.0", "categories": categories()}
+    from .extraction import BASELINE_TERMS
+
+    return {
+        "version": "1.1",
+        "categories": [
+            {
+                **c,
+                "support": {
+                    "baseline": c["name"] in BASELINE_TERMS,
+                    "ollama": "experimental",
+                    "scope": "source-backed evidence excerpts; human review required",
+                },
+            }
+            for c in categories()
+        ],
+    }
 
 
 @app.get(PREFIX + "/evaluations")
 def evaluations():
     report = ROOT / "reports/evaluations/latest.json"
-    return [json.loads(report.read_text(encoding="utf-8"))] if report.exists() else []
+    reports = [json.loads(report.read_text(encoding="utf-8"))] if report.exists() else []
+    for saved in sorted((ROOT / "reports/evaluations/runs").glob("*/summary.json")):
+        data = json.loads(saved.read_text(encoding="utf-8"))
+        if data.get("complete"):
+            reports.append(data)
+    return reports
 
 
 @app.get(PREFIX + "/evaluations/{identifier}")
 def evaluation(identifier: str):
     reports = evaluations()
-    if not reports or identifier != reports[0]["id"]:
+    report = next((r for r in reports if r["id"] == identifier), None)
+    if report is None:
         raise HTTPException(404, "Evaluation not found")
-    return reports[0]
+    return report

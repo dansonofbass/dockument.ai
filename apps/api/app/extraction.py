@@ -4,6 +4,7 @@ from typing import Literal
 
 from pydantic import ValidationError
 
+from .normalization import normalize_value
 from .providers import InferenceProvider
 from .registry import categories
 from .retrieval import chunks, retrieve
@@ -63,14 +64,16 @@ def verify(doc: CanonicalDocument, quote: str) -> list[Evidence]:
             continue
         start, end = min(indices), max(indices) + 1
         original = p.text[start:end]
-        block = next((b.id for b in p.blocks if b.start <= start and b.end >= end), None)
+        block = next((b for b in p.blocks if b.start <= start and b.end >= end), None)
         evidence.append(
             Evidence(
                 page=p.number,
                 quote=original,
                 char_start=start,
                 char_end=end,
-                block_id=block,
+                block_id=block.id if block else None,
+                bounding_box=block.bbox if block else None,
+                bounding_box_origin=block.bbox_origin if block else None,
                 match="exact" if original == quote else "whitespace_normalized",
             )
         )
@@ -78,12 +81,19 @@ def verify(doc: CanonicalDocument, quote: str) -> list[Evidence]:
 
 
 def extract(
-    doc: CanonicalDocument, provider: InferenceProvider | None = None, progress=None, cancelled=None
+    doc: CanonicalDocument,
+    provider: InferenceProvider | None = None,
+    progress=None,
+    cancelled=None,
+    category_ids: set[str] | None = None,
+    structure: bool = True,
 ) -> list[Extraction]:
-    candidates = chunks(doc)
+    candidates = chunks(doc, structure=structure)
     results = []
     registry = categories()
     for i, category in enumerate(registry):
+        if category_ids is not None and category["id"] not in category_ids:
+            continue
         if cancelled and cancelled():
             raise InterruptedError("Job cancelled")
         if progress:
@@ -116,7 +126,7 @@ def extract(
         for quote in dict.fromkeys(quotes):
             evidence = verify(doc, quote)
             if evidence:
-                values.append(Value(raw_value=quote, normalized_value=normalize(quote), evidence=evidence))
+                values.append(Value(raw_value=quote, normalized_value=normalize_value(category["name"], quote), evidence=evidence))
             else:
                 rejected += 1
         status: Literal["found", "not_found", "validation_failed", "unsupported"] = (

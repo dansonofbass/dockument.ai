@@ -1,0 +1,124 @@
+document,category,status,raw_quotes,verified_quotes,seconds,positive,predicted_positive,token_f1,exact_match
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Document Name,validation_failed,2,0,30.482180599996354,True,False,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Parties,validation_failed,2,0,25.925672199984547,True,False,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Agreement Date,found,2,2,23.778914400027134,True,True,0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Effective Date,found,2,2,22.059278599976096,True,True,0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Expiration Date,found,2,2,15.65387430001283,True,True,0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Renewal Term,validation_failed,2,0,27.261154700012412,False,False,1.0,1.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Notice Period to Terminate Renewal,found,2,2,19.997044199961238,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Governing Law,validation_failed,2,0,22.00876390002668,True,False,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Most Favored Nation,not_found,0,0,0.016843399964272976,False,False,1.0,1.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Non-Compete,validation_failed,1,0,14.55655380000826,True,False,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Exclusivity,found,2,1,8.303203899995424,True,True,0.14712548328321506,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,No-Solicit of Customers,found,2,1,18.313165300001856,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Competitive Restriction Exception,found,2,1,13.483996200026013,True,True,0.4145781991372306,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,No-Solicit of Employees,found,2,1,30.430170400009956,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Non-Disparagement,validation_failed,2,0,12.117546800000127,False,False,1.0,1.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Termination for Convenience,validation_failed,1,0,23.527306200005114,False,False,1.0,1.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Rofr/Rofo/Rofn,not_found,0,0,0.025051500007975847,False,False,1.0,1.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Change of Control,found,2,1,24.43011849996401,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Anti-Assignment,validation_failed,2,0,13.845365800021682,True,False,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Revenue/Profit Sharing,not_found,0,0,0.019228699966333807,False,False,1.0,1.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Price Restrictions,not_found,0,0,0.040743299992755055,False,False,1.0,1.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Minimum Commitment,validation_failed,2,0,20.943963500030804,True,False,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Volume Restriction,not_found,0,0,0.012578300025779754,True,False,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,IP Ownership Assignment,found,2,1,9.366451099980623,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Joint IP Ownership,found,2,1,9.140082599944435,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,License Grant,found,2,1,15.919964700005949,True,True,0.14285714285714285,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Non-Transferable License,found,2,1,10.774110800004564,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Affiliate License-Licensor,found,2,2,5.6208811000105925,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Affiliate License-Licensee,found,2,1,5.214650099980645,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Unlimited/All-You-Can-Eat-License,validation_failed,2,0,15.239169400010724,False,False,1.0,1.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Irrevocable or Perpetual License,validation_failed,2,0,17.668836099968757,False,False,1.0,1.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Source Code Escrow,not_found,0,0,0.01517889997921884,False,False,1.0,1.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Post-Termination Services,found,2,1,16.501622399955522,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Audit Rights,found,2,1,23.398189299972728,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Uncapped Liability,found,2,1,24.512707499961834,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Cap on Liability,found,2,1,27.754915600002278,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Liquidated Damages,validation_failed,2,0,20.16267119999975,False,False,1.0,1.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Warranty Duration,not_found,0,0,0.011310999980196357,False,False,1.0,1.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Insurance,not_found,0,0,0.007721400004811585,False,False,1.0,1.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Covenant Not to Sue,found,2,1,25.160321199975442,False,True,0.0,0.0
+ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT,Third Party Beneficiary,validation_failed,1,0,20.132627499988303,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Document Name,found,2,1,11.858222599956207,True,True,0.09523809523809523,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Parties,found,1,1,17.53147370001534,True,True,0.04324324324324325,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Agreement Date,validation_failed,2,0,27.996163500007242,True,False,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Effective Date,validation_failed,2,0,18.434069599956274,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Expiration Date,validation_failed,1,0,15.630934499960858,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Renewal Term,validation_failed,1,0,18.682996799994726,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Notice Period to Terminate Renewal,found,2,2,22.274976299959235,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Governing Law,validation_failed,2,0,11.233929599984549,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Most Favored Nation,not_found,0,0,0.0026892999885603786,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Non-Compete,found,2,2,13.620576599962078,True,True,0.2726868391120375,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Exclusivity,not_found,0,0,0.0022843999904580414,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,No-Solicit of Customers,found,2,2,14.325591100030579,True,True,0.2159875892752605,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Competitive Restriction Exception,validation_failed,2,0,16.547429700032808,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,No-Solicit of Employees,found,2,2,14.41886809997959,True,True,0.25867012444581383,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Non-Disparagement,found,2,1,4.779530800005887,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Termination for Convenience,validation_failed,2,0,16.147935699962545,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Rofr/Rofo/Rofn,not_found,0,0,0.006017200008500367,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Change of Control,validation_failed,1,0,15.514347599993926,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Anti-Assignment,not_found,0,0,0.0026558000245131552,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Revenue/Profit Sharing,not_found,0,0,0.0026009000139310956,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Price Restrictions,not_found,0,0,0.0028445000061765313,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Minimum Commitment,not_found,0,0,0.0022969000274315476,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Volume Restriction,validation_failed,2,0,5.963403699977789,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,IP Ownership Assignment,not_found,0,0,0.00271869997959584,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Joint IP Ownership,not_found,0,0,0.003064099990297109,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,License Grant,not_found,0,0,0.002435099973808974,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Non-Transferable License,found,2,1,6.082223300007172,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Affiliate License-Licensor,not_found,0,0,0.003317900002002716,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Affiliate License-Licensee,not_found,0,0,0.003062099975068122,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Unlimited/All-You-Can-Eat-License,found,2,1,15.972335700003896,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Irrevocable or Perpetual License,validation_failed,2,0,27.142966100014746,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Source Code Escrow,found,2,1,23.42037240002537,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Post-Termination Services,validation_failed,2,0,19.271289099997375,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Audit Rights,not_found,0,0,0.0027847999590449035,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Uncapped Liability,not_found,0,0,0.002624399960041046,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Cap on Liability,validation_failed,2,0,13.366825600038283,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Liquidated Damages,not_found,0,0,0.002626500034239143,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Warranty Duration,not_found,0,0,0.002480700029991567,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Insurance,not_found,0,0,0.002124299993738532,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Covenant Not to Sue,found,2,1,18.281661400047597,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3,Third Party Beneficiary,found,2,2,7.7901974999695085,True,True,0.7155963302752294,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Document Name,found,2,2,15.03604809998069,True,True,0.060606060606060615,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Parties,validation_failed,2,0,15.462084500002675,True,False,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Agreement Date,found,2,2,15.278296500036959,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Effective Date,found,2,1,15.887179099954665,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Expiration Date,validation_failed,1,0,18.54552079999121,True,False,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Renewal Term,found,2,1,24.72578879998764,True,True,0.2857142857142857,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Notice Period to Terminate Renewal,found,1,1,15.01600070000859,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Governing Law,validation_failed,2,0,19.98752439999953,True,False,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Most Favored Nation,found,2,1,18.94301509996876,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Non-Compete,found,2,1,24.673627300013322,True,True,0.1232323086793923,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Exclusivity,not_found,0,0,0.1512413999880664,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,No-Solicit of Customers,found,2,1,24.55608890001895,True,True,0.1865203761755486,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Competitive Restriction Exception,validation_failed,2,0,21.22890429996187,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,No-Solicit of Employees,found,2,1,23.659925599989947,True,True,0.17140075453328465,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Non-Disparagement,found,1,1,14.625700499978848,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Termination for Convenience,validation_failed,1,0,16.54327300004661,True,False,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Rofr/Rofo/Rofn,not_found,0,0,0.38788929994916543,True,False,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Change of Control,validation_failed,2,0,15.47805169998901,True,False,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Anti-Assignment,found,2,1,17.81919279997237,True,True,0.07692307692307693,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Revenue/Profit Sharing,found,2,1,14.84486760001164,True,True,0.2946104494540523,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Price Restrictions,validation_failed,2,0,21.167490200023167,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Minimum Commitment,validation_failed,2,0,12.846489000017755,True,False,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Volume Restriction,found,1,1,16.271393699978944,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,IP Ownership Assignment,validation_failed,1,0,23.047980699979234,True,False,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Joint IP Ownership,validation_failed,2,0,17.180921700026374,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,License Grant,found,2,1,15.869776600040495,True,True,0.2071981621713605,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Non-Transferable License,validation_failed,2,0,15.517199900001287,True,False,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Affiliate License-Licensor,found,1,1,16.811596399988048,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Affiliate License-Licensee,found,1,1,22.99329440004658,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Unlimited/All-You-Can-Eat-License,found,2,2,21.588417499966454,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Irrevocable or Perpetual License,validation_failed,2,0,16.737761399999727,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Source Code Escrow,validation_failed,1,0,17.234497800003737,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Post-Termination Services,found,2,1,21.8266931999824,True,True,0.22042353670354967,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Audit Rights,found,2,1,18.173237800016068,True,True,0.5154330446084342,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Uncapped Liability,found,1,1,17.217875799979083,False,True,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Cap on Liability,found,2,1,17.724875599960797,True,True,0.13166760247052217,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Liquidated Damages,found,2,2,17.595766499987803,True,True,0.42041230185049167,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Warranty Duration,validation_failed,2,0,15.263428000034764,False,False,1.0,1.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Insurance,validation_failed,1,0,16.288431000022683,True,False,0.0,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Covenant Not to Sue,found,2,2,16.470478900009766,True,True,0.25131287221595894,0.0
+PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1,Third Party Beneficiary,validation_failed,1,0,15.630554800038226,False,False,1.0,1.0

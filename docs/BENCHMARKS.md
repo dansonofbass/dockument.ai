@@ -1,15 +1,7 @@
-# Measured baseline
+# Measured results
 
-See reports/evaluations/latest.json for the actual run configuration, sample size, duration and scores. The first smoke run returned presence precision 0.5, recall 0.06977, F1 0.12245, positive span token F1 0.03357 and positive exact match 0.0. These poor results illustrate baseline limitations. Three documents cannot justify P95/P99 or production throughput claims. No comparative model or parser benchmark is complete.
+See [evaluation](EVALUATION.md), [pipeline](PIPELINE.md) and the machine-readable `reports/` artifacts. Baseline full-test covers 102 official held-out contracts; Qwen smoke covers three training-derived validation contracts. They answer different scope questions and should be compared only on matching profiles. Five complete baseline profiles and the complete Qwen smoke profile are available in the dashboard.
 
-## Implementation
+The host is Windows 11, Intel Core Ultra 5 135U, 15.43 GiB total RAM, CPU inference, often around 1 GiB free during verification. OCR and inference were measured under variable competing load. No GPU, throughput SLA, p95 latency, broad OCR accuracy or larger-model benchmark is claimed. Qwen's three-document category durations sum to about 28 minutes; 50–102 fresh contracts imply many hours on this CPU, and actual resumable progress must be reported separately from extrapolation.
 
-`reports/evaluations/latest.json`
-
-## Reproduce and verify
-
-Re-run smoke using the pinned dataset manifest and compare saved raw predictions. Do not tune against official test labels.
-
-## Trade-off and next decision
-
-Read the related ADR and `docs/PROJECT_STATUS.md` before changing supported behavior. Adapter existence is separate from verified runtime compatibility. Changes to parsing, schema, prompts or extraction require cache-version changes and a new saved evaluation run.
+The parser comparison uses original synthetic two-page native, scanned and mixed fixtures, not confidential contracts. Timings include conversion startup. PostgreSQL recovery is a correctness experiment, not queue throughput. Keep these distinctions when explaining performance in an interview.

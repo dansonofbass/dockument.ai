@@ -2,9 +2,16 @@
 import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { API, download, request } from "@/lib/api";
-import type { Document, Extraction } from "@/lib/types";
+import type { Document, Extraction, Evidence } from "@/lib/types";
 import PdfViewer from "./pdf-viewer";
 export default function ReviewWorkspace() {
+  return process.env.NEXT_PUBLIC_DEMO_ONLY === "1" ? (
+    <PublicReview />
+  ) : (
+    <LocalReview />
+  );
+}
+function PublicReview() {
   if (process.env.NEXT_PUBLIC_DEMO_ONLY === "1")
     return (
       <div className="wrap section">
@@ -15,16 +22,25 @@ export default function ReviewWorkspace() {
         </p>
       </div>
     );
+  return null;
+}
+function LocalReview() {
   const id = useSearchParams().get("id");
   const [doc, setDoc] = useState<Document | null>(null);
   const [results, setResults] = useState<Extraction[]>([]);
   const [error, setError] = useState("");
+  const [starting, setStarting] = useState(false);
   const [provider, setProvider] = useState("ollama");
   const [parser, setParser] = useState("auto");
   const [page, setPage] = useState(1);
   const [zoom, setZoom] = useState(100);
   const [filter, setFilter] = useState("");
   const [pdf, setPdf] = useState("");
+  const [highlight, setHighlight] = useState<{
+    page: number;
+    box: number[];
+    origin: string;
+  } | null>(null);
   const load = useCallback(async () => {
     if (!id) return;
     try {
@@ -40,6 +56,8 @@ export default function ReviewWorkspace() {
     }
   }, [id]);
   useEffect(() => {
+    // load awaits both HTTP responses before state updates; this starts the subscription.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void load();
     const t = setInterval(() => void load(), 2500);
     return () => clearInterval(t);
@@ -62,6 +80,7 @@ export default function ReviewWorkspace() {
     };
   }, [id]);
   async function startProcessing() {
+    setStarting(true);
     try {
       await request("/documents/" + id + "/process", {
         method: "POST",
@@ -70,6 +89,8 @@ export default function ReviewWorkspace() {
       await load();
     } catch (e) {
       setError((e as Error).message);
+    } finally {
+      setStarting(false);
     }
   }
   if (!id)
@@ -112,10 +133,12 @@ export default function ReviewWorkspace() {
         </label>
         <button
           className="button"
-          disabled={["running", "queued"].includes(doc?.job?.state || "")}
+          disabled={
+            starting || ["running", "queued"].includes(doc?.job?.state || "")
+          }
           onClick={() => void startProcessing()}
         >
-          Process / retry
+          {starting ? "Starting…" : "Process / retry"}
         </button>
         {doc?.job && ["queued", "running"].includes(doc.job.state) && (
           <button
@@ -130,11 +153,17 @@ export default function ReviewWorkspace() {
           </button>
         )}
       </div>
-      {doc?.job && (
+      {starting ? (
         <p className="notice" role="status">
-          {doc.job.state} · {doc.job.stage} · attempt {doc.job.attempts}
-          {doc.job.error && " · " + doc.job.error}
+          Starting processing…
         </p>
+      ) : (
+        doc?.job && (
+          <p className="notice" role="status">
+            {doc.job.state} · {doc.job.stage} · attempt {doc.job.attempts}
+            {doc.job.error && " · " + doc.job.error}
+          </p>
+        )
       )}
       {doc?.canonical?.warnings.map((w) => (
         <p key={w} className="notice">
@@ -175,7 +204,14 @@ export default function ReviewWorkspace() {
               </select>
             </label>
           </div>
-          {pdf && <PdfViewer url={pdf} page={page} zoom={zoom} />}
+          {pdf && (
+            <PdfViewer
+              url={pdf}
+              page={page}
+              zoom={zoom}
+              highlight={highlight?.page === page ? highlight : null}
+            />
+          )}
           <details>
             <summary>Parsed source text · page {page}</summary>
             <pre className="source-text">
@@ -222,7 +258,23 @@ export default function ReviewWorkspace() {
             </p>
           )}
           {visible.map((r) => (
-            <ResultCard key={r.id} result={r} onPage={setPage} onSaved={load} />
+            <ResultCard
+              key={r.id}
+              result={r}
+              onPage={(e) => {
+                setPage(e.page);
+                setHighlight(
+                  e.bounding_box && e.bounding_box_origin
+                    ? {
+                        page: e.page,
+                        box: e.bounding_box,
+                        origin: e.bounding_box_origin,
+                      }
+                    : null,
+                );
+              }}
+              onSaved={load}
+            />
           ))}
         </section>
       </div>
@@ -235,7 +287,7 @@ function ResultCard({
   onSaved,
 }: {
   result: Extraction;
-  onPage: (p: number) => void;
+  onPage: (e: Evidence) => void;
   onSaved: () => Promise<void>;
 }) {
   const [value, setValue] = useState(
@@ -276,7 +328,7 @@ function ResultCard({
         .map((e, i) => (
           <blockquote key={i}>
             <p>{e.quote}</p>
-            <button onClick={() => onPage(e.page)}>View page {e.page}</button>
+            <button onClick={() => onPage(e)}>View page {e.page}</button>
           </blockquote>
         ))}
       <label>

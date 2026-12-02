@@ -5,13 +5,11 @@ describe("API errors", () => {
   it("keeps server error details", async () => {
     vi.stubGlobal(
       "fetch",
-      vi
-        .fn()
-        .mockResolvedValue(
-          new Response(JSON.stringify({ detail: "Model unavailable" }), {
-            status: 503,
-          }),
-        ),
+      vi.fn().mockResolvedValue(
+        new Response(JSON.stringify({ detail: "Model unavailable" }), {
+          status: 503,
+        }),
+      ),
     );
     await expect(request("/readiness")).rejects.toThrow("Model unavailable");
   });

@@ -1,7 +1,9 @@
 """Local PDF parsers. No network fetches or remote OCR."""
 
 import hashlib
+import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -98,34 +100,101 @@ class DoclingParser:
     def parse(self, path: Path, document_id: str, filename: str) -> CanonicalDocument:
         # Optional dependencies imported only when the layout route is selected.
         try:
+            from docling.datamodel.accelerator_options import AcceleratorOptions
             from docling.datamodel.base_models import InputFormat
-            from docling.datamodel.pipeline_options import PdfPipelineOptions, TesseractCliOcrOptions
+            from docling.datamodel.object_detection_engine_options import (
+                OnnxRuntimeObjectDetectionEngineOptions,
+            )
+            from docling.datamodel.pipeline_options import (
+                PdfPipelineOptions,
+                RapidOcrOptions,
+                TesseractCliOcrOptions,
+            )
             from docling.document_converter import DocumentConverter, PdfFormatOption
         except ImportError as exc:
             raise RuntimeError("Docling is not installed; install the layout extra with Python 3.12") from exc
         started = time.perf_counter()
-        options = PdfPipelineOptions(do_ocr=True, do_table_structure=True)
-        options.ocr_options = TesseractCliOcrOptions(force_full_page_ocr=False, lang=["eng"])
+        options = PdfPipelineOptions(
+            do_ocr=True,
+            do_table_structure=True,
+            document_timeout=110,
+            enable_remote_services=False,
+            allow_external_plugins=False,
+            accelerator_options=AcceleratorOptions(device="cpu", num_threads=2),
+        )
+        artifacts = Path(os.getenv("DOCLING_ARTIFACTS_PATH", ".cache/docling-models")).resolve()
+        if not artifacts.exists():
+            raise RuntimeError("Local Docling models are absent; run scripts/acquire_layout_models.py")
+        options.artifacts_path = artifacts
+        options.layout_options.engine_options = OnnxRuntimeObjectDetectionEngineOptions()
+        options.ocr_options = RapidOcrOptions(
+            backend="onnxruntime",
+            lang=["iso:en"],
+            scale=2.0,
+            rapidocr_params={
+                "EngineConfig.onnxruntime.intra_op_num_threads": 2,
+                "EngineConfig.onnxruntime.inter_op_num_threads": 1,
+            },
+        )
+        tesseract = os.getenv("TESSERACT_CMD") or shutil.which("tesseract")
+        windows_tesseract = Path("C:/Program Files/Tesseract-OCR/tesseract.exe")
+        if not tesseract and windows_tesseract.exists():
+            tesseract = str(windows_tesseract)
+        if tesseract:
+            options.ocr_options = TesseractCliOcrOptions(lang=["eng"], tesseract_cmd=tesseract)
         converter = DocumentConverter(
             format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=options)}
         )
         result = converter.convert(path).document
         native = NativeParser().parse(path, document_id, filename)
-        collected: dict[int, list[str]] = {p.number: [] for p in native.pages}
+        collected: dict[int, list[Block]] = {p.number: [] for p in native.pages}
+        tables: dict[int, list[dict]] = {p.number: [] for p in native.pages}
         for item, _level in result.iterate_items():
             text = getattr(item, "text", "")
             if not text and hasattr(item, "export_to_markdown"):
                 text = item.export_to_markdown(doc=result)
-            for number in dict.fromkeys(prov.page_no for prov in getattr(item, "prov", [])):
+            for prov in getattr(item, "prov", []):
+                number = prov.page_no
                 if text and number in collected:
-                    collected[number].append(text)
-        native.pages = [
-            page(p.number, "\n\n".join(collected[p.number]) or p.text, ocr=len(p.text.strip()) < 40)
-            for p in native.pages
-        ]
-        native.parser = "docling+tesseract"
+                    start = sum(len(b.text) + 2 for b in collected[number])
+                    piece = text
+                    if len(item.prov) > 1 and hasattr(item, "text"):
+                        left, right = prov.charspan
+                        piece = text[left:right]
+                    if not piece:
+                        continue
+                    bbox = prov.bbox
+                    collected[number].append(
+                        Block(
+                            id=f"p{number}-b{len(collected[number])}",
+                            text=piece,
+                            start=start,
+                            end=start + len(piece),
+                            kind=str(getattr(item, "label", "paragraph")),
+                            bbox=[bbox.l, bbox.t, bbox.r, bbox.b],
+                            bbox_origin=str(bbox.coord_origin.value),
+                        )
+                    )
+                    if hasattr(item, "data") and "table" in str(getattr(item, "label", "")):
+                        tables[number].append(item.data.model_dump(mode="json"))
+        native.pages = []
+        for p in NativeParser().parse(path, document_id, filename).pages:
+            blocks = collected[p.number]
+            parsed_page = result.pages.get(p.number)
+            size = parsed_page.size if parsed_page else None
+            native.pages.append(
+                Page(
+                    number=p.number,
+                    text="\n\n".join(b.text for b in blocks) or p.text,
+                    blocks=blocks or p.blocks,
+                    ocr=len(p.text.strip()) < 40,
+                    width=size.width if size else None,
+                    height=size.height if size else None,
+                    tables=tables[p.number],
+                )
+            )
+        native.parser = "docling+tesseract" if tesseract else "docling+rapidocr-onnx"
         native.route_reason = "explicit layout override or sparse native page"
-        native.warnings.append("Geometry omitted: canonical block offsets refer to reconstructed page text")
         native.duration_seconds = time.perf_counter() - started
         return native
 

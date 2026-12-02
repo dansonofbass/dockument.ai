@@ -1,0 +1,12 @@
+{
+  "provider": "baseline",
+  "model": "none",
+  "model_digest": "none",
+  "chunking": "structure",
+  "schema": "d141be35c96cab3f188b251e57c46eae3422e88860ece876302ad1d83f9a25de",
+  "extraction": "241861261c1e360f8954f4354c25596138657b599136f025531046765ca9cef9",
+  "prompt": "aa900941294ec419f18492cfcf2487985bc3ec388a58e0c968c3ad4f9c70d8be",
+  "retrieval": "121bec24fcc010cdd2fa262bc47263dd4651d874272bf96993e9b2b879675ff9",
+  "source_sha256": "007b6a40b0c65247f881627375c3d2e9b6aeeb5dfa89957494feed0765a1a073",
+  "scorer": "symmetric-span-v2"
+}

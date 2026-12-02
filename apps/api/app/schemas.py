@@ -1,8 +1,8 @@
 """Versioned interchange types. Offsets are page-local Python Unicode indices; pages start at 1."""
 
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, StringConstraints, model_validator
 
 
 class Block(BaseModel):
@@ -12,6 +12,7 @@ class Block(BaseModel):
     end: int
     kind: str = "paragraph"
     bbox: list[float] | None = None
+    bbox_origin: str | None = None
 
 
 class Page(BaseModel):
@@ -19,6 +20,9 @@ class Page(BaseModel):
     text: str
     blocks: list[Block] = Field(default_factory=list)
     ocr: bool = False
+    width: float | None = None
+    height: float | None = None
+    tables: list[dict] = Field(default_factory=list)
 
 
 class CanonicalDocument(BaseModel):
@@ -41,6 +45,7 @@ class Evidence(BaseModel):
     char_end: int = Field(ge=1)
     block_id: str | None = None
     bounding_box: list[float] | None = None
+    bounding_box_origin: str | None = None
     match: Literal["exact", "whitespace_normalized"] = "exact"
 
 
@@ -69,7 +74,7 @@ class Extraction(BaseModel):
 class ModelAnswer(BaseModel):
     """The local model supplies quotes, never trusted coordinates or confidence percentages."""
 
-    quotes: list[str] = Field(max_length=8)
+    quotes: list[Annotated[str, StringConstraints(max_length=280)]] = Field(max_length=2)
 
 
 class ReviewInput(BaseModel):

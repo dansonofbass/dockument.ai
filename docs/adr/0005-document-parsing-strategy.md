@@ -1,43 +1,19 @@
-# ADR 0005: pypdf plus optional Docling
+# ADR 0005: Native fast path, real Docling layout
 
-Status: accepted for the initial implementation; unverified integrations remain conditional.
+Status: accepted and verified within the disclosed local scope, 2026-12-03.
 
-## Context and problem
+## Decision and evidence
 
-Native PDFs and scans have different cost and failure profiles.
+Native pypdf is the default for adequate text. Docling 2.156.0 with ONNX Heron/TableFormer preserves real provenance and table structure when layout is requested or a page is sparse. On the synthetic native fixture pypdf took 0.033 seconds versus 41.21 seconds for explicit Docling; native-only scanned parsing yielded zero text.
 
-## Options considered
+## Alternatives and trade-offs
 
-pypdf plus optional Docling; OCR every file / single parser.
+Always Docling, always OCR, and native-only parsing were considered. Fast native text avoids startup cost; full layout remains optional. Nine genuine comparisons are in reports/parser-comparison.json. Complex tables and broad scanned contracts still require evaluation.
 
-## Decision and rationale
+## Implementation and verification
 
-pypdf plus optional Docling. Fast native path and replaceable layout adapter.
+`apps/api/app/parsing.py; scripts/verify_parsers.py; apps/api/tests/test_real_layout.py`. Follow docs/TESTING.md and the linked reports. Real OCR/model tests are opt-in and use local dependencies; ordinary CI cannot prove their runtime behavior.
 
-## Advantages
+## Operational consequences
 
-Fast native path and replaceable layout adapter.
-
-## Disadvantages
-
-Layout route and model licenses remain unverified.
-
-## Cost implications
-
-No mandatory paid service is introduced. Local hardware, storage and electricity still have costs.
-
-## Performance implications
-
-Do not assume a speedup without measurement. See the saved smoke run and current limitations; unsupported comparisons have no reported numbers.
-
-## Security implications
-
-Keep processing bound to localhost, treat document text as untrusted and preserve the explicit single-user boundary. No automatic remote fallback.
-
-## Revisit when
-
-A real acceptance test fails, measured quality is insufficient, resource usage exceeds host capacity or multi-user deployment is required. Update this record with measured evidence rather than replacing limitations with claims.
-
-## Implementation
-
-`apps/api/app/parsing.py`. See `docs/PROJECT_STATUS.md` for verified behavior and `docs/TESTING.md` for reproduction.
+No mandatory paid service. Models and documents remain local, ignored by Git. CPU/RAM limits and parser deadlines constrain concurrency. Revisit after a broader measured failure or a requirement for multi-user/distributed operation; preserve evidence and change configuration hashes when behavior changes.

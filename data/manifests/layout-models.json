@@ -1,0 +1,20 @@
+[
+  {
+    "repository": "docling-project/docling-layout-heron",
+    "revision": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
+    "license": "apache-2.0"
+  },
+  {
+    "repository": "docling-project/docling-layout-heron-onnx",
+    "revision": "40bde044036bb181c130ddf6c51792187268748f",
+    "license": "apache-2.0"
+  },
+  {
+    "repository": "docling-project/docling-models",
+    "revision": "2199320848bb9a8a519d22e4b528185a4f9a6f64",
+    "license": [
+      "cdla-permissive-2.0",
+      "apache-2.0"
+    ]
+  }
+]

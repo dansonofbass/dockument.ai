@@ -22,6 +22,7 @@ Start with PROJECT_STATUS and QUICKSTART. Phase 1 remains incomplete; read the l
 - [LICENSES](LICENSES.md)
 - [MODELS](MODELS.md)
 - [PIPELINE](PIPELINE.md)
+- [Phase 2 reuse](PHASE2_REUSE.md)
 - [PRODUCT](PRODUCT.md)
 - [PROJECT_STATUS](PROJECT_STATUS.md)
 - [QUICKSTART](QUICKSTART.md)

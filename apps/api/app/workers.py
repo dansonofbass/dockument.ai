@@ -5,6 +5,7 @@ import json
 import logging
 import time
 from datetime import timedelta
+from pathlib import Path
 from typing import cast
 from uuid import uuid4
 
@@ -25,11 +26,24 @@ def cache_key(checksum: str, config: dict) -> str:
     payload = {
         "input": checksum,
         "config": config,
-        "pipeline": "1.1.0",
-        "parser": "pypdf-v1/docling-v1",
+        "pipeline": "1.2.0",
+        "parser": "pypdf-v1/docling-geometry-v2",
         "chunking": "paragraph-1400-180-v1",
         "retrieval": "bm25-v1",
-        "prompt": "required-quotes-v2",
+        "prompt": "bounded-evidence-v3",
+        "implementation": hashlib.sha256(
+            b"".join(
+                (Path(__file__).parent / name).read_bytes()
+                for name in (
+                    "parsing.py",
+                    "extraction.py",
+                    "retrieval.py",
+                    "providers.py",
+                    "schemas.py",
+                    "normalization.py",
+                )
+            )
+        ).hexdigest(),
         "registry": hashlib.sha256(REGISTRY.read_bytes()).hexdigest(),
     }
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()

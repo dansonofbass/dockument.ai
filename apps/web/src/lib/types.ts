@@ -4,6 +4,8 @@ export type Evidence = {
   char_start: number;
   char_end: number;
   match: string;
+  bounding_box?: number[] | null;
+  bounding_box_origin?: string | null;
 };
 export type Extraction = {
   id?: string;

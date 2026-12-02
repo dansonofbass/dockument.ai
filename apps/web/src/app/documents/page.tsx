@@ -4,6 +4,13 @@ import Link from "next/link";
 import { request } from "@/lib/api";
 import type { Document } from "@/lib/types";
 export default function Documents() {
+  return process.env.NEXT_PUBLIC_DEMO_ONLY === "1" ? (
+    <PublicDocuments />
+  ) : (
+    <LocalDocuments />
+  );
+}
+function PublicDocuments() {
   if (process.env.NEXT_PUBLIC_DEMO_ONLY === "1")
     return (
       <div className="wrap section prose">
@@ -18,6 +25,9 @@ export default function Documents() {
         </Link>
       </div>
     );
+  return null;
+}
+function LocalDocuments() {
   const [docs, setDocs] = useState<Document[]>([]);
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState("all");
@@ -38,6 +48,8 @@ export default function Documents() {
     }
   }, [q]);
   useEffect(() => {
+    // load awaits HTTP before updating state; subscribe immediately, then poll.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void load();
     const t = setInterval(() => void load(), 3000);
     return () => clearInterval(t);

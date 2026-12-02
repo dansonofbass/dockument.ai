@@ -1,0 +1,26 @@
+[
+  {
+    "file": "baseline-development-structure.json",
+    "label": "baseline \u00b7 training-derived validation \u00b7 10 contracts"
+  },
+  {
+    "file": "baseline-extended-structure.json",
+    "label": "baseline \u00b7 training-derived validation \u00b7 25 contracts"
+  },
+  {
+    "file": "baseline-full-test-structure.json",
+    "label": "baseline \u00b7 official held-out test subset \u00b7 102 contracts"
+  },
+  {
+    "file": "baseline-heldout-structure.json",
+    "label": "baseline \u00b7 official held-out test subset \u00b7 50 contracts"
+  },
+  {
+    "file": "baseline-smoke-structure.json",
+    "label": "baseline \u00b7 training-derived validation \u00b7 3 contracts"
+  },
+  {
+    "file": "ollama-smoke-structure.json",
+    "label": "ollama \u00b7 training-derived validation \u00b7 3 contracts"
+  }
+]

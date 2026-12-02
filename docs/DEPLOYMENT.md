@@ -1,15 +1,11 @@
-# Deployment
+# Deployment modes
 
-Native Windows development is the verified execution path. Docker Compose defines PostgreSQL, migrations, API, worker and static frontend. Docker daemon was unavailable, so container build and production-like PostgreSQL execution are unverified. The bundled password is development-only and the database has no host port. Host Ollama is reached through host.docker.internal; do not broaden Ollama binding beyond a trusted container network. Public sample hosting must contain synthetic artifacts only, with live upload disabled.
+Full native local execution and core Docker Compose are verified. Public demo: https://dockument-ai-contracts.elegantninja256.chatgpt.site . Public source: https://github.com/dansonofbass/dockument.ai . The demo contains synthetic precomputed samples and aggregate evaluation artifacts, with live uploads/review/API inference disabled by NEXT_PUBLIC_DEMO_ONLY=1.
 
-## Implementation
+`docker compose up --build` starts PostgreSQL 17.7, migrations, API, durable worker and static frontend. Ports 8000/3000 bind loopback; PostgreSQL has no default host port. Stop native services on those ports first. Named volumes persist files and the database. The development database password is not a production credential. The non-root image creates/chowns its files directory before mounting a fresh named volume.
 
-`docker-compose.yml`
+Actual HTTP upload→41 baseline results→human review→JSON export passed in containers. Full native Docling/Tesseract/Qwen also passed; the optional layout stack is not included in the core image and full layout-enabled containers are unverified. On this Windows host the container can reach host Ollama through host.docker.internal; networking varies across platforms. Never expose Ollama to an untrusted network.
 
-## Reproduce and verify
+Sites publishing reuses apps/web/.openai/hosting.json project identity, builds with sample mode, pushes matching source, packages the static output and deploys a saved version. reports/site-publication.json records native returned status. A remote tool success is publication evidence, not independent browser route validation. Keep underlying CUAD contracts, weights, credentials, environment files and raw checkpoints out of both source and hosted artifacts.
 
-Start Docker Desktop, run docker compose config then docker compose up --build. Verify readiness, process the synthetic sample, restart the worker during a job and test recovery.
-
-## Trade-off and next decision
-
-Read the related ADR and `docs/PROJECT_STATUS.md` before changing supported behavior. Adapter existence is separate from verified runtime compatibility. Changes to parsing, schema, prompts or extraction require cache-version changes and a new saved evaluation run.
+For multi-user public operation, tenant authorization, storage isolation, TLS, proxy limits, malware/memory sandboxing, backup/restore and monitoring need a separate design. Current supported private processing is local single-user. See SECURITY.md and PHASE2_REUSE.md.

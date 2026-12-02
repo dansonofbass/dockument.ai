@@ -1,48 +1,19 @@
-# ADR 0008: Propose Qwen2.5 1.5B via Ollama
+# ADR 0008: Verified Qwen2.5 0.5B CPU via Ollama
 
-Status: accepted for the initial implementation; unverified integrations remain conditional.
+Status: accepted and verified within the disclosed local scope, 2026-12-03.
 
-## Context and problem
+## Decision and evidence
 
-Host has 16 GB RAM but approximately 1 GB free.
+Use Qwen2.5:0.5b Q4_K_M on Ollama 0.40.19 CPU, 397,821,319 bytes, Apache-2.0. Larger 1.5B/7B models were not verified on this memory-constrained host. No paid or cloud fallback. Temperature 0, context 2048, output 256 tokens, four threads, two quotes bounded at 280 characters.
 
-## Options considered
+## Alternatives and trade-offs
 
-Propose Qwen2.5 1.5B via Ollama; Larger 7B / proprietary API.
+The 600-token output attempt exhausted its budget with malformed JSON. Bounded excerpts allowed a complete three-contract labeled run, but it still had 41 category schema failures, zero positive-span exact match and presence F1 0.510204. Quotes are experimental evidence candidates, not reliable legal conclusions. Hash/model-digest keyed checkpoints preserve interrupted work.
 
-## Decision and rationale
+## Implementation and verification
 
-Propose Qwen2.5 1.5B via Ollama. Small Apache-2.0 model candidate and JSON schema support.
+`apps/api/app/providers.py; apps/api/app/schemas.py; reports/evaluations/runs/ollama-smoke-structure/summary.json`. Follow docs/TESTING.md and the linked reports. Real OCR/model tests are opt-in and use local dependencies; ordinary CI cannot prove their runtime behavior.
 
-## Advantages
+## Operational consequences
 
-Small Apache-2.0 model candidate and JSON schema support.
-
-## Disadvantages
-
-Not executed; selection must be validated after freeing RAM.
-
-## Cost implications
-
-No mandatory paid service is introduced. Local hardware, storage and electricity still have costs.
-
-## Performance implications
-
-Do not assume a speedup without measurement. See the saved smoke run and current limitations; unsupported comparisons have no reported numbers.
-
-## Security implications
-
-Keep processing bound to localhost, treat document text as untrusted and preserve the explicit single-user boundary. No automatic remote fallback.
-
-## Revisit when
-
-A real acceptance test fails, measured quality is insufficient, resource usage exceeds host capacity or multi-user deployment is required. Update this record with measured evidence rather than replacing limitations with claims.
-
-## Implementation
-
-`apps/api/app/providers.py`. See `docs/PROJECT_STATUS.md` for verified behavior and `docs/TESTING.md` for reproduction.
-
-
-## Revised after actual experiment
-
-Selected qwen2.5:0.5b Q4_K_M for the verified small-memory CPU path. Ollama 0.40.19 completed a synthetic 41-category run in 28.50 seconds, with eight source-backed categories and one evidence validation failure. The 1.5B model remains a future comparison. Exact digest and license are recorded in reports/local-model-smoke.json and local-model-metadata.json. This supersedes the initial unexecuted proposal above; no labeled model benchmark is claimed.
+No mandatory paid service. Models and documents remain local, ignored by Git. CPU/RAM limits and parser deadlines constrain concurrency. Revisit after a broader measured failure or a requirement for multi-user/distributed operation; preserve evidence and change configuration hashes when behavior changes.

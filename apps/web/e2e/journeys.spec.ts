@@ -5,6 +5,7 @@ test("landing, sample evidence and export", async ({ page }, testInfo) => {
   await expect(
     page.getByRole("heading", { name: "From contracts to structured data." }),
   ).toBeVisible();
+  await expect(page.getByText("Source verified", { exact: true })).toBeVisible();
   await page.screenshot({
     path: `../../design/screenshots/landing-${testInfo.project.name}.png`,
     fullPage: true,
@@ -52,7 +53,9 @@ test("upload, process, review and export", async ({ page }) => {
   await expect(result).toContainText("human review edited");
   await page.reload();
   await page.getByLabel("Category filter").fill("governing law");
-  await expect(page.locator(".result-card").getByLabel("Reviewed value")).toHaveValue("New York");
+  await expect(
+    page.locator(".result-card").getByLabel("Reviewed value"),
+  ).toHaveValue("New York");
   await result.getByRole("button", { name: "View page 1" }).click();
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "CSV", exact: true }).click();

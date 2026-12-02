@@ -1,43 +1,19 @@
-# ADR 0006: Sparse text heuristic
+# ADR 0006: Sparse-page routing and Tesseract fallback
 
-Status: accepted for the initial implementation; unverified integrations remain conditional.
+Status: accepted and verified within the disclosed local scope, 2026-12-03.
 
-## Context and problem
+## Decision and evidence
 
-OCR should run only when justified by page inspection.
+A page below 40 non-whitespace characters routes the whole PDF to Docling. Local Tesseract CLI English OCR is selected when installed; RapidOCR ONNX is the fallback. Full-page OCR forcing stays off for mixed PDFs. Remote services and external plugins are disabled.
 
-## Options considered
+## Alternatives and trade-offs
 
-Sparse text heuristic; Always OCR / manual only.
+RapidOCR repeatedly exceeded the 110-second budget on this CPU. Tesseract successfully processed the two-page scan (50.89 seconds explicit, 35.96 seconds auto) and mixed PDF (37.20 seconds auto, OCR page 2). Small-region orientation warnings occurred. This is host-specific evidence, not a universal engine ranking. The heuristic remains uncalibrated.
 
-## Decision and rationale
+## Implementation and verification
 
-Sparse text heuristic. Low setup complexity.
+`apps/api/app/parsing.py; scripts/acquire_layout_models.py; reports/parser-comparison.json`. Follow docs/TESTING.md and the linked reports. Real OCR/model tests are opt-in and use local dependencies; ordinary CI cannot prove their runtime behavior.
 
-## Advantages
+## Operational consequences
 
-Low setup complexity.
-
-## Disadvantages
-
-40-character threshold is not calibrated; image-only and complex pages need richer signals.
-
-## Cost implications
-
-No mandatory paid service is introduced. Local hardware, storage and electricity still have costs.
-
-## Performance implications
-
-Do not assume a speedup without measurement. See the saved smoke run and current limitations; unsupported comparisons have no reported numbers.
-
-## Security implications
-
-Keep processing bound to localhost, treat document text as untrusted and preserve the explicit single-user boundary. No automatic remote fallback.
-
-## Revisit when
-
-A real acceptance test fails, measured quality is insufficient, resource usage exceeds host capacity or multi-user deployment is required. Update this record with measured evidence rather than replacing limitations with claims.
-
-## Implementation
-
-`apps/api/app/parsing.py`. See `docs/PROJECT_STATUS.md` for verified behavior and `docs/TESTING.md` for reproduction.
+No mandatory paid service. Models and documents remain local, ignored by Git. CPU/RAM limits and parser deadlines constrain concurrency. Revisit after a broader measured failure or a requirement for multi-user/distributed operation; preserve evidence and change configuration hashes when behavior changes.

@@ -1,0 +1,8 @@
+{
+  "engine": "real PostgreSQL",
+  "crashed_child_exit": 7,
+  "concurrent_claimers": 4,
+  "successful_recovery_claims": 1,
+  "old_lease_replaced": true,
+  "lease_expiry": "deterministically aged in test after real child crash; not five minutes elapsed"
+}

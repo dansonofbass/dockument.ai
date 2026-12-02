@@ -1,6 +1,6 @@
 # Architecture
 
-A modular monolith separates HTTP, parsing, retrieval, extraction, provider I/O, storage and job execution. The browser never performs private inference. The worker polls durable database rows; frontend polling is simpler than SSE for a single user. SQLite is the verified native path; PostgreSQL is configured but requires a running server for acceptance.
+A modular monolith separates HTTP, parsing, retrieval, extraction, provider I/O, storage and job execution. The browser never performs private inference. The worker polls durable database rows; frontend polling is simpler than SSE for a single user. SQLite and PostgreSQL 17.7 have both been verified. PostgreSQL ran migrations, concurrent recovery, actual container API/worker persistence and review/export.
 
 ## Implementation
 

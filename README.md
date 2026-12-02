@@ -2,7 +2,7 @@
 
 Local-first contract intelligence with source evidence and human review.
 
-**Phase 1 is in development, not complete.** Native PDF → deterministic extraction → review → JSON/CSV works locally. A genuine CPU model smoke run is verified. Scanned OCR, Docling runtime verification and PostgreSQL acceptance remain blocked or unfinished. See [project status](docs/PROJECT_STATUS.md).
+**Phase 1 remains incomplete.** Real native/scanned/mixed PDF processing, Docling/Tesseract OCR, local Qwen, PostgreSQL/Docker and upload→review→export are verified. All 510 CUAD PDFs are aligned; baseline evaluation covers the 102-contract official test. Experimental model quality and larger model evaluations remain limited. See [project status](docs/PROJECT_STATUS.md).
 
 The Next.js frontend includes an original dark landing page, a clearly labeled precomputed synthetic playground, local document management, PDF review workspace, generated evaluation dashboard and documentation routes. The FastAPI backend uses SQLAlchemy, Alembic, durable leased jobs and local filesystem storage. No mandatory paid API is used.
 
@@ -34,13 +34,13 @@ npm.cmd run dev
 
 Open http://127.0.0.1:3000. Upload `apps/web/public/samples/contract.pdf`, choose **Deterministic baseline**, and process. The default Ollama mode requires an installed local server and model; it fails explicitly when absent.
 
-Core dependencies were installed and verified with Python 3.14.7 and Node 24.18.0 on Windows 11. Python 3.12 is recommended for the optional layout stack, whose complete runtime compatibility is not verified. On Unix, replace `.venv/Scripts/python` with `.venv/bin/python` and `npm.cmd` with `npm`.
+Core dependencies were installed and verified with Python 3.14.7 and Node 24.18.0 on Windows 11. The optional Docling 2.156.0 stack also ran on Python 3.14.7 here; its separate Windows freeze is apps/api/requirements-layout.lock and is not a portable Linux lock. On Unix, replace `.venv/Scripts/python` with `.venv/bin/python` and `npm.cmd` with `npm`.
 
 ## Optional local model and OCR
 
-Install Ollama separately, verify the model license, then `ollama pull qwen2.5:0.5b`. Set `RUN_LOCAL_MODEL=1` and run `pytest apps/api/tests/test_local_model.py`. The model download is approximately 398 MB; allow several GB of free RAM for execution. Current host: 16 GB total RAM, only approximately 1 GB free during inspection, Intel Core Ultra 5 135U, approximately 15 GB free disk. A full synthetic 41-category pass took 28.50 seconds on CPU; this is not a throughput guarantee. No GPU inference has been verified.
+Install Ollama separately, verify the model license, then `ollama pull qwen2.5:0.5b`. Set `RUN_LOCAL_MODEL=1` and run `pytest apps/api/tests/test_local_model.py`. The model download is approximately 398 MB; allow several GB of free RAM for execution. Current host: 16 GB total RAM, only approximately 1 GB free during inspection, Intel Core Ultra 5 135U, disk usage depends on optional dependencies, caches and Docker layers. A full synthetic 41-category pass took 28.50 seconds on CPU; this is not a throughput guarantee. No GPU inference has been verified.
 
-Docling and Tesseract are optional and currently unverified. See [models](docs/MODELS.md), [pipeline](docs/PIPELINE.md), and [limitations](docs/KNOWN_LIMITATIONS.md). Never expose local Ollama publicly.
+Docling and Tesseract are optional and verified on original synthetic native/scanned/mixed fixtures. Install Tesseract separately, then the optional layout dependencies (`pip install -e "apps/api[layout]"`), and run `scripts/acquire_layout_models.py` before offline processing. See [models](docs/MODELS.md), [pipeline](docs/PIPELINE.md), and [limitations](docs/KNOWN_LIMITATIONS.md). Never expose local Ollama publicly.
 
 ## Data and evaluation
 
@@ -50,7 +50,7 @@ python datasets/scripts/acquire.py
 .venv/Scripts/python evaluation/scripts/run.py --profile smoke
 ```
 
-The acquisition script pins an upstream commit and records source checksums. It downloads official CUAD v1 annotated text, not the complete PDF corpus. The registry has 41 official categories. Baseline extraction covers 11 categories; registry completeness is not extraction accuracy. The measured three-document validation smoke evaluation is in [the report](reports/evaluations/latest.md); it is not an official CUAD benchmark. Full test evaluation and parser/model comparisons remain unfinished.
+The acquisition script pins an upstream commit and records source checksums. It downloads official CUAD v1 annotations. `datasets/scripts/acquire_pdfs.py` acquires the original PDF corpus; `datasets/scripts/align_pdfs.py` verifies all 510 mappings. The registry has 41 official categories. Baseline extraction covers 11 categories; registry completeness is not extraction accuracy. [Evaluation](docs/EVALUATION.md) documents actual baseline 3/10/25/50/102 profiles and Qwen smoke. Run `evaluation/scripts/resumable.py --provider baseline --profile full-test` with `PYTHONPATH=apps/api`; replace provider with ollama for local inference. Checkpoints and raw predictions remain ignored. These are custom scores, not the official CUAD scorer.
 
 ## Verify
 
@@ -62,13 +62,14 @@ $env:DATABASE_URL='sqlite:///./runtime/tests.db'
 .venv/Scripts/python -m mypy --config-file apps/api/pyproject.toml apps/api/app
 cd apps/web
 npm.cmd test
+npm.cmd run lint
 npm.cmd run typecheck
 npm.cmd run build
 # With API, worker and frontend running:
 npx.cmd playwright test
 ```
 
-Docker Compose is provided for PostgreSQL and local services, but has not been executed because the Docker daemon was unavailable. Use `docker compose up --build` after starting Docker Desktop; this path still requires verification.
+Docker Compose with PostgreSQL 17.7, separate worker and frontend was built and exercised through real upload/review/export. Use `docker compose up --build` after starting Docker Desktop. The core image excludes the optional large OCR stack and weights; full OCR was separately verified natively. Stop native port 8000/3000 services before starting Compose.
 
 ## Documentation and artifacts
 
@@ -81,4 +82,4 @@ GitHub repository: https://github.com/dansonofbass/dockument.ai. Public syntheti
 
 ## License
 
-MIT for original project code and synthetic fixtures. CUAD definitions/annotations: The Atticus Project, CC BY 4.0; underlying contracts have separate rights. Ubuntu fonts: SIL OFL, included beside the self-hosted fonts. Model and optional dependency licenses are separate. FUNSD is disabled, not downloaded and not redistributed. See [license considerations](docs/LICENSES.md).
+MIT for original project code and synthetic fixtures. CUAD definitions/annotations: The Atticus Project, CC BY 4.0; underlying contracts have separate rights. Ubuntu fonts: Ubuntu Font Licence 1.0, included beside the self-hosted fonts. Model and optional dependency licenses are separate. FUNSD is disabled, not downloaded and not redistributed. See [license considerations](docs/LICENSES.md).
