@@ -1,0 +1,28 @@
+{
+  "scope": "102 official test contracts; three date categories; baseline outputs",
+  "reference": "CUAD raw answer spans transformed with the same conservative date normalizer",
+  "limitation": "No independently annotated normalized-value gold; eligible subset excludes ambiguous references. Not legal accuracy.",
+  "source_sha256": "007b6a40b0c65247f881627375c3d2e9b6aeeb5dfa89957494feed0765a1a073",
+  "normalization_sha256": "490333f3ba706c5dcb904cc8d5a2158edfa30e84429e79aa4a029c86dfd1d89c",
+  "configuration_key": "502628f0f9b17a1257f1",
+  "categories": {
+    "Agreement Date": {
+      "positive_questions": 93,
+      "unambiguous_reference_questions": 47,
+      "canonicalized_reference_exact_matches": 14,
+      "predicted_questions": 41
+    },
+    "Effective Date": {
+      "positive_questions": 70,
+      "unambiguous_reference_questions": 28,
+      "canonicalized_reference_exact_matches": 2,
+      "predicted_questions": 67
+    },
+    "Expiration Date": {
+      "positive_questions": 78,
+      "unambiguous_reference_questions": 12,
+      "canonicalized_reference_exact_matches": 0,
+      "predicted_questions": 10
+    }
+  }
+}

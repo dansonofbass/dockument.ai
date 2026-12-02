@@ -2,7 +2,7 @@ import Link from "next/link";
 const entries: Record<string, { title: string; body: string; code: string }> = {
   quickstart: {
     title: "Run locally.",
-    body: "Use Python 3.12 or newer for the core API. Python 3.12 is recommended for optional Docling compatibility. In PowerShell, use npm.cmd if execution policy blocks npm.ps1. Run these commands from the repository root; keep the API and worker in separate terminals.",
+    body: "Use Python 3.12 or newer for the core API. The optional Docling stack was verified on Windows with Python 3.14.7; install its dependencies, local models and Tesseract separately. In PowerShell, use npm.cmd if execution policy blocks npm.ps1. Run these commands from the repository root; keep the API and worker in separate terminals.",
     code: `python -m venv .venv\n.venv/Scripts/python -m pip install -r apps/api/requirements.lock\n.venv/Scripts/python -m pip install --no-deps -e apps/api\n.venv/Scripts/python -m alembic -c apps/api/alembic.ini upgrade head\n.venv/Scripts/python -m uvicorn app.main:app --host 127.0.0.1\n\n# Separate terminal\n.venv/Scripts/python -m app.workers\n\n# Frontend terminal\ncd apps/web\nnpm.cmd ci\nnpm.cmd run dev\n\n# Optional local inference, after installing Ollama\nollama pull qwen2.5:0.5b`,
   },
   architecture: {
@@ -17,8 +17,8 @@ const entries: Record<string, { title: string; body: string; code: string }> = {
   },
   evaluation: {
     title: "Scores with a paper trail.",
-    body: "Official CUAD training and test documents remain separate. Validation assignment is stable by document hash and derives exclusively from training. The smoke run evaluates a disclosed validation subset with custom token-span metrics. All category results, raw predictions and configuration are saved. This is not an official reproduction of CUAD benchmark scoring.",
-    code: `python datasets/scripts/acquire.py\n.venv/Scripts/python evaluation/scripts/run.py --profile smoke\n\n# Inspect generated results\nreports/evaluations/latest.json\nreports/evaluations/latest.csv\nreports/evaluations/latest.md`,
+    body: "Official CUAD training and test documents remain separate. Validation assignment is stable by document hash and derives exclusively from training. Baseline evaluation covers all 102 official test contracts. Qwen has separate disclosed validation runs and remains experimental. Category metrics and configurations are published; raw predictions and source contracts remain local. This is not an official reproduction of CUAD benchmark scoring.",
+    code: `python datasets/scripts/acquire.py\n$env:PYTHONPATH='apps/api'\n.venv/Scripts/python evaluation/scripts/resumable.py --provider baseline --profile full-test\n\n# Separate model run; needs local Ollama\n.venv/Scripts/python evaluation/scripts/resumable.py --provider ollama --profile smoke\n\n# Complete aggregates and per-category metrics\nreports/evaluations/runs/`,
   },
 };
 export function generateStaticParams() {

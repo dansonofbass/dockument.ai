@@ -32,7 +32,7 @@ The user's constraints require offline operation after setup and no mandatory pa
 
 ## 8. Which model was chosen?
 
-Qwen2.5:0.5b Q4_K_M on Ollama 0.40.19 CPU, about 398 MB downloaded, Apache-2.0. The three-contract CUAD validation run had presence F1 0.510204, positive span token F1 0.122126, zero positive exact match and 41 schema failures. It remains experimental.
+Qwen2.5:0.5b Q4_K_M on Ollama 0.40.19 CPU, about 398 MB downloaded, Apache-2.0. The three-contract CUAD validation run had presence F1 0.479167, positive span token F1 0.113673, zero positive exact match and 43 evidence-validation failures. It remains experimental.
 
 ## 9. Why not fine-tune immediately?
 
@@ -96,7 +96,7 @@ First test whether gold spans overlap retrieved candidates, then score extractio
 
 ## 24. Which performance claims are supported?
 
-Baseline full test: 102 contracts/4182 questions, presence F1 0.292814, positive token F1 0.076319. Qwen smoke: three validation contracts and 1696.48 seconds summed category processing. Nine parser runs and real recovery are recorded. No p95 SLA or GPU speed is claimed.
+Baseline full test: 102 contracts/4182 questions, presence F1 0.292814, positive token F1 0.076319. Qwen smoke: three validation contracts and 532.57 seconds summed category processing. Nine parser runs and real recovery are recorded. No p95 SLA or GPU speed is claimed.
 
 ## 25. Why FastAPI?
 

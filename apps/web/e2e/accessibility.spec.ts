@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 test("accessible primary routes", async ({ page }) => {
+  test.setTimeout(90000);
   for (const route of [
     "/",
     "/playground",

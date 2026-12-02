@@ -1,0 +1,42 @@
+{
+  "pipeline_source_commit": "42572532478999ea934e10329475fe2fbae2e9d4",
+  "files": [
+    {
+      "path": "apps/api/app/extraction.py",
+      "local_sha256": "65b086b453f5a6cf6c1ebe79fed6fb6bd67f39160a746f12be46f60487d88bc4",
+      "git_lf_sha256": "a01e40a4ff89d04501e09da4ea922cc3bcf4bbfa11f437b9e197ffccb522e1c6",
+      "local_newlines": "CRLF"
+    },
+    {
+      "path": "apps/api/app/providers.py",
+      "local_sha256": "3a2630d247a9a338145382b306d8122af3f84b07fbc689c76572372e64ffdd8c",
+      "git_lf_sha256": "3a2630d247a9a338145382b306d8122af3f84b07fbc689c76572372e64ffdd8c",
+      "local_newlines": "LF"
+    },
+    {
+      "path": "apps/api/app/retrieval.py",
+      "local_sha256": "121bec24fcc010cdd2fa262bc47263dd4651d874272bf96993e9b2b879675ff9",
+      "git_lf_sha256": "121bec24fcc010cdd2fa262bc47263dd4651d874272bf96993e9b2b879675ff9",
+      "local_newlines": "LF"
+    },
+    {
+      "path": "apps/api/app/schemas.py",
+      "local_sha256": "bbe57b927985afcbdeffab4235d284b89c173086a7821aba6b37115cfe8340b9",
+      "git_lf_sha256": "bbe57b927985afcbdeffab4235d284b89c173086a7821aba6b37115cfe8340b9",
+      "local_newlines": "LF"
+    },
+    {
+      "path": "apps/api/app/normalization.py",
+      "local_sha256": "490333f3ba706c5dcb904cc8d5a2158edfa30e84429e79aa4a029c86dfd1d89c",
+      "git_lf_sha256": "490333f3ba706c5dcb904cc8d5a2158edfa30e84429e79aa4a029c86dfd1d89c",
+      "local_newlines": "LF"
+    },
+    {
+      "path": "packages/contracts/categories.json",
+      "local_sha256": "d141be35c96cab3f188b251e57c46eae3422e88860ece876302ad1d83f9a25de",
+      "git_lf_sha256": "1f85869792c2a23c970ad5c21318b521fc4a9268395c9afc62de2eff4a3bfb4f",
+      "local_newlines": "CRLF"
+    }
+  ],
+  "note": "Checkpoints hash exact local bytes. CRLF/LF changes conservatively invalidate caches; Git stores LF. Recreate the recorded newline form to reproduce exact local configuration hashes. No semantic source difference was detected."
+}

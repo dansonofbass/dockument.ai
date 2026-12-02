@@ -41,3 +41,7 @@ A real acceptance test fails, measured quality is insufficient, resource usage e
 ## Implementation
 
 `apps/web/src/components/sample.tsx`. See `docs/PROJECT_STATUS.md` for verified behavior and `docs/TESTING.md` for reproduction.
+
+## Verified publication
+
+Sites version 4 returned succeeded. External Edge received landing 200 with the actual GitHub link and no upload inputs on the hosted documents page. Local packaged five-route checks made zero private API calls. Native upload/review is a separate local capability. Source commit and archive provenance are in reports/site-publication.json.

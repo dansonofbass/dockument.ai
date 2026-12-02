@@ -4,11 +4,11 @@
 
 ## 1. Actual source repository
 
-https://github.com/dansonofbass/dockument.ai — public repository created with explicit user authorization. Existing Git history/identity preserved. Initial GitHub Actions Verify run succeeded: https://github.com/dansonofbass/dockument.ai/actions/runs/46970464170 . Final changes require their own CI run; do not attribute the old green check to new commits.
+https://github.com/dansonofbass/dockument.ai — public repository created with explicit user authorization. Existing Git history/identity preserved. Implementation commit 4257253 passed both GitHub Actions Verify jobs: https://github.com/dansonofbass/dockument.ai/actions/runs/46986147629 . Documentation-only follow-ups do not change that tested source result.
 
 ## 2. Public demo
 
-https://dockument-ai-contracts.elegantninja256.chatgpt.site — Sites version 4 returned succeeded. The external Edge browser received landing HTTP 200, found the real repository header link and zero upload inputs on the documents route. Five packaged routes returned 200 locally with no private API requests. It contains synthetic precomputed samples and aggregate metrics; uploads and live inference are disabled. Exact publication IDs/source commit are in reports/site-publication.json.
+https://dockument-ai-contracts.elegantninja256.chatgpt.site — Sites version 6 returned succeeded. The external Edge browser received landing HTTP 200, found the real repository header link and zero upload inputs on the documents route. Five packaged routes returned 200 locally with no private API requests. It contains synthetic precomputed samples and aggregate metrics; uploads and live inference are disabled. Exact publication IDs/source commit are in reports/site-publication.json.
 
 ## 3. Implemented features
 
@@ -16,7 +16,7 @@ Local FastAPI/Next.js modular monolith; PostgreSQL/SQLite; generated filesystem 
 
 ## 4. Remaining incomplete features
 
-Experimental category extraction has weak legal/span correctness. Larger Qwen 10/25/50/full-test experiments are unfinished unless their report below declares completion. Entity alias normalization, broad rotated/complex scans and tables, calibrated routing/quality, OS memory isolation and shared/tenant authorization remain unimplemented or unverified. No claim of reliable legal interpretation or production multi-user service is made.
+Experimental category extraction has weak legal/span correctness. Larger Qwen 25/50/full-test experiments are unfinished unless their report below declares completion. Entity alias normalization, broad rotated/complex scans and tables, calibrated routing/quality, OS memory isolation and shared/tenant authorization remain unimplemented or unverified. No claim of reliable legal interpretation or production multi-user service is made.
 
 ## 5. Actual model configuration
 
@@ -24,7 +24,7 @@ Qwen2.5:0.5b, 494.03M parameters, Q4_K_M, 397,821,319 bytes, Apache-2.0; Ollama 
 
 ## 6. Hardware and resource limits
 
-Measured host: Windows 11, Intel Core Ultra 5 135U, 15.43 GiB total RAM, CPU inference. During concurrent work, free RAM fell to 0.51 GiB (96% use) and disk to 1.71 GiB. A redundant failed distribution archive was removed; documents/weights/checkpoints retained. Fresh setup needs core Python/Node dependencies; optional layout/model/Docker layers require multiple additional GB and free RAM. No universal minimum or GPU benchmark was established. Model three-contract category durations sum to 28.27 minutes; larger runs can take many CPU hours. This is measured scope, not a throughput guarantee.
+Measured host: Windows 11, Intel Core Ultra 5 135U, 15.43 GiB total RAM, CPU inference. During concurrent work, free RAM fell to 0.51 GiB (96% use) and disk to 1.71 GiB. A redundant failed distribution archive was removed; documents/weights/checkpoints retained. Fresh setup needs core Python/Node dependencies; optional layout/model/Docker layers require multiple additional GB and free RAM. No universal minimum or GPU benchmark was established. Model ten-contract recorded category durations sum to 52.7 minutes; larger runs can take many CPU hours. This is measured scope, not a throughput guarantee.
 
 ## 7. Actual CUAD evaluation
 
@@ -35,10 +35,11 @@ Measured host: Windows 11, Intel Core Ultra 5 135U, 15.43 GiB total RAM, CPU inf
 | baseline-full-test-structure | 102/102 | True | 0.889796 | 0.175241 | 0.292814 | 0.076319 |
 | baseline-heldout-structure | 50/50 | True | 0.918699 | 0.189597 | 0.314325 | 0.086079 |
 | baseline-smoke-structure | 3/3 | True | 0.500000 | 0.069767 | 0.122449 | 0.033567 |
-| ollama-development-structure | 6/10 | False | 0.463636 | 0.495146 | 0.478873 | 0.129650 |
-| ollama-smoke-structure | 3/3 | True | 0.454545 | 0.581395 | 0.510204 | 0.122126 |
+| ollama-development-structure | 10/10 | True | 0.410405 | 0.489655 | 0.446541 | 0.135656 |
+| ollama-extended-structure | 10/25 | False | 0.410405 | 0.489655 | 0.446541 | 0.135656 |
+| ollama-smoke-structure | 3/3 | True | 0.433962 | 0.534884 | 0.479167 | 0.113673 |
 
-Scores are custom symmetric span/presence metrics, not the official CUAD scorer. Baseline includes unsupported categories in the denominator. Its full official held-out run has 27 false positives, 1,026 false negatives and 218 true positives; positive exact match 0.015273. Qwen smoke has positive exact match 0, 41 schema failures and valid-raw-quote source verification rate 0.404624. Source existence does not prove category correctness. The Qwen development row is partial and must never be called a completed 10-contract benchmark. All configurations and per-category CSVs are saved; raw contract text/checkpoints are ignored.
+Scores are custom symmetric span/presence metrics, not the official CUAD scorer. Baseline includes unsupported categories in the denominator. Its full official held-out run has 27 false positives, 1,026 false negatives and 218 true positives; positive exact match 0.015273. Qwen smoke has positive exact match 0, 43 evidence-validation failures and valid-raw-quote source verification rate 0.395349. Source existence does not prove category correctness. The Qwen development row is a completed 10-contract benchmark. The extended row remains partial and must never be called a completed 25-contract benchmark. All configurations and per-category CSVs are saved; raw contract text/checkpoints are ignored.
 
 Fixed/structure × keyword/semantic/hybrid retrieval was genuinely compared on three training-derived validation contracts. Best observed Recall@3 was structure+semantic 0.424359; keyword structure 0.354293. Default retrieval remains keyword pending broader evidence. Evidence replay ablation reduced model false positives from 55 to 30 but lowered presence F1. No held-out labels enter inference, examples or retrieval hints. CUAD scoring uses official text, not OCR text.
 
@@ -56,11 +57,11 @@ PostgreSQL 17.7 migrations upgrade/no-drift passed. Real API persistence, atomic
 
 ## 11. Docker verification
 
-Core Compose image build and HTTP upload→separate worker→41 results→edit→export succeeded. Initial files-volume ownership caused upload failure; the image now creates/chowns the directory before switching to its non-root user. Persistent volumes were preserved. The core image excludes optional large OCR dependencies/weights; full native OCR/model verification does not prove a layout-enabled container. Latest rebuild/verification is tracked separately in reports/docker-verification.json.
+Core Compose image build and HTTP upload→separate worker→41 results→edit→export succeeded. Initial files-volume ownership caused upload failure; the image now creates/chowns the directory before switching to its non-root user. Persistent volumes were preserved. The core image excludes optional large OCR dependencies/weights; full native OCR/model verification does not prove a layout-enabled container. The final rebuilt API/worker/web images also passed this same flow again; reports/docker-verification.json records readiness database=true, model=true, frontend 200 and completed 41-result processing.
 
 ## 12. Actual checks
 
-33 backend tests passed against real PostgreSQL with RUN_LAYOUT=1 and RUN_LOCAL_MODEL=1 in 125.92 s; six upstream deprecation warnings. 16 Edge browser checks passed across desktop/mobile, including real OCR, persisted review, exports, five responsive widths, five-route axe checks and controlled failure states. Vitest: 2 passed. Ruff, Mypy (16 app files), frontend ESLint/TypeScript, pip check and npm production audit passed (0 reported vulnerabilities). Production sample Next build generated 15 static pages. Gitleaks v8.30.1 source candidate and Git history scans found no leaks; supplemental scanner passed. Scanner coverage is not a security guarantee. Mocked error/orchestration tests are described separately in TESTING.md.
+35 backend tests passed against real PostgreSQL with RUN_LAYOUT=1 and RUN_LOCAL_MODEL=1 in 111.37 s; six upstream deprecation warnings. 16 Edge browser checks passed across desktop/mobile, including real OCR, persisted review, exports, five responsive widths, five-route axe checks and controlled failure states. Vitest: 2 passed. Ruff, Mypy (16 app files), frontend ESLint/TypeScript, pip check and npm production audit passed (0 reported vulnerabilities). Production sample Next build generated 15 static pages. Gitleaks v8.30.1 source candidate and Git history scans found no leaks; supplemental scanner passed. Scanner coverage is not a security guarantee. Mocked error/orchestration tests are described separately in TESTING.md.
 
 ## 13. Actual screenshots
 
@@ -87,3 +88,21 @@ Model quality and expanded CPU evaluation remain the main acceptance gaps; low a
 ## 18. Exact Phase 2 gate
 
 Complete the Phase 1 ledger and review results with the user first. Keep forms/invoices disabled. Then verify FUNSD rights for isolated research (or use commercially permitted synthetic forms), define typed key/value/relationship results, geometry/IoU and relationship evaluation, form-specific splits and review UX. Reuse ingestion, OCR/layout, canonical blocks/boxes, storage, durable workers, checkpointing and PDF/review components as detailed in PHASE2_REUSE.md. Do not repurpose CUAD scores as form accuracy or begin invoice extraction during this gate.
+
+## Remote browser verification
+
+The existing Browser smoke workflow also completed successfully on implementation commit 4257253: https://github.com/dansonofbass/dockument.ai/actions/runs/46987291054 . It starts actual HTTP API/worker/static frontend in CI. Optional OCR/model assets are absent there; the local 35-test and 16-browser runs separately verify those genuine integrations. See reports/ci-verification.json for returned commit/status provenance.
+
+## Checkpoint reuse and active evaluation
+
+The final three- and ten-contract Qwen reports reuse genuine model responses after exact guards confirmed identical model digest, prompt/provider, schema, retrieval, registry and input data. Extraction AST equivalence permits only the deterministic date normalization change. All 410 reused category responses retain their recorded duration; no new inference is claimed. reports/evaluation-reuse.json records the proof. Historical pre-normalization reports are archived. The sequential 25-validation→50-heldout run is active locally; it writes category checkpoints and partial reports without automatic public publishing. Full 102-contract model evaluation is not automatically queued on this host.
+
+Date canonicalization of the final baseline against mechanically transformed CUAD date spans found 14/47 Agreement Date, 2/28 Effective Date and 0/12 Expiration Date exact matches on the unambiguous-reference subset. These are not independently annotated normalized legal values; see reports/normalization-evaluation.json.
+
+Seven of the 510 aligned original PDFs exceed the API's retained 100-page limit (corpus range 1–154 pages). Dataset alignment and official-text evaluation are separate from API upload acceptance.
+
+The final model JSON/schema failure count is zero; its 162 failed categories are evidence failures, with 373 raw quote rejections in total. Earlier archived reports used a conflated schema_failure_count field. Current reports separate the causes; raw scores were unchanged by re-scoring.
+
+## Hosted version 6 verification
+
+Four production browser checks passed against the actual public Site on desktop/mobile, covering five-route automated accessibility, working client navigation with no missing segment payloads, no upload inputs and zero private API traffic. The corresponding local public-build checks also passed four tests. The full genuine PostgreSQL/model/OCR suite passed 35 tests with six upstream warnings in 111.37 seconds.

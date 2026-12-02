@@ -14,7 +14,7 @@ export default function Roadmap() {
       {[
         [
           "Contract intelligence",
-          "PDF ingestion, evidence verification, local extraction and review. Phase 1 remains in development until the service and hardware acceptance checks pass.",
+          "Verified native/scanned processing, local extraction, PostgreSQL workers and review. Phase 1 remains in development while model quality and broader evaluation are incomplete.",
           "In progress",
         ],
         [

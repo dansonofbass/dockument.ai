@@ -8,7 +8,7 @@ Use Qwen2.5:0.5b Q4_K_M on Ollama 0.40.19 CPU, 397,821,319 bytes, Apache-2.0. La
 
 ## Alternatives and trade-offs
 
-The 600-token output attempt exhausted its budget with malformed JSON. Bounded excerpts allowed a complete three-contract labeled run, but it still had 41 category schema failures, zero positive-span exact match and presence F1 0.510204. Quotes are experimental evidence candidates, not reliable legal conclusions. Hash/model-digest keyed checkpoints preserve interrupted work.
+The 600-token output attempt exhausted its budget with malformed JSON. Bounded excerpts allowed a complete three-contract labeled run, but it still had 43 category evidence-validation failures, zero positive-span exact match and presence F1 0.479167. Quotes are experimental evidence candidates, not reliable legal conclusions. Hash/model-digest keyed checkpoints preserve interrupted work.
 
 ## Implementation and verification
 

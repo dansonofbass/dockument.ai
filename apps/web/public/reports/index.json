@@ -20,6 +20,10 @@
     "label": "baseline \u00b7 training-derived validation \u00b7 3 contracts"
   },
   {
+    "file": "ollama-development-structure.json",
+    "label": "ollama \u00b7 training-derived validation \u00b7 10 contracts"
+  },
+  {
     "file": "ollama-smoke-structure.json",
     "label": "ollama \u00b7 training-derived validation \u00b7 3 contracts"
   }

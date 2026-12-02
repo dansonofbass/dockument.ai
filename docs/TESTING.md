@@ -1,6 +1,6 @@
 # Verification and reproduction
 
-Use a disposable database: backend tests drop their configured tables. Never use a user's document database. The latest full real PostgreSQL/model/OCR run passed **33 tests with six upstream deprecation warnings in 125.92 seconds**. It includes checkpoint reuse/invalidation, original-PDF hashes, conservative normalization and genuine table cells.
+Use a disposable database: backend tests drop their configured tables. Never use a user's document database. The latest full real PostgreSQL/model/OCR run passed **35 tests with six upstream deprecation warnings in 111.37 seconds**. It includes checkpoint reuse/invalidation, original-PDF hashes, conservative normalization and genuine table cells.
 
 ## Genuine integration
 
@@ -24,4 +24,18 @@ With actual native API/worker and frontend on 8000/3000, set RUN_LAYOUT_E2E=1 an
 
 Ruff, Mypy (16 app files), pip check and npm production audit passed. Gitleaks v8.30.1 was downloaded from its official release with a verified release checksum: source candidate scan (265 paths at that point) and four-commit history scan found no leaks. Reports contain redacted results. The supplemental source scanner also passed. Re-run scanners after final staging. No scanner guarantees absence of secrets or hostile-PDF exploits.
 
-Alembic upgrade/no-drift ran on PostgreSQL; disposable SQLite also passed downgrade/upgrade. The initial remote GitHub Verify workflow passed; final pushed changes require a new run. No optional OCR/model benchmark is attributed to ordinary CI.
+Alembic upgrade/no-drift ran on PostgreSQL; disposable SQLite also passed downgrade/upgrade. Implementation commit 4257253 passed the remote GitHub Verify workflow (backend and frontend), run 46986147629. No optional OCR/model benchmark is attributed to ordinary CI.
+
+## Remote browser verification
+
+The existing Browser smoke workflow also completed successfully on implementation commit 4257253: https://github.com/dansonofbass/dockument.ai/actions/runs/46987291054 . It starts actual HTTP API/worker/static frontend in CI. Optional OCR/model assets are absent there; the local 35-test and 16-browser runs separately verify those genuine integrations. See reports/ci-verification.json for returned commit/status provenance.
+
+## Public-build regression checks
+
+The hosted-only documents view exposed a CSS-specificity contrast defect. The plain static server also needed text/plain for exported RSC payloads, and the build now materializes flattened aliases for nested Next segment-prefetch payloads. Public browser tests cover navigation without missing segment payloads, five-route axe checks, no upload control and no private API traffic on desktop/mobile. The Browser smoke workflow now runs the full local application first, then a separate public sample build and these public-only checks.
+
+Validation metrics were also corrected: schema_failure_count now counts only JSON/schema errors; evidence and total category validation failures are separate. A regression test distinguishes those paths. Historical archived fields must be read with the correction in EVALUATION.md.
+
+## Hosted version 6 verification
+
+Four production browser checks passed against the actual public Site on desktop/mobile, covering five-route automated accessibility, working client navigation with no missing segment payloads, no upload inputs and zero private API traffic. The corresponding local public-build checks also passed four tests. The full genuine PostgreSQL/model/OCR suite passed 35 tests with six upstream warnings in 111.37 seconds.

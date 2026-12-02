@@ -15,8 +15,8 @@ Interactive OpenAPI: http://127.0.0.1:8000/docs. API prefix: `/api/v1`. If `API_
 | GET documents/{id}/extractions | All saved extraction runs with append-only review history |
 | PATCH extractions/{id}/review | `status`: accepted/rejected/edited/missing, normalized_value and note |
 | GET documents/{id}/exports/json / csv | Machine output and separately labeled human reviews |
-| GET schemas / schemas/contracts | Versioned official CUAD registry |
-| GET evaluations / evaluations/{id} | Generated local report only; no expensive public run endpoint |
+| GET schemas / schemas/contracts | Versioned official CUAD registry with baseline/experimental Ollama support flags |
+| GET evaluations / evaluations/{id} | Complete saved local reports and ID lookup; no expensive public run endpoint |
 
 Errors use FastAPI `{ "detail": … }` responses. Invalid uploads return 422; missing entities 404; missing credentials 401; blocked origins 403; active deletion or concurrent uniqueness conflicts 409. Processing returns 202 with job state, not synchronous extraction.
 

@@ -18,4 +18,4 @@ Model loading and sustained throughput were not separately benchmarked. Host fre
 
 ## Current measured configuration
 
-The provider bounds output to two verbatim excerpts of at most 280 characters each, temperature 0, num_ctx 2048, num_predict 256 and four CPU threads. This avoids unbounded clause JSON but truncates legal coverage. The three-contract CUAD model smoke completed with presence F1 0.510204, positive exact match 0 and 41 category validation failures. See EVALUATION.md.
+The provider bounds output to two verbatim excerpts of at most 280 characters each, temperature 0, num_ctx 2048, num_predict 256 and four CPU threads. This avoids unbounded clause JSON but truncates legal coverage. The three-contract CUAD model smoke completed with presence F1 0.479167, positive exact match 0 and 43 category validation failures. See EVALUATION.md.

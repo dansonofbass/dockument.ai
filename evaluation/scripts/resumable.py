@@ -64,7 +64,14 @@ def aggregate(rows: list[dict]) -> dict:
         "positive_exact_match": sum(r["exact_match"] for r in positives) / (len(positives) or 1),
         "positive_token_f1": sum(r["token_f1"] for r in positives) / (len(positives) or 1),
         "evidence_verification_rate": accepted / raw if raw else None,
-        "schema_failure_count": sum(r.get("status") == "validation_failed" for r in rows),
+        "schema_failure_count": sum(bool(r.get("schema_invalid")) for r in rows),
+        "validation_failure_count": sum(r.get("status") == "validation_failed" for r in rows),
+        "evidence_failure_count": sum(
+            bool(r.get("evidence_invalid")) and not r["predicted_positive"] for r in rows
+        ),
+        "evidence_rejection_count": sum(
+            max(0, r.get("raw_quotes", 0) - r.get("verified_quotes", 0)) for r in rows
+        ),
     }
 
 
@@ -161,6 +168,10 @@ def run(profile="smoke", provider_name="baseline", count=None, chunking="structu
                 "document": document["title"],
                 "category": category["name"],
                 "status": result.status,
+                "schema_invalid": (result.warning or "").startswith(
+                    "Local model output failed JSON schema validation"
+                ),
+                "evidence_invalid": (result.warning or "").startswith("Rejected "),
                 "raw_quotes": len(saved["raw_quotes"]),
                 "verified_quotes": len(prediction),
                 "seconds": saved["seconds"],
@@ -177,6 +188,7 @@ def run(profile="smoke", provider_name="baseline", count=None, chunking="structu
             "questions": len(rows),
             "complete": index + 1 == len(selected),
             "configuration": configuration,
+            "metric_schema": "presence-span-v2/validation-reasons-v1",
             "hardware": platform.platform(),
             "metrics": aggregate(rows),
             "unverified_ablation_metrics": aggregate(unverified_rows),

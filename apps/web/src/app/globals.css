@@ -756,6 +756,9 @@ summary {
   color: var(--accent-text);
   text-decoration: underline;
 }
+.prose a.button {
+  color: #191f27;
+}
 .docs-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

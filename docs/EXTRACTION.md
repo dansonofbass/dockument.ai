@@ -13,3 +13,7 @@ Test invented quotations, Unicode ligatures, cross-page spans, unsupported categ
 ## Trade-off and next decision
 
 Read the related ADR and `docs/PROJECT_STATUS.md` before changing supported behavior. Adapter existence is separate from verified runtime compatibility. Changes to parsing, schema, prompts or extraction require cache-version changes and a new saved evaluation run.
+
+## Date-value canonicalization study
+
+`evaluation/scripts/normalization_compare.py` reuses the final baseline full-test checkpoints. It transforms official raw date answer spans with the conservative normalizer and separately counts the references that become unambiguous ISO dates. Agreement Date: 47 eligible questions of 93 positives, 14 exact normalized-set matches; Effective Date: 28 of 70, 2 matches; Expiration Date: 12 of 78, 0 matches. See reports/normalization-evaluation.json. This is an eligible-subset comparison against mechanically canonicalized spans, not independently annotated normalized legal values or a general date accuracy score. It exposes weak extraction rather than disguising it with successful unit tests.

@@ -1,6 +1,6 @@
 # Roadmap
 
-Finish real local model and layout/OCR acceptance, enrich the canonical schema and strengthen isolation before calling Phase 1 complete. Phase 2 adds form relationships and geometry using DocumentProcessor and DatasetAdapter interfaces, with license-approved synthetic forms first. FUNSD stays isolated for research and is not downloaded. Phase 3 adds invoice-specific typed line items, tax and arithmetic validation. Batch automation, organizations, roles and retention follow later.
+Real local model/OCR, canonical geometry and PostgreSQL/Docker checks now pass within the disclosed fixture scope. Complete larger model evaluations, improve category-specific legal correctness and strengthen isolation before calling Phase 1 complete. Phase 2 adds form relationships and geometry using DocumentProcessor and DatasetAdapter interfaces, with license-approved synthetic forms first. FUNSD stays isolated for research and is not downloaded. Phase 3 adds invoice-specific typed line items, tax and arithmetic validation. Batch automation, organizations, roles and retention follow later.
 
 ## Implementation
 

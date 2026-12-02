@@ -4,9 +4,11 @@
   "model_digest": "none",
   "chunking": "structure",
   "schema": "d141be35c96cab3f188b251e57c46eae3422e88860ece876302ad1d83f9a25de",
-  "extraction": "241861261c1e360f8954f4354c25596138657b599136f025531046765ca9cef9",
-  "prompt": "aa900941294ec419f18492cfcf2487985bc3ec388a58e0c968c3ad4f9c70d8be",
+  "extraction": "65b086b453f5a6cf6c1ebe79fed6fb6bd67f39160a746f12be46f60487d88bc4",
+  "prompt": "3a2630d247a9a338145382b306d8122af3f84b07fbc689c76572372e64ffdd8c",
   "retrieval": "121bec24fcc010cdd2fa262bc47263dd4651d874272bf96993e9b2b879675ff9",
+  "output_schema": "bbe57b927985afcbdeffab4235d284b89c173086a7821aba6b37115cfe8340b9",
+  "normalization": "490333f3ba706c5dcb904cc8d5a2158edfa30e84429e79aa4a029c86dfd1d89c",
   "source_sha256": "007b6a40b0c65247f881627375c3d2e9b6aeeb5dfa89957494feed0765a1a073",
   "scorer": "symmetric-span-v2"
 }

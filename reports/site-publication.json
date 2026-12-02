@@ -1,8 +1,8 @@
 {
-  "id": "appgdep_6b109b6f10288191ba4eea9e371098ab",
+  "id": "appgdep_6b10a5a666b08191bfda0f6fb42df4db",
   "project_id": "appgprj_6b107235790c8191b62db1d6d997f6c9",
   "title": "dockument.ai",
-  "version_id": "appgprj_6b107235790c8191b62db1d6d997f6c9~appgver_094ee100c25481919e9154ec0d4e16e8",
+  "version_id": "appgprj_6b107235790c8191b62db1d6d997f6c9~appgver_d3591bd7195c81919655b8b36c338cae",
   "type": "publish",
   "status": "succeeded",
   "url": "https://dockument-ai-contracts.elegantninja256.chatgpt.site",
@@ -11,19 +11,27 @@
   "provider_deployment_id": "release---6b1074853048819191f0011e4e764a90",
   "failure_message": null,
   "env_set_revision": 0,
-  "updated_at": "2026-12-02T22:28:11.300765+00:00",
-  "source_commit": "25c9290b358ad777e6a1af363096f751103dd130",
-  "version_number": 4,
+  "updated_at": "2026-12-02T23:11:45.446338+00:00",
+  "source_commit": "10f96f41e746afd0a001795f54c886ed2f125c32",
+  "version_number": 6,
   "local_validation": {
-    "routes": 5,
-    "status": 200,
-    "uploads": false,
-    "private_api_requests": 0
+    "public_browser_checks_passed": 4,
+    "upload_inputs": 0,
+    "private_api_requests": 0,
+    "missing_segment_payloads": 0
   },
   "hosted_browser_validation": {
-    "landing_status": 200,
-    "title": "dockument.ai ? Read the contract. Keep the evidence.",
-    "header_github_links": 1,
-    "documents_upload_inputs": 0
+    "checks_passed": 4,
+    "viewports": [
+      "desktop",
+      "mobile"
+    ],
+    "scope": [
+      "five-route axe WCAG A/AA",
+      "navigation without missing segment payloads",
+      "no upload inputs",
+      "zero private API calls"
+    ],
+    "duration_seconds": 78
   }
 }

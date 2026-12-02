@@ -69,3 +69,15 @@ Actual retrieval ablations compared fixed/structure × keyword/semantic/hybrid o
 Browser checks fixed tablet overflow, low-contrast small text, keyboard focus for the evaluation table, and stale completed status while starting a new job. Sixteen browser checks passed with real OCR/geometry and persisted review, plus deliberately intercepted failure tests. Date normalization is conservative and preserves raw evidence; ambiguous/multiple dates are unchanged. No entity alias or legal-semantic correctness is claimed.
 
 Memory reached 96% (0.51 GiB free of 15.43 GiB) and disk 1.71 GiB free during concurrent verification. Removed a redundant failed Ollama distribution archive, preserving CPU executable, weights, corpus and checkpoints. Larger Qwen experiments must disclose actual progress and host limitations. Original journal entries above describe historical states, superseded by the acceptance ledger and latest artifacts.
+
+
+Implementation commit 4257253 was pushed and both remote Verify jobs passed (run 46986147629). The rebuilt core Docker stack passed upload/worker/review/export again. A verification script initially counted historical immutable results as if they were all one run; filtering by job ID corrected that harness error without deleting results. Verification containers were stopped afterward to free RAM, preserving volumes.
+
+
+Final genuine integration suite: 34 passed, six dependency deprecation warnings, 106.97 seconds. Qwen development completed 10 contracts/410 questions: presence F1 0.446541, zero positive exact match, 162 validation failures. AST-guarded checkpoint reuse applies only deterministic date normalization; 410 original model responses were reused with exact prompt/schema/retrieval/model/input guards. The final three-contract subset has F1 0.479167. Historical pre-normalization reports are archived. The ongoing local progressive process now runs 25 validation and then 50 held-out contracts; partial runs are never published as complete.
+
+
+Reporting correction: earlier journal entries called all category validation failures schema failures. Re-reading saved outputs showed the final bounded model responses were valid JSON: zero JSON/schema failures, 43 evidence failures in the final three-contract subset and 162 in ten contracts. The scorer now separates these reasons, with a regression test. Presence/span scores did not change. A public-only contrast failure and segmented static RSC navigation fallback were also found by production-build tests; CSS specificity, plain-text MIME and materialized segment aliases address them.
+
+
+Sites version 6 returned succeeded and four real hosted desktop/mobile browser checks passed, including public-only contrast and static segment navigation. Final full integration suite passed 35 tests in 111.37 seconds with six upstream warnings. A staged Git scanner invocation under the elevated identity failed to read the diff; no success was inferred from its empty report. Exported the exact staged tree and scanned 7.71 MB successfully with Gitleaks instead.

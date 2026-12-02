@@ -1,12 +1,5 @@
 from pathlib import Path
 
-p = Path("README.md")
-s = p.read_text()
-s = s.replace(
-    "**No public project repository or public demo URL is claimed.**",
-    "**No public GitHub project repository is claimed.** Public synthetic demonstration: https://dockument-ai-contracts.elegantninja256.chatgpt.site (Sites publication succeeded; external route probe returned 403 in this execution environment).",
-)
-p.write_text(s)
 docs = sorted(Path("docs").glob("*.md"))
 adrs = sorted(Path("docs/adr").glob("*.md"))
 fa = sorted(Path("docs/fa").glob("*.md"))

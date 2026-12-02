@@ -22,6 +22,22 @@ def test_checkpoint_replaces_complete_json(tmp_path):
     assert not path.with_suffix(".tmp").exists()
 
 
+def test_schema_errors_are_separate_from_evidence_rejection():
+    schema = {**score([], ["gold"]), "status": "validation_failed", "schema_invalid": True}
+    evidence = {
+        **score([], ["gold"]),
+        "status": "validation_failed",
+        "evidence_invalid": True,
+        "raw_quotes": 2,
+        "verified_quotes": 0,
+    }
+    result = aggregate([schema, evidence])
+    assert result["schema_failure_count"] == 1
+    assert result["validation_failure_count"] == 2
+    assert result["evidence_failure_count"] == 1
+    assert result["evidence_rejection_count"] == 2
+
+
 def test_resume_reuses_categories_and_schema_change_invalidates(tmp_path, monkeypatch):
     """Checkpoint orchestration test; deliberately no model or real CUAD claims."""
     import json

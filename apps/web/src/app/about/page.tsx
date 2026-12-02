@@ -12,8 +12,9 @@ export default function About() {
       <p>
         The deterministic baseline covers a limited set of categories. The
         registry describes all 41 CUAD categories; registry coverage is not
-        evidence of extraction accuracy. Local Ollama and layout-aware parsing
-        need separate dependencies and verification.
+        evidence of extraction accuracy. Real local Ollama, Docling/Tesseract
+        OCR and PostgreSQL flows are verified within the documented scope.
+        Model quality and broader contract evaluation remain experimental.
       </p>
       <h2>Licenses and attribution</h2>
       <p>
@@ -23,15 +24,16 @@ export default function About() {
         here. Demo contracts are original synthetic fixtures.
       </p>
       <p>
-        Qwen2.5 0.5B is the proposed Apache-2.0 model, subject to model-specific
-        verification at installation. Docling is an optional dependency; its
-        model and transitive licenses require review before distribution. FUNSD
+        Qwen2.5 0.5B is the verified local Apache-2.0 model. Docling and its
+        optional model assets have separate notices recorded in the repository.
+        Ubuntu and Ubuntu Mono use the Ubuntu Font Licence. FUNSD
         is disabled and is not downloaded or redistributed.
       </p>
       <h2>Source publication</h2>
       <p>
-        The repository is prepared locally. A GitHub URL will be shown only
-        after repository creation and push are verified.
+        Source, measured reports and bilingual guides are published at{' '}
+        <a href="https://github.com/dansonofbass/dockument.ai">dansonofbass/dockument.ai</a>.
+        Original contracts, model weights and private checkpoints are excluded.
       </p>
     </article>
   );
