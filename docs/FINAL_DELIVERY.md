@@ -9,7 +9,7 @@ Working local native-PDF baseline upload-to-review-to-export, durable SQLite job
 ## Links and startup
 
 - Public synthetic sample: https://dockument-ai-contracts.elegantninja256.chatgpt.site (Sites reports successful publication; direct hosted probe from this environment returned 403).
-- GitHub project: not created; authenticated connector cannot create repositories. No invented URL.
+- GitHub project: not created; authenticated Windows Git session is available, but automatic approval review requires explicit public-creation/push approval. No invented URL.
 - Startup: README.md and QUICKSTART.md provide three terminals: API, worker and Next.js frontend. Default ports are localhost 8000 and 3000.
 
 ## Hardware and model
@@ -42,3 +42,6 @@ Use the disabled DocumentProcessor/DatasetAdapter interfaces. Add form-specific 
 
 
 The attempted labeled CUAD model run did not complete: output-budget truncation caused invalid JSON on the first contract. No model accuracy metrics are reported. A regression test now verifies that malformed responses are flagged per category.
+
+
+The genuine local-model API/worker journey completed in 40.43 seconds observed, preserving all 41 category outcomes and rejecting one unsupported-evidence category. See reports/local-model-api.json. Local project source has been committed; public GitHub creation/push remains blocked on the explicit pending approval.

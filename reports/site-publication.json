@@ -1,0 +1,15 @@
+﻿{
+  "id": "appgdep_6b107c03ad3c8191b74bb115995e5e46",
+  "project_id": "appgprj_6b107235790c8191b62db1d6d997f6c9",
+  "title": "dockument.ai",
+  "version_id": "appgprj_6b107235790c8191b62db1d6d997f6c9~appgver_7dc1abaca9108191abe652e974c42f4e",
+  "type": "publish",
+  "status": "succeeded",
+  "url": "https://dockument-ai-contracts.elegantninja256.chatgpt.site",
+  "has_mcp": false,
+  "screenshot_asset_pointer": null,
+  "provider_deployment_id": "release---6b1074853048819191f0011e4e764a90",
+  "failure_message": null,
+  "env_set_revision": 0,
+  "updated_at": "2026-12-02T20:14:06.444339+00:00"
+}

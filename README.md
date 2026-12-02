@@ -77,7 +77,7 @@ Docker Compose is provided for PostgreSQL and local services, but has not been e
 - [Test evidence and blockers](docs/PROJECT_STATUS.md), [engineering journal](docs/IMPLEMENTATION_JOURNAL.md), [license strategy](docs/LICENSES.md).
 - [Desktop screenshot](design/screenshots/landing-desktop.png), [mobile screenshot](design/screenshots/landing-mobile.png).
 
-GitHub account verified: `dansonofbass`. **No public GitHub project repository is claimed.** Public synthetic demonstration: https://dockument-ai-contracts.elegantninja256.chatgpt.site (Sites publication succeeded; external route probe returned 403 in this execution environment). Repository creation is not available through the connected GitHub tools; local Git HTTPS authentication also failed. Real links will be added after publication is verified.
+GitHub account verified: `dansonofbass`. **No public GitHub project repository is claimed.** Public synthetic demonstration: https://dockument-ai-contracts.elegantninja256.chatgpt.site (Sites publication succeeded; external route probe returned 403 in this execution environment). The connected tools lack repository creation, but the existing Windows Git session is now verified. Automatic approval review requires the pending explicit approval for public repository creation and push. Real links will be added after publication is verified.
 
 ## License
 

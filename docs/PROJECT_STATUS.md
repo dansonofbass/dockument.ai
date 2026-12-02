@@ -1,4 +1,4 @@
-# Project status — 2026-12-02
+# Project status — 2026-12-03
 
 **Phase 1 is incomplete.** A working local baseline flow and deployed synthetic demonstration exist. A genuine small-model run is verified; OCR and production-oriented acceptance checks remain open.
 
@@ -60,7 +60,7 @@ Public sample: https://dockument-ai-contracts.elegantninja256.chatgpt.site
 
 Sites deployment `appgdep_6b1074853048819191f0011e4e764a90` returned succeeded. Public access change was initially rejected by automatic review, then explicitly approved by the user and applied. Direct Python probes of the hosted URL returned HTTP 403 in this execution environment; public route behavior is therefore not independently verified here. Native Sites publication is verified; local packaged routes and interactions are verified.
 
-The root project Git repository is local. Existing identity preserved. GitHub account confirmed as `dansonofbass`; no public project repository was created. Connected GitHub tools lack repository creation and no shell GitHub authentication was available. Git Schannel failed; selecting OpenSSL only in the isolated Sites checkout allowed source push, preserving certificate validation. Sites source publication is not a GitHub project repository.
+The root project Git repository is local. Existing identity preserved. GitHub account confirmed as `dansonofbass`; no public project repository was created. Connected GitHub tools lack repository creation. A later check verified an existing Windows Git Credential Manager session for dansonofbass. Automatic approval review blocked exact public repository creation pending explicit user approval. Git Schannel failed; selecting OpenSSL only in the isolated Sites checkout allowed source push, preserving certificate validation. Sites source publication is not a GitHub project repository.
 
 ## Blocking Phase 1 completion
 
@@ -81,14 +81,10 @@ Automatic frontend OpenAPI type generation, semantic retrieval, calibrated confi
 
 Ollama 0.40.19, qwen2.5:0.5b Q4_K_M, CPU. Full synthetic pass: 41 categories, eight source-backed results, one category-level evidence rejection, 28.50196 seconds. This is not a labeled accuracy measurement and remains separate from CUAD reports. Digest and predictions are in reports/local-model-smoke.json.
 
-The current public version is version 2, source commit 8d005efdc390c08176f00c16ac62ef1f6132ebfe. Later publication records supersede this when present. Python pip-audit also completed with no known vulnerabilities reported.
-
-
-## Actual local-model smoke
-
-Ollama 0.40.19, qwen2.5:0.5b Q4_K_M, CPU. Full synthetic pass: 41 categories, eight source-backed results, one category-level evidence rejection, 28.50196 seconds. This is not a labeled accuracy measurement and remains separate from CUAD reports. Digest and predictions are in reports/local-model-smoke.json.
-
-The current public version is version 2, source commit 8d005efdc390c08176f00c16ac62ef1f6132ebfe. Later publication records supersede this when present. Python pip-audit also completed with no known vulnerabilities reported.
+The final sample is saved as version 3, source commit f4e14a179dad221ad2b7379766e50e2eccd513df. Deployment state is recorded in reports/site-publication.json. Python pip-audit also completed with no known vulnerabilities reported.
 
 
 The attempted labeled CUAD model run did not complete: output-budget truncation caused invalid JSON on the first contract. No model accuracy metrics are reported. A regression test now verifies that malformed responses are flagged per category.
+
+
+The real API/durable-worker local-model journey also completed: 41 results, eight found, one validation failure, 40.43 seconds observed wall time. See reports/local-model-api.json. The project has local commit b388fcb plus a final handoff documentation commit.

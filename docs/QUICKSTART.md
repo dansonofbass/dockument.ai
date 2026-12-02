@@ -27,3 +27,8 @@ Install Ollama using its official distribution. Run `ollama pull qwen2.5:0.5b`, 
 - Tables missing or offsets confusing: current canonical geometry is null; coordinates are not invented.
 - Docker pipe missing: start Docker Desktop. Compose presence does not prove a successful deployment.
 - API token configured: enter it under API connection settings. It is kept in browser session storage for this tab.
+
+
+## This prepared workspace
+
+The ignored .cache/ollama/cpu directory contains the verified portable CPU executable and .cache/ollama/models contains the downloaded 0.5B weights. To reuse them in a normal PowerShell terminal, set OLLAMA_MODELS to the absolute .cache/ollama/models path, OLLAMA_HOST to 127.0.0.1:11434 and OLLAMA_NO_CLOUD to 1, then run .cache/ollama/cpu/ollama.exe serve. These ignored artifacts are not in Git; a fresh clone needs its own official Ollama installation and model download.
