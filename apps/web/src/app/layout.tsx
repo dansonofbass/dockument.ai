@@ -27,6 +27,7 @@ export default function Layout({
             <Link href="/docs">Documentation</Link>
             <Link href="/evaluations">Evaluation</Link>
             <Link href="/roadmap">Roadmap</Link>
+            <a href="https://github.com/dansonofbass/dockument.ai">GitHub</a>
           </nav>
           <Link className="button small" href="/documents">
             Open workspace
@@ -53,7 +54,8 @@ export default function Layout({
             <Link href="/playground">Sample playground</Link>
             <Link href="/evaluations">Evaluation</Link>
             <Link href="/roadmap">Roadmap</Link>
-            <span className="muted">GitHub publication pending</span>
+            <a href="https://github.com/dansonofbass/dockument.ai">GitHub</a>
+            <a href="https://github.com/dansonofbass/dockument.ai">GitHub repository</a>
           </div>
           <p className="footnote">
             CUAD category definitions © The Atticus Project, CC BY 4.0.

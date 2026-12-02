@@ -77,8 +77,8 @@ Docker Compose is provided for PostgreSQL and local services, but has not been e
 - [Test evidence and blockers](docs/PROJECT_STATUS.md), [engineering journal](docs/IMPLEMENTATION_JOURNAL.md), [license strategy](docs/LICENSES.md).
 - [Desktop screenshot](design/screenshots/landing-desktop.png), [mobile screenshot](design/screenshots/landing-mobile.png).
 
-GitHub account verified: `dansonofbass`. **No public GitHub project repository is claimed.** Public synthetic demonstration: https://dockument-ai-contracts.elegantninja256.chatgpt.site (Sites publication succeeded; external route probe returned 403 in this execution environment). The connected tools lack repository creation, but the existing Windows Git session is now verified. Automatic approval review requires the pending explicit approval for public repository creation and push. Real links will be added after publication is verified.
+GitHub repository: https://github.com/dansonofbass/dockument.ai. Public synthetic demonstration: https://dockument-ai-contracts.elegantninja256.chatgpt.site. Phase 1 remains incomplete; see the verification ledger.
 
 ## License
 
-MIT for original project code and synthetic fixtures. CUAD definitions/annotations: The Atticus Project, CC BY 4.0; underlying contracts have separate rights. IBM Plex fonts: SIL OFL, included beside the self-hosted fonts. Model and optional dependency licenses are separate. FUNSD is disabled, not downloaded and not redistributed. See [license considerations](docs/LICENSES.md).
+MIT for original project code and synthetic fixtures. CUAD definitions/annotations: The Atticus Project, CC BY 4.0; underlying contracts have separate rights. Ubuntu fonts: SIL OFL, included beside the self-hosted fonts. Model and optional dependency licenses are separate. FUNSD is disabled, not downloaded and not redistributed. See [license considerations](docs/LICENSES.md).

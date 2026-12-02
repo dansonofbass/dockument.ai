@@ -20,3 +20,6 @@ FUNSD: not downloaded, not used, not redistributed. The current official landing
 PDF.js 6.5.438 is Apache-2.0. Its matching worker and standard font assets are included locally, with LICENSE in public/pdfjs and per-font license files in standard_fonts. The renderer draws page pixels without installing an annotation/action scripting layer.
 
 The executed 0.5B Q4_K_M model license was retrieved from local Ollama and recorded in reports/local-model-metadata.json, with the exact digest in reports/local-model-smoke.json.
+
+
+The active fonts are now Ubuntu and Ubuntu Mono under the Ubuntu Font Licence, with original UFL files beside the self-hosted assets. The earlier IBM Plex assets remain historical files under SIL OFL and are not referenced by the frontend. Repository: https://github.com/dansonofbass/dockument.ai

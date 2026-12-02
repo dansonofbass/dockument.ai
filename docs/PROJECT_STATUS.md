@@ -88,3 +88,18 @@ The attempted labeled CUAD model run did not complete: output-budget truncation 
 
 
 The real API/durable-worker local-model journey also completed: 41 results, eight found, one validation failure, 40.43 seconds observed wall time. See reports/local-model-api.json. The project has local commit b388fcb plus a final handoff documentation commit.
+
+
+## Completion pass audit — 2026-12-03
+
+- [x] Existing Git history and architecture inspected; no restart or history replacement.
+- [x] Public repository created under explicit renewed authorization: https://github.com/dansonofbass/dockument.ai. Push and CI checks are tracked below as they finish.
+- [x] Typography corrected to self-hosted Ubuntu and Ubuntu Mono; original palette and brand preserved.
+- [ ] Original CUAD PDFs: official Hugging Face source discovered (511 PDFs); acquisition/alignment underway.
+- [ ] Docling/local OCR: installation underway after memory/disk inspection.
+- [ ] PostgreSQL and Docker: Docker Desktop launch attempted; real service verification remains pending.
+- [ ] Resumable evaluation and expanded 10/25/50-document runs.
+- [ ] Parser/chunking/retrieval/evidence ablations and genuine OCR comparison.
+- [ ] Updated frontend QA, bilingual guides, Phase 2 reuse mapping and final verification.
+
+Previous three-contract results remain historical measured evidence, not a Phase 1 completion claim. Current host free RAM was 0.94 GiB and free disk about 11.5 GB at audit start.

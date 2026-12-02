@@ -1,12 +1,12 @@
 @font-face {
-  font-family: "IBM Plex Sans";
-  src: url("/fonts/IBMPlexSans.ttf") format("truetype");
-  font-weight: 100 900;
+  font-family: "Ubuntu";
+  src: url("/fonts/Ubuntu-Regular.ttf") format("truetype");
+  font-weight: 400;
   font-display: swap;
 }
 @font-face {
-  font-family: "IBM Plex Mono";
-  src: url("/fonts/IBMPlexMono.ttf") format("truetype");
+  font-family: "Ubuntu Mono";
+  src: url("/fonts/UbuntuMono-Regular.ttf") format("truetype");
   font-display: swap;
 }
 :root {
@@ -17,8 +17,8 @@
   --text-secondary: #ddd;
   --muted: #b6bdc7;
   --line: #ffffff21;
-  --font-sans: "IBM Plex Sans", Arial, sans-serif;
-  --font-mono: "IBM Plex Mono", Consolas, monospace;
+  --font-sans: "Ubuntu", Arial, sans-serif;
+  --font-mono: "Ubuntu Mono", Consolas, monospace;
   color-scheme: dark;
 }
 * {
