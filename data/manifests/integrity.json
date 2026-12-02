@@ -1,0 +1,16 @@
+{
+  "dataset": "CUAD v1",
+  "train_documents": 408,
+  "test_documents": 102,
+  "training_questions_separate_spans": 22450,
+  "duplicate_train_titles": 0,
+  "duplicate_test_titles": 0,
+  "duplicate_train_content": 1,
+  "duplicate_test_content": 0,
+  "cross_split_titles": 0,
+  "train_validation_duplicate_crossing": 0,
+  "cross_split_content": 0,
+  "malformed_training_answers": [],
+  "pdf_mapping": "not acquired; all original PDF mappings remain unfinished",
+  "held_out_labels": "not validated or used; only titles and document context hashes inspected"
+}

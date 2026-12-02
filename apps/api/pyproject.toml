@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dockument-api"
+version = "0.1.0"
+requires-python = ">=3.12"
+description = "Local-first evidence-backed contract intelligence"
+license = "MIT"
+dependencies = ["fastapi", "uvicorn", "pydantic>=2", "sqlalchemy>=2", "alembic", "pypdf", "python-multipart", "httpx", "psycopg[binary]"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "mypy", "reportlab", "pip-licenses"]
+layout = ["docling"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+ignore_missing_imports = true
+check_untyped_defs = true

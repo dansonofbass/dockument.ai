@@ -1,0 +1,231 @@
+{
+  "id": "baseline-smoke-v1",
+  "dataset": "CUAD v1",
+  "split": "training-derived validation subset",
+  "documents": 3,
+  "questions": 123,
+  "metrics": {
+    "presence_precision": 0.5,
+    "presence_recall": 0.06976744186046512,
+    "presence_f1": 0.12244897959183673,
+    "positive_span_token_f1": 0.03356700983266261,
+    "positive_exact_match": 0.0
+  },
+  "categories": {
+    "Document Name": {
+      "count": 3,
+      "token_f1": 0.0,
+      "exact_match": 0.0
+    },
+    "Parties": {
+      "count": 3,
+      "token_f1": 0.0,
+      "exact_match": 0.0
+    },
+    "Agreement Date": {
+      "count": 3,
+      "token_f1": 0.0,
+      "exact_match": 0.0
+    },
+    "Effective Date": {
+      "count": 3,
+      "token_f1": 0.3333333333333333,
+      "exact_match": 0.3333333333333333
+    },
+    "Expiration Date": {
+      "count": 3,
+      "token_f1": 0.3672316384180791,
+      "exact_match": 0.3333333333333333
+    },
+    "Renewal Term": {
+      "count": 3,
+      "token_f1": 0.6666666666666666,
+      "exact_match": 0.6666666666666666
+    },
+    "Notice Period to Terminate Renewal": {
+      "count": 3,
+      "token_f1": 1.0,
+      "exact_match": 1.0
+    },
+    "Governing Law": {
+      "count": 3,
+      "token_f1": 0.5568156397044047,
+      "exact_match": 0.3333333333333333
+    },
+    "Most Favored Nation": {
+      "count": 3,
+      "token_f1": 1.0,
+      "exact_match": 1.0
+    },
+    "Non-Compete": {
+      "count": 3,
+      "token_f1": 0.0,
+      "exact_match": 0.0
+    },
+    "Exclusivity": {
+      "count": 3,
+      "token_f1": 0.5570798628123469,
+      "exact_match": 0.3333333333333333
+    },
+    "No-Solicit of Customers": {
+      "count": 3,
+      "token_f1": 0.3333333333333333,
+      "exact_match": 0.3333333333333333
+    },
+    "Competitive Restriction Exception": {
+      "count": 3,
+      "token_f1": 0.6666666666666666,
+      "exact_match": 0.6666666666666666
+    },
+    "No-Solicit of Employees": {
+      "count": 3,
+      "token_f1": 0.3333333333333333,
+      "exact_match": 0.3333333333333333
+    },
+    "Non-Disparagement": {
+      "count": 3,
+      "token_f1": 1.0,
+      "exact_match": 1.0
+    },
+    "Termination for Convenience": {
+      "count": 3,
+      "token_f1": 0.6666666666666666,
+      "exact_match": 0.6666666666666666
+    },
+    "Rofr/Rofo/Rofn": {
+      "count": 3,
+      "token_f1": 0.6666666666666666,
+      "exact_match": 0.6666666666666666
+    },
+    "Change of Control": {
+      "count": 3,
+      "token_f1": 0.6666666666666666,
+      "exact_match": 0.6666666666666666
+    },
+    "Anti-Assignment": {
+      "count": 3,
+      "token_f1": 0.3333333333333333,
+      "exact_match": 0.3333333333333333
+    },
+    "Revenue/Profit Sharing": {
+      "count": 3,
+      "token_f1": 0.6666666666666666,
+      "exact_match": 0.6666666666666666
+    },
+    "Price Restrictions": {
+      "count": 3,
+      "token_f1": 1.0,
+      "exact_match": 1.0
+    },
+    "Minimum Commitment": {
+      "count": 3,
+      "token_f1": 0.3333333333333333,
+      "exact_match": 0.3333333333333333
+    },
+    "Volume Restriction": {
+      "count": 3,
+      "token_f1": 0.6666666666666666,
+      "exact_match": 0.6666666666666666
+    },
+    "IP Ownership Assignment": {
+      "count": 3,
+      "token_f1": 0.6666666666666666,
+      "exact_match": 0.6666666666666666
+    },
+    "Joint IP Ownership": {
+      "count": 3,
+      "token_f1": 1.0,
+      "exact_match": 1.0
+    },
+    "License Grant": {
+      "count": 3,
+      "token_f1": 0.3333333333333333,
+      "exact_match": 0.3333333333333333
+    },
+    "Non-Transferable License": {
+      "count": 3,
+      "token_f1": 0.6666666666666666,
+      "exact_match": 0.6666666666666666
+    },
+    "Affiliate License-Licensor": {
+      "count": 3,
+      "token_f1": 1.0,
+      "exact_match": 1.0
+    },
+    "Affiliate License-Licensee": {
+      "count": 3,
+      "token_f1": 1.0,
+      "exact_match": 1.0
+    },
+    "Unlimited/All-You-Can-Eat-License": {
+      "count": 3,
+      "token_f1": 1.0,
+      "exact_match": 1.0
+    },
+    "Irrevocable or Perpetual License": {
+      "count": 3,
+      "token_f1": 1.0,
+      "exact_match": 1.0
+    },
+    "Source Code Escrow": {
+      "count": 3,
+      "token_f1": 1.0,
+      "exact_match": 1.0
+    },
+    "Post-Termination Services": {
+      "count": 3,
+      "token_f1": 0.6666666666666666,
+      "exact_match": 0.6666666666666666
+    },
+    "Audit Rights": {
+      "count": 3,
+      "token_f1": 0.6666666666666666,
+      "exact_match": 0.6666666666666666
+    },
+    "Uncapped Liability": {
+      "count": 3,
+      "token_f1": 1.0,
+      "exact_match": 1.0
+    },
+    "Cap on Liability": {
+      "count": 3,
+      "token_f1": 0.6666666666666666,
+      "exact_match": 0.6666666666666666
+    },
+    "Liquidated Damages": {
+      "count": 3,
+      "token_f1": 0.6666666666666666,
+      "exact_match": 0.6666666666666666
+    },
+    "Warranty Duration": {
+      "count": 3,
+      "token_f1": 1.0,
+      "exact_match": 1.0
+    },
+    "Insurance": {
+      "count": 3,
+      "token_f1": 0.6666666666666666,
+      "exact_match": 0.6666666666666666
+    },
+    "Covenant Not to Sue": {
+      "count": 3,
+      "token_f1": 0.6666666666666666,
+      "exact_match": 0.6666666666666666
+    },
+    "Third Party Beneficiary": {
+      "count": 3,
+      "token_f1": 0.6666666666666666,
+      "exact_match": 0.6666666666666666
+    }
+  },
+  "configuration": {
+    "provider": "deterministic-v1",
+    "parser": "official text",
+    "profile": "smoke",
+    "split_rule": "sha256(title)[:8] modulo 5 == 0",
+    "hardware": "Windows-11-10.0.26200-SP0",
+    "source_sha256": "7de21d2bb741ac939e2a839ef9640634a5e0f9f40ea2b82c6833baf7db33dab4",
+    "scoring": "custom symmetric multi-span token F1; not official scorer"
+  },
+  "duration_seconds": 7.791131300036795
+}

@@ -1,0 +1,10 @@
+{
+  "experiment": "Ollama versus baseline on CUAD training-derived validation",
+  "model": "qwen2.5:0.5b",
+  "requested_documents": 3,
+  "completed_documents": 0,
+  "status": "incomplete",
+  "failure": "Model output exhausted the 600-token output budget and returned truncated JSON during the first contract",
+  "metrics": null,
+  "followup": "Category schema failures now remain explicit without discarding all document output; no labeled model accuracy is claimed. Longer clauses and model/output budgets need a controlled experiment."
+}

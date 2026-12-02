@@ -1,0 +1,10 @@
+import {cpSync,mkdirSync} from 'node:fs';
+import path from 'node:path';
+const root=path.resolve('apps/web');
+const src=path.join(root,'node_modules/pdfjs-dist');
+const dest=path.join(root,'public/pdfjs');
+mkdirSync(dest,{recursive:true});
+cpSync(path.join(src,'build/pdf.worker.min.mjs'),path.join(dest,'pdf.worker.min.mjs'));
+cpSync(path.join(src,'standard_fonts'),path.join(dest,'standard_fonts'),{recursive:true});
+cpSync(path.join(src,'LICENSE'),path.join(dest,'LICENSE'));
+console.log('Copied matching PDF.js worker, standard fonts and license');

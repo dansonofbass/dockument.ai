@@ -1,0 +1,160 @@
+"""Database CAS claiming and fenced commits work with SQLite and PostgreSQL."""
+
+import hashlib
+import json
+import logging
+import time
+from datetime import timedelta
+from typing import cast
+from uuid import uuid4
+
+from sqlalchemy import case, select, update
+from sqlalchemy.engine import CursorResult
+
+from .db import Document, Job, Result, Session, now
+from .extraction import extract
+from .parsing import parse_isolated
+from .providers import OllamaProvider
+from .registry import REGISTRY
+from .storage import LocalStorage
+
+log = logging.getLogger("dockument.worker")
+
+
+def cache_key(checksum: str, config: dict) -> str:
+    payload = {
+        "input": checksum,
+        "config": config,
+        "pipeline": "1.1.0",
+        "parser": "pypdf-v1/docling-v1",
+        "chunking": "paragraph-1400-180-v1",
+        "retrieval": "bm25-v1",
+        "prompt": "required-quotes-v2",
+        "registry": hashlib.sha256(REGISTRY.read_bytes()).hexdigest(),
+    }
+    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+
+
+def claim() -> tuple[str, str] | None:
+    with Session.begin() as db:
+        # CAS plus lease tokens avoids duplicate claims even where SKIP LOCKED is unavailable.
+        db.execute(
+            update(Job)
+            .where(Job.state == "running", Job.lease_until < now())
+            .values(
+                state=case((Job.attempts < 3, "queued"), else_="failed"),
+                error="Worker lease expired",
+                lease=None,
+            )
+        )
+        ids = list(
+            db.scalars(
+                select(Job.id)
+                .where(Job.state == "queued", Job.available_at <= now())
+                .order_by(Job.created_at)
+                .limit(10)
+            )
+        )
+        for identifier in ids:
+            token = str(uuid4())
+            changed = db.execute(
+                update(Job)
+                .where(Job.id == identifier, Job.state == "queued")
+                .values(
+                    state="running",
+                    lease=token,
+                    lease_until=now() + timedelta(minutes=5),
+                    attempts=Job.attempts + 1,
+                )
+            )
+            if cast(CursorResult, changed).rowcount:
+                return identifier, token
+    return None
+
+
+def run_once() -> bool:
+    claimed = claim()
+    if not claimed:
+        return False
+    identifier, token = claimed
+    deadline = time.monotonic() + 900
+
+    def cancelled():
+        if time.monotonic() > deadline:
+            raise TimeoutError("Processing exceeded the 15-minute job deadline")
+        with Session() as db:
+            job = db.get(Job, identifier)
+            return not job or job.state != "running" or job.lease != token
+
+    def progress(stage, _i=0, _n=0):
+        with Session.begin() as db:
+            changed = db.execute(
+                update(Job)
+                .where(Job.id == identifier, Job.lease == token, Job.state == "running")
+                .values(stage=stage, lease_until=now() + timedelta(minutes=5))
+            )
+            if not cast(CursorResult, changed).rowcount:
+                raise InterruptedError("Lease revoked")
+
+    try:
+        with Session() as db:
+            job = db.get(Job, identifier)
+            if job is None:
+                raise InterruptedError("Job deleted")
+            doc = db.get(Document, job.document_id)
+            if doc is None:
+                raise InterruptedError("Document deleted")
+            config = job.config
+        provider = None
+        if config["provider"] == "ollama":
+            provider = OllamaProvider()
+            if not provider.available():
+                raise RuntimeError("Configured local Ollama model is unavailable")
+            if config.get("model_digest") and provider.digest() != config["model_digest"]:
+                raise RuntimeError(
+                    "Local model digest changed since this job was registered; enqueue a new configuration"
+                )
+        progress("parsing")
+        canonical = parse_isolated(LocalStorage().path(doc.id), doc.id, doc.filename, config["parser"])
+        results = extract(canonical, provider=provider, progress=progress, cancelled=cancelled)
+        with Session.begin() as db:
+            locked = db.execute(
+                update(Job)
+                .where(Job.id == identifier, Job.lease == token, Job.state == "running")
+                .values(state="completed", stage="completed", lease=None, error=None)
+            )
+            if not cast(CursorResult, locked).rowcount:
+                return True
+            stored = db.get(Document, doc.id)
+            if stored is None:
+                raise InterruptedError("Document deleted")
+            stored.canonical = canonical.model_dump()
+            for result in results:
+                db.add(
+                    Result(
+                        id=str(uuid4()),
+                        document_id=doc.id,
+                        job_id=identifier,
+                        category=result.category,
+                        payload=result.model_dump(),
+                    )
+                )
+    except Exception as exc:  # noqa: BLE001 - durable worker boundary records terminal failures
+        log.warning(json.dumps({"event": "job_failed", "job": identifier, "type": type(exc).__name__}))
+        with Session.begin() as db:
+            job = db.get(Job, identifier)
+            if job and job.lease == token and job.state == "running":
+                retry = job.attempts < 3 and not isinstance(exc, (ValueError, InterruptedError))
+                job.state = "queued" if retry else "failed"
+                job.stage = "retry_wait" if retry else "failed"
+                job.available_at = now() + timedelta(seconds=2**job.attempts * 5)
+                job.error = str(exc) if isinstance(exc, (RuntimeError, ValueError)) else type(exc).__name__
+                job.lease = None
+    return True
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO)
+    while True:
+        if not run_once():
+            time.sleep(1)

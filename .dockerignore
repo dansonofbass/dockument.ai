@@ -1,0 +1,11 @@
+.git
+.venv
+.cache
+**/node_modules
+**/.next
+**/out
+runtime
+data/raw
+data/processed
+.env
+reports/evaluations/predictions.json

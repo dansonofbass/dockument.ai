@@ -1,0 +1,780 @@
+{
+  "scope": "synthetic contract smoke; not CUAD evaluation",
+  "model": "qwen2.5:0.5b",
+  "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+  "ollama_version": "0.40.19",
+  "hardware": "Intel Core Ultra 5 135U CPU, 16 GB RAM; constrained available memory",
+  "duration_seconds": 28.501956699998118,
+  "category_count": 41,
+  "found": 8,
+  "verification_failures": 1,
+  "results": [
+    {
+      "category": "document_name",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "parties",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "agreement_date",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "effective_date",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "expiration_date",
+      "status": "found",
+      "values": [
+        {
+          "raw_value": "This Agreement is effective as of January 15, 2026.",
+          "normalized_value": "This Agreement is effective as of January 15, 2026.",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "This Agreement is effective as of January 15, 2026.",
+              "char_start": 162,
+              "char_end": 213,
+              "block_id": "p1-b0",
+              "bounding_box": null,
+              "match": "exact"
+            }
+          ]
+        },
+        {
+          "raw_value": "This Agreement shall be governed by the laws of the State of New York.",
+          "normalized_value": "This Agreement shall be governed by the laws of the State of New York.",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "This Agreement shall be governed by the laws of the State of New York.",
+              "char_start": 307,
+              "char_end": 377,
+              "block_id": "p1-b0",
+              "bounding_box": null,
+              "match": "exact"
+            }
+          ]
+        }
+      ],
+      "source_verified": true,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "renewal_term",
+      "status": "found",
+      "values": [
+        {
+          "raw_value": "This Agreement will automatically renew for successive one-year terms.",
+          "normalized_value": "This Agreement will automatically renew for successive one-year terms.",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "This Agreement will automatically renew for successive one-year terms.",
+              "char_start": 137,
+              "char_end": 207,
+              "block_id": "p2-b0",
+              "bounding_box": null,
+              "match": "exact"
+            }
+          ]
+        },
+        {
+          "raw_value": "Northstar may audit the service records on ten business days written notice.",
+          "normalized_value": "Northstar may audit the service records on ten business days written notice.",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Northstar may audit the service records on ten business days written notice.",
+              "char_start": 217,
+              "char_end": 293,
+              "block_id": "p2-b0",
+              "bounding_box": null,
+              "match": "exact"
+            }
+          ]
+        },
+        {
+          "raw_value": "Either party may terminate for convenience on thirty days written notice.",
+          "normalized_value": "Either party may terminate for convenience on thirty days written notice.",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Either party may terminate for convenience on thirty days written notice.",
+              "char_start": 309,
+              "char_end": 382,
+              "block_id": "p2-b0",
+              "bounding_box": null,
+              "match": "exact"
+            }
+          ]
+        }
+      ],
+      "source_verified": true,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": "Rejected 1 unsupported quotes"
+    },
+    {
+      "category": "notice_period_to_terminate_renewal",
+      "status": "found",
+      "values": [
+        {
+          "raw_value": "The initial term expires on January 14, 2027.",
+          "normalized_value": "The initial term expires on January 14, 2027.",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "The initial term expires on January 14, 2027.",
+              "char_start": 80,
+              "char_end": 125,
+              "block_id": "p2-b0",
+              "bounding_box": null,
+              "match": "exact"
+            }
+          ]
+        },
+        {
+          "raw_value": "This Agreement will automatically renew for successive one-year terms.",
+          "normalized_value": "This Agreement will automatically renew for successive one-year terms.",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "This Agreement will automatically renew for successive one-year terms.",
+              "char_start": 137,
+              "char_end": 207,
+              "block_id": "p2-b0",
+              "bounding_box": null,
+              "match": "exact"
+            }
+          ]
+        },
+        {
+          "raw_value": "Northstar may audit the service records on ten business days written notice.",
+          "normalized_value": "Northstar may audit the service records on ten business days written notice.",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Northstar may audit the service records on ten business days written notice.",
+              "char_start": 217,
+              "char_end": 293,
+              "block_id": "p2-b0",
+              "bounding_box": null,
+              "match": "exact"
+            }
+          ]
+        },
+        {
+          "raw_value": "Either party may terminate for convenience on thirty days written notice.",
+          "normalized_value": "Either party may terminate for convenience on thirty days written notice.",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Either party may terminate for convenience on thirty days written notice.",
+              "char_start": 309,
+              "char_end": 382,
+              "block_id": "p2-b0",
+              "bounding_box": null,
+              "match": "exact"
+            }
+          ]
+        }
+      ],
+      "source_verified": true,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "governing_law",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "most_favored_nation",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "non_compete",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "exclusivity",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "no_solicit_of_customers",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "competitive_restriction_exception",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "no_solicit_of_employees",
+      "status": "found",
+      "values": [
+        {
+          "raw_value": "Northstar Studio Ltd. and Fieldwork Labs Inc. enter into this agreement.",
+          "normalized_value": "Northstar Studio Ltd. and Fieldwork Labs Inc. enter into this agreement.",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Northstar Studio Ltd. and Fieldwork Labs Inc. enter into this agreement.",
+              "char_start": 71,
+              "char_end": 143,
+              "block_id": "p1-b0",
+              "bounding_box": null,
+              "match": "exact"
+            }
+          ]
+        },
+        {
+          "raw_value": "This Agreement is effective as of January 15, 2026.",
+          "normalized_value": "This Agreement is effective as of January 15, 2026.",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "This Agreement is effective as of January 15, 2026.",
+              "char_start": 162,
+              "char_end": 213,
+              "block_id": "p1-b0",
+              "bounding_box": null,
+              "match": "exact"
+            }
+          ]
+        },
+        {
+          "raw_value": "The initial term expires on January 14, 2027.",
+          "normalized_value": "The initial term expires on January 14, 2027.",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "The initial term expires on January 14, 2027.",
+              "char_start": 80,
+              "char_end": 125,
+              "block_id": "p2-b0",
+              "bounding_box": null,
+              "match": "exact"
+            }
+          ]
+        },
+        {
+          "raw_value": "Northstar may audit the service records on ten business days written notice.",
+          "normalized_value": "Northstar may audit the service records on ten business days written notice.",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Northstar may audit the service records on ten business days written notice.",
+              "char_start": 217,
+              "char_end": 293,
+              "block_id": "p2-b0",
+              "bounding_box": null,
+              "match": "exact"
+            }
+          ]
+        },
+        {
+          "raw_value": "Either party may terminate for convenience on thirty days written notice.",
+          "normalized_value": "Either party may terminate for convenience on thirty days written notice.",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Either party may terminate for convenience on thirty days written notice.",
+              "char_start": 309,
+              "char_end": 382,
+              "block_id": "p2-b0",
+              "bounding_box": null,
+              "match": "exact"
+            }
+          ]
+        }
+      ],
+      "source_verified": true,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "non_disparagement",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "termination_for_convenience",
+      "status": "found",
+      "values": [
+        {
+          "raw_value": "Either party may terminate for convenience on thirty days written notice.",
+          "normalized_value": "Either party may terminate for convenience on thirty days written notice.",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Either party may terminate for convenience on thirty days written notice.",
+              "char_start": 309,
+              "char_end": 382,
+              "block_id": "p2-b0",
+              "bounding_box": null,
+              "match": "exact"
+            }
+          ]
+        }
+      ],
+      "source_verified": true,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "rofr_rofo_rofn",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "change_of_control",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "anti_assignment",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "revenue_profit_sharing",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "price_restrictions",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "minimum_commitment",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "volume_restriction",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "ip_ownership_assignment",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "joint_ip_ownership",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "license_grant",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "non_transferable_license",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "affiliate_license_licensor",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "affiliate_license_licensee",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "unlimited_all_you_can_eat_license",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "irrevocable_or_perpetual_license",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "source_code_escrow",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "post_termination_services",
+      "status": "found",
+      "values": [
+        {
+          "raw_value": "Northstar Studio Ltd. and Fieldwork Labs Inc. enter into this agreement.",
+          "normalized_value": "Northstar Studio Ltd. and Fieldwork Labs Inc. enter into this agreement.",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Northstar Studio Ltd. and Fieldwork Labs Inc. enter into this agreement.",
+              "char_start": 71,
+              "char_end": 143,
+              "block_id": "p1-b0",
+              "bounding_box": null,
+              "match": "exact"
+            }
+          ]
+        },
+        {
+          "raw_value": "This Agreement is effective as of January 15, 2026.",
+          "normalized_value": "This Agreement is effective as of January 15, 2026.",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "This Agreement is effective as of January 15, 2026.",
+              "char_start": 162,
+              "char_end": 213,
+              "block_id": "p1-b0",
+              "bounding_box": null,
+              "match": "exact"
+            }
+          ]
+        },
+        {
+          "raw_value": "Fieldwork will prepare a monthly research report for Northstar.",
+          "normalized_value": "Fieldwork will prepare a monthly research report for Northstar.",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Fieldwork will prepare a monthly research report for Northstar.",
+              "char_start": 226,
+              "char_end": 289,
+              "block_id": "p1-b0",
+              "bounding_box": null,
+              "match": "exact"
+            }
+          ]
+        }
+      ],
+      "source_verified": true,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "audit_rights",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "uncapped_liability",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "cap_on_liability",
+      "status": "validation_failed",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": "Rejected 1 unsupported quotes"
+    },
+    {
+      "category": "liquidated_damages",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "warranty_duration",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "insurance",
+      "status": "not_found",
+      "values": [],
+      "source_verified": false,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "covenant_not_to_sue",
+      "status": "found",
+      "values": [
+        {
+          "raw_value": "Northstar Studio Ltd. and Fieldwork Labs Inc. enter into this agreement.",
+          "normalized_value": "Northstar Studio Ltd. and Fieldwork Labs Inc. enter into this agreement.",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "Northstar Studio Ltd. and Fieldwork Labs Inc. enter into this agreement.",
+              "char_start": 71,
+              "char_end": 143,
+              "block_id": "p1-b0",
+              "bounding_box": null,
+              "match": "exact"
+            }
+          ]
+        },
+        {
+          "raw_value": "This Agreement shall be governed by the laws of the State of New York.",
+          "normalized_value": "This Agreement shall be governed by the laws of the State of New York.",
+          "evidence": [
+            {
+              "page": 1,
+              "quote": "This Agreement shall be governed by the laws of the State of New York.",
+              "char_start": 307,
+              "char_end": 377,
+              "block_id": "p1-b0",
+              "bounding_box": null,
+              "match": "exact"
+            }
+          ]
+        },
+        {
+          "raw_value": "Northstar may audit the service records on ten business days written notice.",
+          "normalized_value": "Northstar may audit the service records on ten business days written notice.",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Northstar may audit the service records on ten business days written notice.",
+              "char_start": 217,
+              "char_end": 293,
+              "block_id": "p2-b0",
+              "bounding_box": null,
+              "match": "exact"
+            }
+          ]
+        },
+        {
+          "raw_value": "Either party may terminate for convenience on thirty days written notice.",
+          "normalized_value": "Either party may terminate for convenience on thirty days written notice.",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Either party may terminate for convenience on thirty days written notice.",
+              "char_start": 309,
+              "char_end": 382,
+              "block_id": "p2-b0",
+              "bounding_box": null,
+              "match": "exact"
+            }
+          ]
+        }
+      ],
+      "source_verified": true,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    },
+    {
+      "category": "third_party_beneficiary",
+      "status": "found",
+      "values": [
+        {
+          "raw_value": "The initial term expires on January 14, 2027.",
+          "normalized_value": "The initial term expires on January 14, 2027.",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "The initial term expires on January 14, 2027.",
+              "char_start": 80,
+              "char_end": 125,
+              "block_id": "p2-b0",
+              "bounding_box": null,
+              "match": "exact"
+            }
+          ]
+        },
+        {
+          "raw_value": "This Agreement will automatically renew for successive one-year terms.",
+          "normalized_value": "This Agreement will automatically renew for successive one-year terms.",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "This Agreement will automatically renew for successive one-year terms.",
+              "char_start": 137,
+              "char_end": 207,
+              "block_id": "p2-b0",
+              "bounding_box": null,
+              "match": "exact"
+            }
+          ]
+        },
+        {
+          "raw_value": "Northstar may audit the service records on ten business days written notice.",
+          "normalized_value": "Northstar may audit the service records on ten business days written notice.",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Northstar may audit the service records on ten business days written notice.",
+              "char_start": 217,
+              "char_end": 293,
+              "block_id": "p2-b0",
+              "bounding_box": null,
+              "match": "exact"
+            }
+          ]
+        },
+        {
+          "raw_value": "Either party may terminate for convenience on thirty days written notice.",
+          "normalized_value": "Either party may terminate for convenience on thirty days written notice.",
+          "evidence": [
+            {
+              "page": 2,
+              "quote": "Either party may terminate for convenience on thirty days written notice.",
+              "char_start": 309,
+              "char_end": 382,
+              "block_id": "p2-b0",
+              "bounding_box": null,
+              "match": "exact"
+            }
+          ]
+        }
+      ],
+      "source_verified": true,
+      "requires_review": true,
+      "method": "ollama",
+      "warning": null
+    }
+  ]
+}

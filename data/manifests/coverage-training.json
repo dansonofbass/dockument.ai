@@ -1,0 +1,207 @@
+{
+  "Document Name": {
+    "questions": 419,
+    "positive": 419,
+    "spans": 419
+  },
+  "Parties": {
+    "questions": 2012,
+    "positive": 2011,
+    "spans": 2011
+  },
+  "Agreement Date": {
+    "questions": 414,
+    "positive": 383,
+    "spans": 383
+  },
+  "Effective Date": {
+    "questions": 451,
+    "positive": 363,
+    "spans": 363
+  },
+  "Expiration Date": {
+    "questions": 457,
+    "positive": 384,
+    "spans": 384
+  },
+  "Renewal Term": {
+    "questions": 437,
+    "positive": 179,
+    "spans": 179
+  },
+  "Notice Period to Terminate Renewal": {
+    "questions": 417,
+    "positive": 104,
+    "spans": 104
+  },
+  "Governing Law": {
+    "questions": 428,
+    "positive": 374,
+    "spans": 374
+  },
+  "Most Favored Nation": {
+    "questions": 418,
+    "positive": 35,
+    "spans": 35
+  },
+  "Non-Compete": {
+    "questions": 512,
+    "positive": 200,
+    "spans": 200
+  },
+  "Exclusivity": {
+    "questions": 593,
+    "positive": 332,
+    "spans": 332
+  },
+  "No-Solicit of Customers": {
+    "questions": 424,
+    "positive": 43,
+    "spans": 43
+  },
+  "Competitive Restriction Exception": {
+    "questions": 446,
+    "positive": 98,
+    "spans": 98
+  },
+  "No-Solicit of Employees": {
+    "questions": 432,
+    "positive": 73,
+    "spans": 73
+  },
+  "Non-Disparagement": {
+    "questions": 430,
+    "positive": 53,
+    "spans": 53
+  },
+  "Termination for Convenience": {
+    "questions": 459,
+    "positive": 205,
+    "spans": 205
+  },
+  "Rofr/Rofo/Rofn": {
+    "questions": 639,
+    "positive": 299,
+    "spans": 299
+  },
+  "Change of Control": {
+    "questions": 504,
+    "positive": 191,
+    "spans": 191
+  },
+  "Anti-Assignment": {
+    "questions": 623,
+    "positive": 517,
+    "spans": 517
+  },
+  "Revenue/Profit Sharing": {
+    "questions": 608,
+    "positive": 331,
+    "spans": 331
+  },
+  "Price Restrictions": {
+    "questions": 420,
+    "positive": 27,
+    "spans": 27
+  },
+  "Minimum Commitment": {
+    "questions": 611,
+    "positive": 336,
+    "spans": 336
+  },
+  "Volume Restriction": {
+    "questions": 479,
+    "positive": 136,
+    "spans": 136
+  },
+  "IP Ownership Assignment": {
+    "questions": 564,
+    "positive": 257,
+    "spans": 257
+  },
+  "Joint IP Ownership": {
+    "questions": 470,
+    "positive": 101,
+    "spans": 101
+  },
+  "License Grant": {
+    "questions": 845,
+    "positive": 642,
+    "spans": 642
+  },
+  "Non-Transferable License": {
+    "questions": 547,
+    "positive": 255,
+    "spans": 255
+  },
+  "Affiliate License-Licensor": {
+    "questions": 440,
+    "positive": 49,
+    "spans": 49
+  },
+  "Affiliate License-Licensee": {
+    "questions": 449,
+    "positive": 88,
+    "spans": 88
+  },
+  "Unlimited/All-You-Can-Eat-License": {
+    "questions": 420,
+    "positive": 26,
+    "spans": 26
+  },
+  "Irrevocable or Perpetual License": {
+    "questions": 493,
+    "positive": 142,
+    "spans": 142
+  },
+  "Source Code Escrow": {
+    "questions": 457,
+    "positive": 61,
+    "spans": 61
+  },
+  "Post-Termination Services": {
+    "questions": 623,
+    "positive": 368,
+    "spans": 368
+  },
+  "Audit Rights": {
+    "questions": 770,
+    "positive": 538,
+    "spans": 538
+  },
+  "Uncapped Liability": {
+    "questions": 461,
+    "positive": 151,
+    "spans": 151
+  },
+  "Cap on Liability": {
+    "questions": 731,
+    "positive": 554,
+    "spans": 554
+  },
+  "Liquidated Damages": {
+    "questions": 459,
+    "positive": 98,
+    "spans": 98
+  },
+  "Warranty Duration": {
+    "questions": 500,
+    "positive": 157,
+    "spans": 157
+  },
+  "Insurance": {
+    "questions": 717,
+    "positive": 443,
+    "spans": 443
+  },
+  "Covenant Not to Sue": {
+    "questions": 461,
+    "positive": 129,
+    "spans": 129
+  },
+  "Third Party Beneficiary": {
+    "questions": 410,
+    "positive": 28,
+    "spans": 28
+  }
+}

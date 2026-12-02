@@ -1,0 +1,43 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17.7-alpine
+        env:
+          POSTGRES_USER: dockument
+          POSTGRES_PASSWORD: test-only
+          POSTGRES_DB: dockument_test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U dockument" --health-interval 5s --health-retries 20
+    env:
+      DATABASE_URL: postgresql+psycopg://dockument:test-only@localhost:5432/dockument_test
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+      - uses: actions/setup-python@5043d30437de73e5e7500b5c41676e0c30aa54f2
+        with:
+          python-version: '3.14'
+      - run: pip install -r apps/api/requirements-dev.lock && pip install --no-deps -e apps/api
+      - run: python -m alembic -c apps/api/alembic.ini upgrade head
+      - run: python -m ruff check --config apps/api/pyproject.toml apps/api datasets evaluation scripts
+      - run: python -m mypy --config-file apps/api/pyproject.toml apps/api/app
+      - run: python -m pytest apps/api/tests -q
+      - run: python scripts/secret_check.py
+      - run: pip check
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+        working-directory: apps/web
+      - run: npm run typecheck && npm test && npm run build && npm audit --omit=dev
+        working-directory: apps/web

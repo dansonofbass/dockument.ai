@@ -1,0 +1,20 @@
+name: Browser smoke
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  journeys:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+      - uses: actions/setup-python@5043d30437de73e5e7500b5c41676e0c30aa54f2
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+      - run: pip install -r apps/api/requirements-dev.lock && pip install --no-deps -e apps/api
+      - run: npm ci && npm run build && npx playwright install msedge --with-deps
+        working-directory: apps/web
+      - run: python scripts/browser_ci.py

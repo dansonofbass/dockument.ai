@@ -1,0 +1,29 @@
+# Local quickstart
+
+Follow the three-terminal setup in README.md. All commands run from the repository root unless `cd apps/web` is shown. Environment files are examples; the API reads environment variables directly and does not automatically load `.env`.
+
+Default development database: `sqlite:///./runtime/dockument.db`. Migrate before starting the API. Set `DATABASE_URL` to a PostgreSQL SQLAlchemy URL for the production-oriented path, then apply the same migration. This path is configured but unverified here.
+
+## First complete document
+
+1. Open `/documents`, choose `apps/web/public/samples/contract.pdf`, and open its row.
+2. Choose **Deterministic baseline** and **pypdf native**, then Process.
+3. Watch actual job state. If it remains queued, start the worker.
+4. Filter to governing law, inspect the quote, and navigate to its PDF page.
+5. Edit the reviewed value to New York, add a note, and save. Machine output remains intact.
+6. Export JSON or CSV. JSON includes machine output and review history; CSV has separate machine and latest-review columns.
+
+The sample playground is precomputed and requires no API. Local uploads need the API and worker. Do not upload confidential contracts to a public or untrusted API URL.
+
+## Model setup
+
+Install Ollama using its official distribution. Run `ollama pull qwen2.5:0.5b`, verify the license, and use Local Ollama in the workspace. The provider uses JSON-schema structured output, a 4096-token context setting and bounded passages. A genuine qwen2.5:0.5b extraction and full synthetic pass have completed. See reports/local-model-smoke.json.
+
+## Common failures
+
+- `npm.ps1` blocked: use `npm.cmd`; no execution-policy change is necessary.
+- Model unavailable: check `http://127.0.0.1:11434/api/tags` and the exact `OLLAMA_MODEL` value.
+- Scanned PDF fails: install and verify Docling plus Tesseract. Native parsing is not an OCR substitute.
+- Tables missing or offsets confusing: current canonical geometry is null; coordinates are not invented.
+- Docker pipe missing: start Docker Desktop. Compose presence does not prove a successful deployment.
+- API token configured: enter it under API connection settings. It is kept in browser session storage for this tab.

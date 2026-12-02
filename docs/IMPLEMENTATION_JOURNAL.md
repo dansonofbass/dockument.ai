@@ -1,0 +1,54 @@
+# Engineering journal — 2026-12-02, Asia/Yerevan
+
+## Environment and boundaries
+
+Inspected the initially empty workspace and supplied Docling screenshot before editing. Windows 11, Python 3.14.7, Node 24.18.0, Intel Core Ultra 5 135U, 16 GB RAM. Approximately 1 GB RAM and 15 GB disk were free. WMI hardware queries were denied; Node and Python provided safe fallback measurements. GPU availability remains unknown. Docker CLI exists, daemon pipe does not. Ollama/Tesseract were absent on PATH.
+
+## Dataset inspection changed the adapter
+
+Fetched the official repository through Python HTTPS after Git Schannel authentication failed. The archive has full 510 records and official 408/102 splits. Training repeats each contract context under separate question paragraphs. The CSV has metadata prefixes and a capitalization difference between Notice Period to Terminate Renewal and question labels. We strip prefixes and use case-insensitive matching while preserving the CSV display name. Labels from the held-out test file were not used for prompts or validation.
+
+## Baseline and evidence
+
+Implemented explicit phrase extraction for a limited category set rather than claiming all-category deterministic competence. Other baseline results say unsupported. Unicode normalization carries source-index maps so ligatures and whitespace changes still produce real offsets. Cross-page evidence returns individual page spans. Verified text is not semantic correctness or calibrated probability.
+
+## First failures and corrections
+
+The duplicate-upload test initially generated a different PDF timestamp/identifier each invocation; fixed its synthetic Canvas to invariant output, then checksum deduplication passed. The first evaluation failed on the official category capitalization mismatch; fixed the join rather than changing labels. Initial type checking caught ambiguous result-status types and optional DB records; corrected those and typed SQLAlchemy cursor result handling. Initial browser tests had a route-transition race and an overbroad pre selector; explicit URL waits and scoped selectors now pass desktop.
+
+## Measured result
+
+Three validation contracts, 123 questions: presence F1 0.12245 and positive span token F1 0.03357. Poor recall is expected from the narrow baseline. No tuning against held-out labels or fake model comparison was attempted. Dataset and schema hashes are persisted.
+
+## UI and execution
+
+Built a static-export-capable Next.js frontend with original dock/document SVG brand, required palette, self-hosted IBM Plex fonts and synthetic sample. In-app browser pipe failed; installed Edge worked with Playwright. Inspected actual screenshots. Live native API/worker processing and human review were exercised. Container and OCR execution remain unverified. A Docling resolution dry-run found compatible distributions but would add a large scientific stack; it was not installed under the tight free-memory budget.
+
+## Publication boundary
+
+Connected GitHub reports dansonofbass. Available connector lacks repository creation; Git HTTPS has a Schannel credential error and gh is unavailable. Never substitute an invented repository URL. Public hosting is a separate pending step, not proof that the private API is safe to expose.
+
+
+## Final visual verification found a product defect
+
+The sandboxed native PDF iframe displayed a blocked-plugin placeholder. Replaced it with a local PDF.js 6.5.438 canvas renderer, matching bundled worker and standard fonts, and no PDF action/annotation execution layer. Added a browser assertion for a completed canvas render. Re-ran six browser journeys successfully and inspected the corrected original-PDF review screenshot. A re-opened review now initializes its value from the latest saved correction.
+
+## Dataset duplicates and model installation attempt
+
+Integrity checks found one duplicate text pair in official training, with both names assigned to train. Added an explicit guard against train/validation content leakage; no current split crossing was found. Dataset downloads now pin the inspected commit and validate the known archive SHA-256 before extraction.
+
+The host still has less than 2 GB free RAM. Checked official Ollama release v0.40.19: normal Windows portable package is about 1.6 GB. Attempting the smaller official 254 MiB ROCm package to inspect whether a CPU executable is included; no model success is claimed unless the real integration test completes.
+
+
+## Genuine local-model execution — 2026-12-03
+
+The smaller ROCm archive contained GPU libraries but no executable. Used HTTP Range reads against the official Windows ZIP to acquire just the CPU executable, shared libraries and license files. Authorized startup created Ollama's standard identity directory, kept weights in .cache/ollama/models and disabled cloud operation. Ollama reported CPU compute and no VRAM.
+
+Pulled qwen2.5:0.5b Q4_K_M (397,821,319 bytes) in 106.15 seconds. The first actual extraction returned no quotes because the response schema allowed omitting the field. Made quotes required and included the schema in the prompt, then the genuine test passed. A full 41-category synthetic pass took 28.50196 seconds, found eight source-backed categories and rejected unsupported evidence for one category. This is an observed failed experiment followed by a limited success, not general accuracy. Model digest and Apache-2.0 license were recorded.
+
+Added model digest to new job cache configuration and verified it before worker extraction. Added a parser subprocess deadline (120 seconds), job deadline (15 minutes), UTF-8 subprocess output and timeout-path test. OS memory isolation and robust malicious-file sandboxing remain incomplete.
+
+
+## Labeled local-model experiment did not complete
+
+Attempted the same three CUAD validation contracts with the CPU model. On the first contract, a response exhausted the 600-token output budget and produced incomplete JSON. No completed-document metrics were generated. Added a regression test and category-level validation_failed handling so malformed output does not erase the rest of a document run. Network/model availability failures still fail the job and use durable retries. See reports/errors/local-model-cuad-attempt.json.

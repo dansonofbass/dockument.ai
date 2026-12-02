@@ -1,0 +1,54 @@
+services:
+  database:
+    image: postgres:17.7-alpine
+    environment:
+      POSTGRES_USER: dockument
+      POSTGRES_PASSWORD: local-development-only
+      POSTGRES_DB: dockument
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dockument"]
+      interval: 5s
+      retries: 20
+    volumes: ["postgres:/var/lib/postgresql/data"]
+  migrate:
+    build:
+      context: .
+      dockerfile: infrastructure/api.Dockerfile
+    environment: &env
+      DATABASE_URL: postgresql+psycopg://dockument:local-development-only@database/dockument
+      STORAGE_ROOT: /app/runtime/files
+      OLLAMA_URL: http://host.docker.internal:11434
+      OLLAMA_MODEL: qwen2.5:0.5b
+    command: ["python", "-m", "alembic", "-c", "apps/api/alembic.ini", "upgrade", "head"]
+    depends_on:
+      database: {condition: service_healthy}
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/api.Dockerfile
+    environment: *env
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["files:/app/runtime/files"]
+    command: ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+  worker:
+    build:
+      context: .
+      dockerfile: infrastructure/api.Dockerfile
+    environment: *env
+    volumes: ["files:/app/runtime/files"]
+    command: ["python", "-m", "app.workers"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+  web:
+    build:
+      context: .
+      dockerfile: infrastructure/web.Dockerfile
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [api]
+volumes:
+  postgres:
+  files:
