@@ -78,13 +78,14 @@ def execute(client, model, metadata, document, definitions, config, checkpoint):
         history.write_bytes(checkpoint.read_bytes())
     started = time.perf_counter()
     attempts = list(previous.get("attempts", []))
+    output_allowance = config.output_tokens
     for attempt in range(3):
         try:
             answer = client.generate(
                 model,
                 text,
                 selection_schema([d["id"] for d in definitions], config.evidence_method),
-                config.output_tokens,
+                output_allowance,
                 config.temperature,
                 metadata["structured_output"],
                 config.timeout_seconds,
@@ -138,6 +139,10 @@ def execute(client, model, metadata, document, definitions, config, checkpoint):
                 "usage": error.usage,
                 "seconds": getattr(error, "seconds", time.perf_counter() - started),
                 "retry_after": error.retry_after,
+                "suggested_output_tokens": error.suggested_output_tokens,
+                "successful_requests": error.successful_requests,
+                "failed_requests": error.failed_requests,
+                "request_outcomes": error.request_outcomes,
             }
             if getattr(error, "raw_output", None):
                 event["invalid_output"] = error.raw_output
@@ -145,6 +150,14 @@ def execute(client, model, metadata, document, definitions, config, checkpoint):
                 event["sanitized_diagnostic"] = error._diagnostic
             attempts.append(event)
             write(checkpoint, {"success": False, "code": error.code, "attempts": attempts})
+            if (
+                error.code == "provider_output_token_limit"
+                and error.suggested_output_tokens
+                and error.suggested_output_tokens < output_allowance
+                and attempt < 2
+            ):
+                output_allowance = error.suggested_output_tokens
+                continue
             if (
                 error.code
                 in {
@@ -184,8 +197,15 @@ def measured_metrics(provider, model, cuad, checkpoints):
         "provider": provider,
         "model": model,
         "processed_categories": sum(r["status"] != "not_processed" for r in cuad),
-        "successful_requests": sum(e.get("requests", 0) for e in events if e["success"]),
-        "failed_requests": sum(e.get("requests", 0) for e in events if not e["success"]),
+        "successful_requests": sum(
+            e.get("successful_requests", e.get("requests", 0) if e["success"] else 0) for e in events
+        ),
+        "failed_requests": sum(
+            e.get("failed_requests", e.get("requests", 0) if not e["success"] else 0) for e in events
+        ),
+        "legacy_retry_breakdown_unknown": any(
+            e.get("requests", 0) > 1 and "failed_requests" not in e for e in events
+        ),
         "input_tokens": sum(e.get("usage", {}).get("input_tokens") or 0 for e in events),
         "output_tokens": sum(e.get("usage", {}).get("output_tokens") or 0 for e in events),
         "total_tokens_reported": sum(e.get("usage", {}).get("total_tokens") or 0 for e in events),

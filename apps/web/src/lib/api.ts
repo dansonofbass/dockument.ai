@@ -1,7 +1,7 @@
 export const API = "/api/v1";
 let csrf = "";
 export class ApiError extends Error {
-  constructor(message: string, public measurement?: {generation_requests: number; usage: Record<string, number | null>; seconds: number; code: string}) {
+  constructor(message: string, public measurement?: {generation_requests: number; usage: Record<string, number | null>; seconds: number; code: string; suggested_output_tokens?: number}) {
     super(message);
   }
 }

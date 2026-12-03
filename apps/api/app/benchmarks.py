@@ -426,6 +426,12 @@ def step(identifier):
             "generation": {
                 "requested_model": generation.requested_model,
                 "structured_output_mode": generation.structured_output_mode,
+                "requested_output_tokens": generation.requested_output_tokens,
+                "effective_output_tokens": generation.effective_output_tokens,
+                "output_adjustments": generation.adjustments,
+                "successful_requests": generation.successful_requests,
+                "failed_requests": generation.failed_requests,
+                "request_outcomes": generation.request_outcomes,
                 "resolved_model": generation.resolved_model,
                 "upstream_provider": generation.upstream_provider,
                 "usage": generation.usage,
@@ -446,6 +452,8 @@ def step(identifier):
             "status": exc.status,
             "upstream_code": exc.upstream_code,
             "retry_after": exc.retry_after,
+            "suggested_output_tokens": exc.suggested_output_tokens,
+            "request_outcomes": exc.request_outcomes,
         }
     except (ValueError, KeyError):
         error = "invalid_structured_output"
@@ -473,6 +481,10 @@ def step(identifier):
                         "retries": generation.retries if generation else max(0, failed_requests - 1),
                         "usage": generation.usage if generation else failed_usage,
                         "failure_details": failure_details,
+                        "request_outcomes": generation.request_outcomes
+                        if generation
+                        else failure_details.get("request_outcomes", []),
+                        "output_adjustments": generation.adjustments if generation else [],
                         "seconds": time.perf_counter() - started,
                         "cost": generation.cost if generation else None,
                         "error": error,

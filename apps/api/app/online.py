@@ -5,7 +5,7 @@ import os
 import re
 import threading
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import httpx
 
@@ -61,6 +61,10 @@ class ProviderError(RuntimeError):
         self.raw_output: str | None = None
         self.status: int | None = None
         self.upstream_code: str | None = None
+        self.suggested_output_tokens: int | None = None
+        self.successful_requests = 0
+        self.failed_requests = 0
+        self.request_outcomes: list[dict] = []
         super().__init__(code.replace("_", " "))
 
 
@@ -91,6 +95,12 @@ class Generation:
     rate_limit: dict
     cost: float | None = None
     structured_output_mode: str = "native_schema"
+    successful_requests: int = 1
+    failed_requests: int = 0
+    requested_output_tokens: int | None = None
+    effective_output_tokens: int | None = None
+    adjustments: list[dict] = field(default_factory=list)
+    request_outcomes: list[dict] = field(default_factory=list)
 
 
 class OnlineProvider:
@@ -99,6 +109,10 @@ class OnlineProvider:
             raise ProviderError("unsupported_provider")
         self.provider, self._key = provider, key
         self.generation_attempts = 0
+        self.successful_generation_http = 0
+        self.output_adjustments: list[dict] = []
+        self.effective_output_tokens: int | None = None
+        self.generation_http_outcomes: list[dict] = []
         self._model_metadata: dict = {}
         self.client = httpx.Client(
             base_url=PROVIDERS[provider]["base"],
@@ -115,6 +129,7 @@ class OnlineProvider:
         deadline = deadline or time.monotonic() + 45
         attempts = number("AI_MAX_RETRIES", 2, 0, 2) + 1
         for attempt in range(attempts):
+            request_started = time.perf_counter()
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 raise ProviderError("request_timeout")
@@ -128,20 +143,77 @@ class OnlineProvider:
                     timeout=min(remaining, number("AI_REQUEST_TIMEOUT_SECONDS", 60, 5, 60)),
                 )
             except httpx.TimeoutException:
+                if method == "POST":
+                    self.generation_http_outcomes.append(
+                        {
+                            "status": None,
+                            "code": "request_timeout",
+                            "seconds": time.perf_counter() - request_started,
+                        }
+                    )
                 if attempt + 1 < attempts and deadline - time.monotonic() > 2:
                     continue
                 raise ProviderError("request_timeout") from None
             except httpx.HTTPError:
+                if method == "POST":
+                    self.generation_http_outcomes.append(
+                        {
+                            "status": None,
+                            "code": "provider_unavailable",
+                            "seconds": time.perf_counter() - request_started,
+                        }
+                    )
                 raise ProviderError("provider_unavailable") from None
+            if method == "POST" and response.is_success:
+                self.successful_generation_http += 1
+            if method == "POST":
+                self.generation_http_outcomes.append(
+                    {"status": response.status_code, "seconds": time.perf_counter() - request_started}
+                )
             if response.status_code in {401, 403}:
                 raise ProviderError("provider_authentication_failed")
             if response.status_code == 402:
                 raise ProviderError("quota_exhausted")
             if response.status_code == 429:
+                message = response.text.lower()
+                output_ceiling = ("output tokens per minute" in message or "otpm" in message) and (
+                    "request too large" in message or "expected output tokens exceed" in message
+                )
+                if output_ceiling:
+                    failure = ProviderError("provider_output_token_limit")
+                    failure.status = 429
+                    match = re.search(r"limit[\s:\"=]+([0-9]+)", message)
+                    ceiling = min(4096, int(match[1])) if match else None
+                    failure.suggested_output_tokens = ceiling if ceiling and ceiling >= 128 else None
+                    if (
+                        failure.suggested_output_tokens
+                        and payload
+                        and payload.get("max_tokens", 0) > failure.suggested_output_tokens
+                        and attempt + 1 < attempts
+                    ):
+                        self.output_adjustments.append(
+                            {
+                                "reason": failure.code,
+                                "from": payload["max_tokens"],
+                                "to": failure.suggested_output_tokens,
+                            }
+                        )
+                        payload = {**payload, "max_tokens": failure.suggested_output_tokens}
+                        self.effective_output_tokens = failure.suggested_output_tokens
+                        continue
+                    raise failure
                 # Inspect only for classification; never return/log raw upstream error content.
                 daily = any(
                     term in response.text.lower()
-                    for term in ["per day", "daily", "insufficient_quota", "rpd"]
+                    for term in [
+                        "per day",
+                        "daily",
+                        "insufficient_quota",
+                        "rpd",
+                        "tpd",
+                        "tokens_per_day",
+                        "requests_per_day",
+                    ]
                 )
                 try:
                     wait = max(1, min(86400, int(float(response.headers.get("retry-after", "5")))))
@@ -310,6 +382,10 @@ class OnlineProvider:
     ) -> Generation:
         deadline, started = time.monotonic() + min(45, max(5, timeout_seconds)), time.perf_counter()
         self.generation_attempts = 0
+        self.successful_generation_http = 0
+        self.effective_output_tokens = output_tokens
+        self.output_adjustments = []
+        self.generation_http_outcomes = []
         if not _gate.acquire(timeout=2):
             raise ProviderError("concurrency_limit")
         try:
@@ -408,20 +484,29 @@ class OnlineProvider:
                 upstream,
                 normalized,
                 time.perf_counter() - started,
-                requests,
-                requests - 1,
+                self.generation_attempts,
+                self.generation_attempts - 1,
                 rate,
                 cost if isinstance(cost, (float, int)) else None,
                 "json_app_validated"
                 if (self.provider == "gemini" and not native_schema)
                 or (self.provider != "gemini" and not structured)
                 else "native_schema",
+                self.successful_generation_http,
+                self.generation_attempts - self.successful_generation_http,
+                output_tokens,
+                self.effective_output_tokens,
+                self.output_adjustments,
+                self.generation_http_outcomes,
             )
         except ProviderError as exc:
             exc.requests = self.generation_attempts
             exc.usage = locals().get("normalized", {})
             exc.seconds = time.perf_counter() - started
             exc.raw_output = locals().get("text")
+            exc.successful_requests = self.successful_generation_http
+            exc.failed_requests = self.generation_attempts - self.successful_generation_http
+            exc.request_outcomes = self.generation_http_outcomes
             raise
         finally:
             _gate.release()

@@ -199,3 +199,69 @@ def test_unprocessed_document_metrics_do_not_inherit_another_documents_usage():
     assert second["successful_requests"] == 0
     assert second["total_tokens_reported"] == 0
     assert second["cost_reported"] is None
+
+
+def test_output_admission_limit_is_retried_with_lower_budget_not_sleep(monkeypatch):
+    monkeypatch.setenv("AI_MAX_RETRIES", "1")
+    seen = []
+
+    def respond(request):
+        body = json.loads(request.content)
+        seen.append(body["max_tokens"])
+        if len(seen) == 1:
+            return httpx.Response(
+                429,
+                json={
+                    "error": {
+                        "message": "Request too large on output tokens per minute (OTPM): Limit 1000, Requested 1686. Expected output tokens exceed the enforced limit."
+                    }
+                },
+            )
+        return httpx.Response(
+            200,
+            json={
+                "model": "qwen/qwen3.8-27b",
+                "choices": [{"message": {"content": '{"selections":[]}'}, "finish_reason": "stop"}],
+                "usage": {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15},
+            },
+        )
+
+    client = OnlineProvider("groq", "test-only-key", transport=httpx.MockTransport(respond))
+    try:
+        result = client.generate("qwen/qwen3.8-27b", "synthetic", {"type": "object"}, 2048, structured=False)
+        assert seen == [2048, 1000]
+        assert result.requests == 2
+        assert result.successful_requests == 1 and result.failed_requests == 1
+        assert result.requested_output_tokens == 2048 and result.effective_output_tokens == 1000
+        assert [r["status"] for r in result.request_outcomes] == [429, 200]
+        assert result.adjustments == [{"reason": "provider_output_token_limit", "from": 2048, "to": 1000}]
+    finally:
+        client.close()
+
+
+def test_output_admission_error_returns_actionable_cap_without_automatic_retry(monkeypatch):
+    from app.online import ProviderError
+
+    monkeypatch.setenv("AI_MAX_RETRIES", "0")
+    client = OnlineProvider(
+        "groq",
+        "test-only-key",
+        transport=httpx.MockTransport(
+            lambda request: httpx.Response(
+                429,
+                json={
+                    "error": {
+                        "message": "Request too large on output tokens per minute (OTPM): Limit 1000, Requested 1686"
+                    }
+                },
+            )
+        ),
+    )
+    try:
+        with pytest.raises(ProviderError) as caught:
+            client.generate("qwen/qwen3.8-27b", "synthetic", {"type": "object"}, 2048, structured=False)
+        assert caught.value.code == "provider_output_token_limit"
+        assert caught.value.suggested_output_tokens == 1000
+        assert caught.value.requests == 1 and caught.value.failed_requests == 1
+    finally:
+        client.close()

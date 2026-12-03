@@ -50,6 +50,7 @@ def provider_error(error: ProviderError):
         "model_not_contract_compatible": "This model is not compatible with text contract extraction. Select an eligible text model.",
         "account_eligibility_acknowledgement_required": "Confirm that your provider account is eligible for the model's documented free tier before sending document text.",
         "quota_exhausted": "Provider quota is exhausted. Completed results are preserved; resume after quota resets or explicitly select another eligible provider/model.",
+        "provider_output_token_limit": "The provider rejected the expected output allowance. Retry the remaining categories with smaller groups and the reported lower output limit; completed results are preserved.",
     }
     status = (
         429
@@ -65,6 +66,10 @@ def provider_error(error: ProviderError):
             "usage": error.usage,
             "seconds": error.seconds,
             "retry_after": error.retry_after,
+            "suggested_output_tokens": error.suggested_output_tokens,
+            "successful_requests": error.successful_requests,
+            "failed_requests": error.failed_requests,
+            "request_outcomes": error.request_outcomes,
         },
         headers={"Retry-After": str(error.retry_after)} if error.retry_after else None,
     )
@@ -510,6 +515,12 @@ def public_extract(request: Request, payload: PublicExtract):
             "results": [v.model_dump() for v in values],
             "requested_model": result.requested_model,
             "structured_output_mode": result.structured_output_mode,
+            "requested_output_tokens": result.requested_output_tokens,
+            "effective_output_tokens": result.effective_output_tokens,
+            "output_adjustments": result.adjustments,
+            "successful_requests": result.successful_requests,
+            "failed_requests": result.failed_requests,
+            "request_outcomes": result.request_outcomes,
             "resolved_model": result.resolved_model,
             "upstream_provider": result.upstream_provider,
             "usage": result.usage,

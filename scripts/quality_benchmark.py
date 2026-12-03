@@ -198,6 +198,13 @@ def main():
                                 )
                                 else config.output_tokens
                             )
+                            suggested = [
+                                e.get("suggested_output_tokens")
+                                for e in attempts
+                                if e.get("suggested_output_tokens")
+                            ]
+                            if suggested:
+                                output_limit = min(output_limit, min(suggested))
                             answer = client.generate(
                                 args.model,
                                 text,
@@ -288,10 +295,21 @@ def main():
                                     "seconds": error.seconds,
                                     "retry_after": error.retry_after,
                                     "sanitized_diagnostic": error._diagnostic,
+                                    "suggested_output_tokens": error.suggested_output_tokens,
+                                    "successful_requests": error.successful_requests,
+                                    "failed_requests": error.failed_requests,
+                                    "request_outcomes": error.request_outcomes,
                                 }
                             )
                             unit["error"] = error.code
                             save(checkpoint, unit)
+                            if (
+                                error.code == "provider_output_token_limit"
+                                and error.suggested_output_tokens
+                                and error.suggested_output_tokens < output_limit
+                                and retry == 0
+                            ):
+                                continue
                             if (
                                 error.code == "output_token_limit"
                                 and args.provider != "groq"
@@ -345,8 +363,12 @@ def main():
         "deterministic_metrics": summarize(deterministic_rows),
         "expected_questions": len(records) * len(ids),
         "generation_requests": sum(e.get("requests", 0) for e in events),
-        "successful_requests": sum(e.get("requests", 0) for e in events if e.get("success")),
-        "failed_requests": sum(e.get("requests", 0) for e in events if not e.get("success")),
+        "successful_requests": sum(
+            e.get("successful_requests", e.get("requests", 0) if e.get("success") else 0) for e in events
+        ),
+        "failed_requests": sum(
+            e.get("failed_requests", e.get("requests", 0) if not e.get("success") else 0) for e in events
+        ),
         "tokens_reported": sum(e.get("usage", {}).get("total_tokens") or 0 for e in events),
         "request_seconds": sum(e.get("seconds") or 0 for e in events),
         "reported_cost": sum(e.get("cost") or 0 for e in events)

@@ -171,6 +171,9 @@ def run_once() -> bool:
                                     "usage": answer.usage,
                                     "seconds": answer.seconds,
                                     "cost": answer.cost,
+                                    "request_outcomes": answer.request_outcomes,
+                                    "output_adjustments": answer.adjustments,
+                                    "effective_output_tokens": answer.effective_output_tokens,
                                 },
                             )
                         )
@@ -226,6 +229,8 @@ def run_once() -> bool:
                             "seconds": exc.seconds,
                             "error": exc.code,
                             "status": exc.status,
+                            "request_outcomes": exc.request_outcomes,
+                            "suggested_output_tokens": exc.suggested_output_tokens,
                         },
                     )
                 )

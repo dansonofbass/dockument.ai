@@ -32,6 +32,12 @@ type Batch = {
   requested_model: string;
   resolved_model: string | null;
   configuration?: Record<string, unknown>;
+  requested_output_tokens?: number;
+  effective_output_tokens?: number;
+  output_adjustments?: unknown[];
+  successful_requests?: number;
+  failed_requests?: number;
+  request_outcomes?: unknown[];
 };
 
 export default function ByokWorkspace() {
@@ -55,6 +61,7 @@ export default function ByokWorkspace() {
   const [batches, setBatches] = useState<Batch[]>([]);
   const [precise, setPrecise] = useState(true);
   const [retrySize, setRetrySize] = useState(8);
+  const [outputCap, setOutputCap] = useState(4096);
   const [failedBatches, setFailedBatches] = useState<{message: string; measurement?: ApiError["measurement"]}[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [reviewCategory, setReviewCategory] = useState("");
@@ -169,7 +176,7 @@ export default function ByokWorkspace() {
               strategy: "retrieval_grouped",
               retrieval: precise ? "hybrid" : "bm25",
               context_chars: precise || provider === "groq" ? 10000 : 14000,
-              output_tokens: precise ? (provider === "groq" ? 2048 : 4096) : (provider === "groq" ? 1536 : 2048),
+              output_tokens: Math.min(outputCap, precise ? (provider === "groq" ? 2048 : 4096) : (provider === "groq" ? 1536 : 2048)),
               temperature: 0,
               group_size: retrySize,
               timeout_seconds: 60,
@@ -190,7 +197,10 @@ export default function ByokWorkspace() {
       );
     } catch (e) {
       if (!controller.signal.aborted) {
-        if (e instanceof ApiError && ["output_token_limit", "provider_context_or_token_limit"].includes(e.measurement?.code || "")) setRetrySize((previous) => Math.max(1, Math.floor(previous / 2)));
+        if (e instanceof ApiError && ["output_token_limit", "provider_context_or_token_limit", "provider_output_token_limit"].includes(e.measurement?.code || "")) {
+          setRetrySize((previous) => Math.max(1, Math.floor(previous / 2)));
+          if (e.measurement?.suggested_output_tokens) setOutputCap(e.measurement.suggested_output_tokens);
+        }
         setFailedBatches((previous) => [...previous, {message: (e as Error).message, measurement: e instanceof ApiError ? e.measurement : undefined}]);
         setError((e as Error).message);
         setNotice(
@@ -227,6 +237,12 @@ export default function ByokWorkspace() {
                 usage: b.usage,
                 source_scope:b.source_scope,
                 configuration: b.configuration,
+                requested_output_tokens: b.requested_output_tokens,
+                effective_output_tokens: b.effective_output_tokens,
+                output_adjustments: b.output_adjustments,
+                successful_requests: b.successful_requests,
+                failed_requests: b.failed_requests,
+                request_outcomes: b.request_outcomes,
               })),
             },
             null,
@@ -313,6 +329,8 @@ export default function ByokWorkspace() {
               setProvider(e.target.value);
               setResults([]);
               setBatches([]);
+              setOutputCap(4096);
+              setRetrySize(8);
               setFailedBatches([]);
               setReviews([]);
             }}
@@ -358,6 +376,8 @@ export default function ByokWorkspace() {
               setModels([]);
               setResults([]);
               setBatches([]);
+              setOutputCap(4096);
+              setRetrySize(8);
               setFailedBatches([]);
               setReviews([]);
               setConsent(false);
@@ -387,6 +407,8 @@ export default function ByokWorkspace() {
             setConsent(false);
             setResults([]);
             setBatches([]);
+              setOutputCap(4096);
+              setRetrySize(8);
               setFailedBatches([]);
             setReviews([]);
           }}
