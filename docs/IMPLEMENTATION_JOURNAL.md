@@ -1,3 +1,7 @@
+## Update — 2026-12-03
+
+Shared documented free-tier eligibility, real three-provider inference and durable private PDF comparison are implemented. Prior missing-key notes below are historical. Live signed-in production admin check remains pending by owner choice. See [current delivery](FINAL_DELIVERY.md).
+
 # Engineering journal — 2026-12-02, Asia/Yerevan
 
 ## Environment and boundaries

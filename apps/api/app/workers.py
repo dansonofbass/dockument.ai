@@ -18,7 +18,7 @@ from .extraction import extract
 from .online import OnlineProvider, ProviderError, credential
 from .parsing import parse_isolated
 from .registry import REGISTRY
-from .selections import ExtractionConfig, SelectionBatch, groups, prompt, resolve
+from .selections import PROMPT_VERSION, ExtractionConfig, groups, prompt, resolve, selection_schema
 from .storage import LocalStorage
 
 log = logging.getLogger("dockument.worker")
@@ -32,7 +32,7 @@ def cache_key(checksum: str, config: dict) -> str:
         "parser": "pypdf-v1/docling-geometry-v2",
         "chunking": "paragraph-1400-180-v1",
         "retrieval": "bm25-v1",
-        "prompt": "source-id-groups-v1",
+        "prompt": PROMPT_VERSION,
         "implementation": hashlib.sha256(
             b"".join(
                 (Path(__file__).parent / name).read_bytes()
@@ -41,6 +41,9 @@ def cache_key(checksum: str, config: dict) -> str:
                     "extraction.py",
                     "retrieval.py",
                     "providers.py",
+                    "online.py",
+                    "selections.py",
+                    "eligibility.py",
                     "schemas.py",
                     "normalization.py",
                 )
@@ -143,7 +146,7 @@ def run_once() -> bool:
                     answer = provider.generate(
                         config["model"],
                         text,
-                        SelectionBatch.model_json_schema(),
+                        selection_schema(ids),
                         options.output_tokens,
                         options.temperature,
                         config.get("model_metadata", {}).get("structured_output", False),
@@ -203,6 +206,25 @@ def run_once() -> bool:
     except Exception as exc:  # noqa: BLE001 - durable worker boundary records terminal failures
         log.warning(json.dumps({"event": "job_failed", "job": identifier, "type": type(exc).__name__}))
         with Session.begin() as db:
+            if isinstance(exc, ProviderError) and exc.requests:
+                db.add(
+                    UsageEvent(
+                        id=str(uuid4()),
+                        provider=config["provider"],
+                        requested_model=config["model"],
+                        resolved_model=None,
+                        upstream_provider=None,
+                        payload={
+                            "job_id": identifier,
+                            "requests": exc.requests,
+                            "retries": max(0, exc.requests - 1),
+                            "usage": exc.usage,
+                            "seconds": exc.seconds,
+                            "error": exc.code,
+                            "status": exc.status,
+                        },
+                    )
+                )
             job = db.get(Job, identifier)
             if job and job.lease == token and job.state == "running":
                 retry = job.attempts < 3 and not isinstance(

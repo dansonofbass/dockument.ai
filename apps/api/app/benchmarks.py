@@ -18,13 +18,20 @@ from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from .admin_settings import get_settings
 from .control_db import BenchmarkInput, BenchmarkRun, BenchmarkTask, ExecutionLease, UsageEvent
 from .dataset_inputs import PROFILES, load_inputs
-from .db import DATABASE_URL, Session, now
+from .db import DATABASE_URL, Document, Session, now
 from .extraction import extract
 from .online import OnlineProvider, ProviderError, credential
 from .registry import REGISTRY, categories
 from .schemas import CanonicalDocument
 from .scoring import score, summarize
-from .selections import PROMPT_VERSION, ExtractionConfig, SelectionBatch, groups, prompt, resolve
+from .selections import (
+    PROMPT_VERSION,
+    ExtractionConfig,
+    groups,
+    prompt,
+    resolve,
+    selection_schema,
+)
 
 
 class ModelChoice(BaseModel):
@@ -36,19 +43,23 @@ class ModelChoice(BaseModel):
 class BenchmarkCreate(BaseModel):
     model_config = ConfigDict(extra="forbid")
     name: str = Field(default="Contract comparison", max_length=100)
-    profile: Literal["synthetic", "smoke", "development", "extended", "heldout", "full-test"] = "synthetic"
+    profile: Literal["synthetic", "smoke", "development", "extended", "heldout", "full-test", "private"] = (
+        "synthetic"
+    )
+    document_id: str | None = Field(default=None, max_length=36)
     models: list[ModelChoice] = Field(min_length=1, max_length=6)
     categories: list[str] = Field(default_factory=lambda: [c["id"] for c in categories()], max_length=41)
     extraction: ExtractionConfig = Field(default_factory=ExtractionConfig)
     max_requests: int = Field(default=25, ge=1, le=1000)
     max_tokens: int = Field(default=200000, ge=1000, le=5000000)
     consent: bool = False
+    free_tier_acknowledged: bool = False
 
 
 def estimate(config: BenchmarkCreate):
     group_count = len(groups(config.categories, config.extraction))
     remote = sum(m.provider != "baseline" for m in config.models)
-    contracts = PROFILES[config.profile]
+    contracts = 1 if config.profile == "private" else PROFILES[config.profile]
     return {
         "estimated": True,
         "models": len(config.models),
@@ -72,7 +83,20 @@ def create(config: BenchmarkCreate):
     keys = [m.provider + ":" + m.model for m in config.models]
     if len(set(keys)) != len(keys):
         raise ValueError("Select distinct exact models")
-    records, dataset_hash = load_inputs(config.profile)
+    records: list[dict]
+    if config.profile == "private":
+        if not config.document_id:
+            raise ValueError("Select a private document ID")
+        with Session() as db:
+            document_row = db.get(Document, config.document_id)
+            if document_row is None or not document_row.canonical:
+                raise ValueError("Select a parsed private document")
+            records = [
+                {"id": document_row.id, "document": document_row.canonical, "gold": {}, "labeled": False}
+            ]
+            dataset_hash = document_row.checksum
+    else:
+        records, dataset_hash = load_inputs(config.profile)
     group_ids = groups(config.categories, config.extraction)
     frozen = {
         **config.model_dump(),
@@ -87,7 +111,9 @@ def create(config: BenchmarkCreate):
         ).hexdigest(),
         "settings_version": get_settings()["version"],
         "document_ids": [r["id"] for r in records],
-        "split": "official held-out test"
+        "split": "private unlabelled document"
+        if config.profile == "private"
+        else "official held-out test"
         if config.profile in {"heldout", "full-test"}
         else ("synthetic" if config.profile == "synthetic" else "training-derived validation"),
     }
@@ -186,7 +212,12 @@ def control(identifier, action):
             if model["provider"] != "baseline":
                 provider = OnlineProvider(model["provider"], credential(model["provider"], "admin"))
                 try:
-                    provider.enforce_model(model["model"], provider.discover(), approved)
+                    provider.enforce_model(
+                        model["model"],
+                        provider.discover(),
+                        approved,
+                        run["configuration"].get("free_tier_acknowledged", False),
+                    )
                 finally:
                     provider.close()
     with Session.begin() as db:
@@ -339,6 +370,8 @@ def step(identifier):
     ) = claimed
     generation, error, started = None, None, time.perf_counter()
     failed_requests = 0
+    failed_usage: dict = {}
+    failure_details: dict = {}
     try:
         if provider_name == "baseline":
             results = extract(document, category_ids=set(category_ids))
@@ -346,12 +379,12 @@ def step(identifier):
             provider = OnlineProvider(provider_name, credential(provider_name, "admin"))
             try:
                 metadata = provider.enforce_model(
-                    model, provider.discover(), get_settings()["approved_free_models"]
+                    model, provider.discover(), get_settings()["approved_free_models"], True
                 )
                 generation = provider.generate(
                     model,
                     request_prompt,
-                    SelectionBatch.model_json_schema(),
+                    selection_schema(category_ids),
                     config.output_tokens,
                     config.temperature,
                     metadata["structured_output"],
@@ -370,11 +403,16 @@ def step(identifier):
                 "source_verified": r.source_verified,
             }
             for r in results
+            if record.get("labeled", True)
         ]
         output = {
             "results": [r.model_dump() for r in results],
             "scores": rows,
             "seconds": time.perf_counter() - started,
+            "source_scope": {
+                "included_blocks": len(supplied),
+                "available_blocks": sum(len(p.blocks) for p in document.pages),
+            },
             "generation": {
                 "requested_model": generation.requested_model,
                 "resolved_model": generation.resolved_model,
@@ -392,6 +430,12 @@ def step(identifier):
     except ProviderError as exc:
         error = exc.code
         failed_requests = getattr(exc, "requests", 0)
+        failed_usage = exc.usage
+        failure_details = {
+            "status": exc.status,
+            "upstream_code": exc.upstream_code,
+            "retry_after": exc.retry_after,
+        }
     except (ValueError, KeyError):
         error = "invalid_structured_output"
     except Exception:  # noqa: BLE001 - sanitized durable task boundary
@@ -416,7 +460,8 @@ def step(identifier):
                     payload={
                         "requests": generation.requests if generation else failed_requests,
                         "retries": generation.retries if generation else max(0, failed_requests - 1),
-                        "usage": generation.usage if generation else {},
+                        "usage": generation.usage if generation else failed_usage,
+                        "failure_details": failure_details,
                         "seconds": time.perf_counter() - started,
                         "cost": generation.cost if generation else None,
                         "error": error,
@@ -435,6 +480,7 @@ def step(identifier):
             db.flush()
         elif error and task is not None:
             task.lease, task.updated_at = None, now()
+            task.result = {"error_details": failure_details}
             task.state, task.error = ("quota_exhausted" if error == "quota_exhausted" else "failed"), error
             run.state, run.last_error = ("quota_exhausted" if error == "quota_exhausted" else "paused"), error
         elif run.state != "cancelled" and task is not None:
@@ -487,6 +533,18 @@ def refresh_metrics(identifier):
                     for c in run.configuration["categories"]
                 },
             }
+            if run.configuration.get("profile") == "private":
+                actual = [r for t in completed for r in (t.result or {})["results"]]
+                comparison[key] = {
+                    "processed_categories": len(actual),
+                    "found": sum(r["status"] == "found" for r in actual),
+                    "not_found": sum(r["status"] == "not_found" for r in actual),
+                    "ambiguous": sum(r["status"] == "ambiguous" for r in actual),
+                    "validation_failed": sum(r["status"] == "validation_failed" for r in actual),
+                    "source_verified": sum(r["source_verified"] for r in actual),
+                    "latency_median_seconds": median(times) if count else None,
+                    "accuracy": "Unlabelled private input; no precision, recall or F1 is calculated",
+                }
         run.metrics = comparison
         if tasks and all(t.state == "completed" for t in tasks):
             run.state, run.finished_at = "completed", now()

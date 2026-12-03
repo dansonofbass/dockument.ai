@@ -1,3 +1,13 @@
+# Dedicated owner PDF workspace
+
+Use the existing /admin/login account. In Documents, test the selected server provider connection; no API key needs to be re-entered in this workspace. Pick eligible exact models and add them to the comparison (up to6). Read a bounded native PDF to store its bytes and canonical text privately in the database, then explicitly consent to provider transmission and account free-tier eligibility.
+
+Start extraction, inspect real progress, pause/resume or cancel. Saved runs survive refresh. Each model has separate original results, measured usage and failures. Evidence opens the original private PDF page. Compare disagreements and record review separately; original machine output is retained. Download JSON/CSV from the authenticated run. Private PDFs and exports require owner authorization. Delete completed documents through the document controls; active private runs must be stopped first.
+
+Live signed-in production verification is pending at the owner’s request. Existing production credentials were not changed. Free model documentation and acknowledgement do not guarantee billing status. See [eligibility](FREE_TIER_ELIGIBILITY.md).
+
+## Existing administration reference
+
 # Private administrator
 
 Open `/admin/login`; the footer contains the only public Admin entry. Username defaults to `ADMIN`. Run `python scripts/configure_environment.py --password --development` to enter the requested local development password privately. No plaintext password is stored in source. Development hashes work on localhost only. For production use `--password` without `--development`, enter at least 16 characters with eight distinct characters, and configure a separate deployment auth secret.

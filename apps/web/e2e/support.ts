@@ -11,7 +11,7 @@ export async function ownerLogin(page: Page) {
       "Use scripts/browser_ci.py for isolated authenticated browser tests",
     );
   const response = await page.request.post("/api/v1/auth/login", {
-    headers: { Origin: "http://127.0.0.1:3000" },
+    headers: { Origin: process.env.PLAYWRIGHT_BASE_URL || "http://127.0.0.1:3000" },
     data: { username: "ADMIN", password },
   });
   expect(response.status()).toBe(200);

@@ -15,7 +15,10 @@ os.environ["DATABASE_URL"] = (
 )
 os.environ["APP_ENV"] = "test"
 os.environ["ADMIN_ENABLED"] = "true"
-os.environ["APP_BASE_URL"] = "http://127.0.0.1:3000"
+os.environ["APP_BASE_URL"] = "http://127.0.0.1:13000"
+os.environ["PLAYWRIGHT_BASE_URL"] = "http://127.0.0.1:13000"
+os.environ["BACKEND_INTERNAL_URL"] = "http://127.0.0.1:18000"
+os.environ["DEPLOYMENT_MODE"] = "local"
 os.environ["ADMIN_USERNAME"] = "ADMIN"
 os.environ["AUTH_SECRET"] = secrets.token_urlsafe(40)
 os.environ["E2E_ADMIN_PASSWORD"] = secrets.token_urlsafe(24)
@@ -30,7 +33,7 @@ subprocess.run(
     check=True,
 )
 commands = [
-    [sys.executable, "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1"],
+    [sys.executable, "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "18000"],
     [sys.executable, "-m", "app.workers"],
     [
         "node",
@@ -40,7 +43,7 @@ commands = [
         "--hostname",
         "127.0.0.1",
         "--port",
-        "3000",
+        "13000",
     ],
 ]
 processes = [
@@ -48,7 +51,7 @@ processes = [
     for cmd in commands
 ]
 try:
-    for url in ["http://127.0.0.1:8000/api/v1/health", "http://127.0.0.1:3000"]:
+    for url in ["http://127.0.0.1:18000/api/v1/health", "http://127.0.0.1:13000"]:
         for _ in range(60):
             try:
                 with urllib.request.urlopen(url, timeout=1) as response:

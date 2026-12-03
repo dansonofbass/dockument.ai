@@ -1,5 +1,10 @@
 export const API = "/api/v1";
 let csrf = "";
+export class ApiError extends Error {
+  constructor(message: string, public measurement?: {generation_requests: number; usage: Record<string, number | null>; seconds: number; code: string}) {
+    super(message);
+  }
+}
 export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const mutation = init?.method && !["GET", "HEAD"].includes(init.method);
   if (mutation && !path.startsWith("/public/") && path !== "/auth/login") {
@@ -28,9 +33,11 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
     try {
       detail = (await response.json()).detail || detail;
     } catch {}
-    throw new Error(
-      typeof detail === "string" ? detail : JSON.stringify(detail),
-    );
+    if (typeof detail === "object" && detail !== null && "message" in detail) {
+      const value = detail as {message: string; generation_requests: number; usage: Record<string, number | null>; seconds: number; code: string};
+      throw new ApiError(value.message, value);
+    }
+    throw new ApiError(typeof detail === "string" ? detail : JSON.stringify(detail));
   }
   return response.status === 204 ? (undefined as T) : response.json();
 }

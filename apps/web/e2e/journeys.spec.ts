@@ -32,9 +32,10 @@ test("landing, sample evidence and export", async ({ page }, testInfo) => {
 test("upload, process, review and export", async ({ page }) => {
   await ownerLogin(page);
   await page.goto("/admin/documents");
+  await page.getByText("Self-hosted native / optional OCR workspace",{exact:true}).click();
   const registration = page.waitForResponse(response => response.request().method() === "POST" && response.url().endsWith("/api/v1/documents"));
   await page
-    .locator("input[type=file]")
+    .getByRole("heading",{name:"Your documents.",exact:true}).locator("..").locator("input[type=file]")
     .setInputFiles(path.resolve("public/samples/contract.pdf"));
   const uploaded = await (await registration).json();
   // Checksum deduplication preserves the first stored filename; follow the actual document ID.

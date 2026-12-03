@@ -1,3 +1,7 @@
+## Update — 2026-12-03
+
+Shared documented free-tier eligibility, real three-provider inference and durable private PDF comparison are implemented. Prior missing-key notes below are historical. Live signed-in production admin check remains pending by owner choice. See [current delivery](FINAL_DELIVERY.md).
+
 # Online provider engine
 
 FastAPI owns a shared Python provider layer for private document jobs, durable benchmark units and public BYOK. Fixed allowlisted bases are Gemini `generativelanguage.googleapis.com/v1beta`, Groq `api.groq.com/openai/v1`, OpenRouter `openrouter.ai/api/v1`. Caller-supplied URLs are forbidden. Redirects are disabled. Gemini uses an API-key header; Groq/OpenRouter use Bearer headers. Raw upstream errors and keys are excluded from API errors and logs.

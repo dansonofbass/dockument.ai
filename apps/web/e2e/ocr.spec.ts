@@ -11,8 +11,9 @@ test("real scanned PDF, durable OCR and geometry navigation", async ({
   test.setTimeout(180000);
   await ownerLogin(page);
   await page.goto("/admin/documents");
+  await page.getByText("Self-hosted native / optional OCR workspace",{exact:true}).click();
   await page
-    .locator("input[type=file]")
+    .getByRole("heading",{name:"Your documents.",exact:true}).locator("..").locator("input[type=file]")
     .setInputFiles(
       path.resolve("../../data/fixtures/synthetic/scanned-contract.pdf"),
     );

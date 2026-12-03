@@ -16,15 +16,25 @@ from sqlalchemy import delete, func, select
 from . import auth, benchmarks
 from .admin_settings import SettingsInput, get_settings, save_settings
 from .aggregate_import import AggregateImport, import_aggregate
-from .config import hosted, number, production
-from .control_db import AdminSession, AuditEvent, BenchmarkRun, ModelCatalog, UsageEvent
+from .config import number, production
+from .control_db import (
+    AdminSession,
+    AuditEvent,
+    BenchmarkRun,
+    DocumentRunReview,
+    ModelCatalog,
+    PrivateDocumentFile,
+    UsageEvent,
+)
 from .dataset_inputs import available_profiles
 from .db import Document, Session, now
+from .eligibility import metadata as eligibility_metadata
+from .eligibility import public_approvals
 from .online import PROVIDERS, OnlineProvider, ProviderError, credential
 from .parsing import inspect_pdf, page
 from .registry import categories
-from .schemas import CanonicalDocument
-from .selections import ExtractionConfig, SelectionBatch, prompt, resolve
+from .schemas import CanonicalDocument, ReviewInput
+from .selections import ExtractionConfig, prompt, resolve, selection_schema
 
 router = APIRouter(prefix="/api/v1")
 
@@ -34,6 +44,13 @@ def owner(request: Request):
 
 
 def provider_error(error: ProviderError):
+    explanations = {
+        "model_pricing_unknown": "This exact model has no verified free-tier entry. Select an eligible model or ask the owner to review its official pricing. Your key authenticated; generation was not started.",
+        "paid_model_blocked": "This model has documented paid pricing and is blocked. Choose a verified free-tier model; account acknowledgement does not authorize charges.",
+        "model_not_contract_compatible": "This model is not compatible with text contract extraction. Select an eligible text model.",
+        "account_eligibility_acknowledgement_required": "Confirm that your provider account is eligible for the model's documented free tier before sending document text.",
+        "quota_exhausted": "Provider quota is exhausted. Completed results are preserved; resume after quota resets or explicitly select another eligible provider/model.",
+    }
     status = (
         429
         if error.code in {"rate_limited", "quota_exhausted", "concurrency_limit"}
@@ -41,7 +58,14 @@ def provider_error(error: ProviderError):
     )
     raise HTTPException(
         status,
-        error.code.replace("_", " "),
+        {
+            "message": explanations.get(error.code, error.code.replace("_", " ")),
+            "code": error.code,
+            "generation_requests": error.requests,
+            "usage": error.usage,
+            "seconds": error.seconds,
+            "retry_after": error.retry_after,
+        },
         headers={"Retry-After": str(error.retry_after)} if error.retry_after else None,
     )
 
@@ -148,7 +172,15 @@ def providers_get():
                     "configured": bool(os.getenv(metadata["key"])),
                     "key_link": metadata["keys"],
                     "privacy": metadata["privacy"],
-                    "catalog": catalog.payload if catalog else None,
+                    "catalog": {
+                        **catalog.payload,
+                        "models": [
+                            eligibility_metadata(name, m, get_settings()["approved_free_models"])
+                            for m in catalog.payload.get("models", [])
+                        ],
+                    }
+                    if catalog
+                    else None,
                     "cache_expires_at": catalog.expires_at.isoformat() if catalog else None,
                 }
             )
@@ -417,7 +449,7 @@ class PublicExtract(ProviderBody):
     category_ids: list[str] = Field(min_length=1, max_length=12)
     config: ExtractionConfig = Field(default_factory=ExtractionConfig)
     consent: Literal[True]
-    free_tier_acknowledged: Literal[True]
+    free_tier_acknowledged: bool = False
 
 
 @router.post("/public/extract")
@@ -447,21 +479,21 @@ def public_extract(request: Request, payload: PublicExtract):
     if len(set(payload.category_ids)) != len(payload.category_ids) or not set(payload.category_ids) <= known:
         raise HTTPException(422, "Select unique official category IDs")
     client = None
+    result = None
     try:
         client = OnlineProvider(
             payload.provider, credential(payload.provider, "public", payload.api_key.get_secret_value())
         )
         # Metadata is fetched with this caller's credential; no admin credential or catalog fallback.
         models = client.discover()
-        approved = []
-        if not hosted() or auth.readiness()[0]:
-            approved = get_settings()["approved_free_models"]
-        metadata = client.enforce_model(payload.model, models, approved)
+        metadata = client.enforce_model(
+            payload.model, models, public_approvals(), payload.free_tier_acknowledged
+        )
         text, supplied = prompt(payload.document, payload.category_ids, payload.config)
         result = client.generate(
             payload.model,
             text,
-            SelectionBatch.model_json_schema(),
+            selection_schema(payload.category_ids),
             payload.config.output_tokens,
             payload.config.temperature,
             metadata["structured_output"],
@@ -486,13 +518,210 @@ def public_extract(request: Request, payload: PublicExtract):
             "rate_limit": result.rate_limit,
             "cost": result.cost,
             "storage": "transient; not persisted",
+            "source_scope": {
+                "included_blocks": len(supplied),
+                "available_blocks": sum(len(p.blocks) for p in payload.document.pages),
+                "note": "Not found describes the disclosed excerpts; broader document absence and semantic correctness require review",
+            },
         }
     except ProviderError as exc:
         provider_error(exc)
     except (ValueError, ValidationError):
-        raise HTTPException(
-            422, "Invalid structured selection or source identifiers; no result accepted"
-        ) from None
+        error = ProviderError("invalid_structured_selection")
+        if result is not None:
+            error.requests, error.usage, error.seconds = result.requests, result.usage, result.seconds
+        provider_error(error)
     finally:
         if client:
             client.close()
+
+
+# Hosted owner document workflow: durable bounded runs, no public owner-key proxy.
+@router.post("/admin/documents/parse", dependencies=[Depends(owner)])
+async def private_parse(request: Request, file: UploadFile = File()):  # noqa: B008
+    data = await file.read(3 * 1024**2 + 1)
+    if len(data) > 3 * 1024**2:
+        raise HTTPException(
+            413, "Private hosted PDFs are limited to 3 MiB; use native processing for larger inputs"
+        )
+    await file.seek(0)
+    parsed = await public_parse(request, file)
+    with Session.begin() as db:
+        row = db.scalar(select(Document).where(Document.checksum == parsed["checksum"]))
+        if row is None:
+            row = Document(
+                id=parsed["id"],
+                filename=parsed["filename"],
+                checksum=parsed["checksum"],
+                page_count=len(parsed["pages"]),
+                canonical=parsed,
+            )
+            db.add(row)
+            db.flush()
+        parsed["id"] = row.id
+        row.canonical = parsed
+        artifact = db.get(PrivateDocumentFile, row.id)
+        if artifact is None:
+            db.add(PrivateDocumentFile(document_id=row.id, data=data))
+        db.add(AuditEvent(id=str(uuid4()), action="private_pdf_parsed", detail=row.id))
+    return parsed
+
+
+@router.get("/admin/documents/{identifier}/file", dependencies=[Depends(owner)])
+def private_pdf(identifier: str):
+    with Session() as db:
+        artifact = db.get(PrivateDocumentFile, identifier)
+        if artifact is None:
+            raise HTTPException(404, "No durable PDF artifact for this document")
+        return Response(
+            artifact.data,
+            media_type="application/pdf",
+            headers={"Content-Disposition": 'inline; filename="document.pdf"', "Cache-Control": "no-store"},
+        )
+
+
+@router.get("/admin/document-runs", dependencies=[Depends(owner)])
+def private_runs():
+    return [run for run in benchmark_list() if run["configuration"].get("profile") == "private"]
+
+
+@router.get("/admin/document-runs/{identifier}", dependencies=[Depends(owner)])
+def private_results(identifier: str):
+    run = benchmark_get(identifier)
+    if run["configuration"].get("profile") != "private":
+        raise HTTPException(404, "Private document run not found")
+    models = {}
+    for selection in run["configuration"]["models"]:
+        key = selection["provider"] + ":" + selection["model"]
+        saved = [
+            result
+            for task in run["tasks"]
+            if task["model"] == key and task["state"] == "completed"
+            for result in (task["result"] or {}).get("results", [])
+        ]
+        found_ids = {r["category"] for r in saved}
+        models[key] = saved + [
+            {
+                "category": category,
+                "status": "not_processed",
+                "values": [],
+                "source_verified": False,
+                "requires_review": True,
+                "method": key,
+            }
+            for category in run["configuration"]["categories"]
+            if category not in found_ids
+        ]
+    with Session() as db:
+        reviews = list(
+            db.scalars(
+                select(DocumentRunReview)
+                .where(DocumentRunReview.run_id == identifier)
+                .order_by(DocumentRunReview.created_at)
+            )
+        )
+        document = db.get(Document, run["configuration"]["document_id"])
+        return {
+            **run,
+            "models": models,
+            "document": {"id": document.id, "filename": document.filename, "pages": document.page_count}
+            if document
+            else None,
+            "reviews": [
+                {
+                    "id": r.id,
+                    "model_key": r.model_key,
+                    "category": r.category,
+                    **r.payload,
+                    "created_at": r.created_at.isoformat(),
+                }
+                for r in reviews
+            ],
+            "accuracy": "Unlabelled document: no accuracy, precision, recall or F1 claims",
+        }
+
+
+class PrivateReview(StrictBody):
+    model_key: str = Field(min_length=1, max_length=200)
+    category: str = Field(min_length=1, max_length=100)
+    review: ReviewInput
+
+
+@router.post("/admin/document-runs/{identifier}/reviews", dependencies=[Depends(owner)])
+def private_review(identifier: str, payload: PrivateReview):
+    run = private_results(identifier)
+    if payload.model_key not in run["models"] or payload.category not in run["configuration"]["categories"]:
+        raise HTTPException(422, "Review must reference an actual selected model and category")
+    with Session.begin() as db:
+        db.add(
+            DocumentRunReview(
+                id=str(uuid4()),
+                run_id=identifier,
+                model_key=payload.model_key,
+                category=payload.category,
+                payload=payload.review.model_dump(),
+            )
+        )
+    return {"appended": True, "machine_output_modified": False}
+
+
+@router.get("/admin/document-runs/{identifier}/export/{format}", dependencies=[Depends(owner)])
+def private_export(identifier: str, format: Literal["json", "csv"]):
+    run = private_results(identifier)
+    if format == "json":
+        return JSONResponse(
+            {
+                k: run[k]
+                for k in [
+                    "id",
+                    "state",
+                    "configuration",
+                    "config_hash",
+                    "models",
+                    "reviews",
+                    "progress",
+                    "metrics",
+                    "document",
+                    "accuracy",
+                ]
+            },
+            headers={"Content-Disposition": 'attachment; filename="private-document-results.json"'},
+        )
+    rows = []
+    for model, results in run["models"].items():
+        for result in results:
+            reviews = [
+                r for r in run["reviews"] if r["model_key"] == model and r["category"] == result["category"]
+            ]
+            latest = reviews[-1] if reviews else {}
+            rows.append(
+                {
+                    "model": model,
+                    "category": result["category"],
+                    "status": result["status"],
+                    "machine_value": "; ".join(v["normalized_value"] for v in result["values"]),
+                    "evidence": "; ".join(
+                        f"Page {e['page']}: {e['quote']}" for v in result["values"] for e in v["evidence"]
+                    ),
+                    "source_verified": result["source_verified"],
+                    "review_status": latest.get("status", "unreviewed"),
+                    "reviewed_value": latest.get("normalized_value", ""),
+                    "review_note": latest.get("note", ""),
+                }
+            )
+    stream = io.StringIO()
+    if rows:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(
+            {
+                k: "'" + str(v) if str(v).lstrip().startswith(("=", "+", "-", "@")) else v
+                for k, v in row.items()
+            }
+            for row in rows
+        )
+    return Response(
+        stream.getvalue(),
+        media_type="text/csv",
+        headers={"Content-Disposition": 'attachment; filename="private-document-results.csv"'},
+    )

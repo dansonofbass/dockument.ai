@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { request, download } from "@/lib/api";
 import PrivateDocuments from "./private-documents";
+import AdminDocuments from "./admin-documents";
 
 type Model = {
   id: string;
@@ -12,6 +13,10 @@ type Model = {
   context_length: number | null;
   structured_output: boolean;
   free_status: string;
+  eligible?: boolean;
+  eligibility_label?: string;
+  pricing_url?: string;
+  rate_limits?: Record<string, unknown>;
   modalities: string[];
 };
 type Provider = {
@@ -211,6 +216,7 @@ export function AdminConsole({
       stopped = true;
     };
   }, [automatic, identifier]);
+  const [freeOnly, setFreeOnly] = useState(true);
   const models = providers.flatMap((p) => p.catalog?.models || []);
   const selectedProfile = overview?.dataset_profiles.find(
     (p) => p.id === profile,
@@ -367,6 +373,14 @@ export function AdminConsole({
         )}
         {["providers", "models"].includes(section) && (
           <>
+            <label className="consent">
+              <input
+                type="checkbox"
+                checked={freeOnly}
+                onChange={(e) => setFreeOnly(e.target.checked)}
+              />
+              Free models only
+            </label>
             {providers.map((p) => (
               <article className="admin-card" key={p.id}>
                 <h2>{p.id}</h2>
@@ -428,41 +442,60 @@ export function AdminConsole({
                         </tr>
                       </thead>
                       <tbody>
-                        {p.catalog.models.map((m) => (
-                          <tr key={m.id}>
-                            <th>{m.id}</th>
-                            <td>{m.context_length ?? "Unavailable"}</td>
-                            <td>
-                              {m.structured_output
-                                ? "Native schema"
-                                : "Application validation"}
-                            </td>
-                            <td>{m.free_status}</td>
-                            <td>
-                              <button
-                                disabled={busy}
-                                onClick={() =>
-                                  void act(async () => {
-                                    await request("/admin/settings", {
-                                      method: "PUT",
-                                      body: JSON.stringify({
-                                        ...settings,
-                                        version: undefined,
-                                        provider: p.id,
-                                        model: m.id,
-                                      }),
-                                    });
-                                    setNotice(
-                                      "Active model saved. Existing benchmark configurations remain unchanged.",
-                                    );
-                                  })
-                                }
-                              >
-                                Use model
-                              </button>
-                            </td>
-                          </tr>
-                        ))}
+                        {p.catalog.models
+                          .filter((m) => !freeOnly || m.eligible)
+                          .map((m) => (
+                            <tr key={m.id}>
+                              <th>{m.id}</th>
+                              <td>{m.context_length ?? "Unavailable"}</td>
+                              <td>
+                                {m.structured_output
+                                  ? "Native schema"
+                                  : "Application validation"}
+                              </td>
+                              <td>
+                                {m.eligibility_label || m.free_status}
+                                {m.pricing_url && (
+                                  <a
+                                    className="text-link"
+                                    href={m.pricing_url}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                  >
+                                    {" "}
+                                    Official limits
+                                  </a>
+                                )}
+                                <p>
+                                  {m.modalities?.join(", ") ||
+                                    "Modalities not reported"}
+                                </p>
+                              </td>
+                              <td>
+                                <button
+                                  disabled={busy}
+                                  onClick={() =>
+                                    void act(async () => {
+                                      await request("/admin/settings", {
+                                        method: "PUT",
+                                        body: JSON.stringify({
+                                          ...settings,
+                                          version: undefined,
+                                          provider: p.id,
+                                          model: m.id,
+                                        }),
+                                      });
+                                      setNotice(
+                                        "Active model saved. Existing benchmark configurations remain unchanged.",
+                                      );
+                                    })
+                                  }
+                                >
+                                  Use model
+                                </button>
+                              </td>
+                            </tr>
+                          ))}
                       </tbody>
                     </table>
                   </div>
@@ -622,7 +655,15 @@ export function AdminConsole({
             </button>
           </form>
         )}
-        {section === "documents" && <PrivateDocuments />}
+        {section === "documents" && (
+          <>
+            <AdminDocuments />
+            <details>
+              <summary>Self-hosted native / optional OCR workspace</summary>
+              <PrivateDocuments />
+            </details>
+          </>
+        )}
         {section === "logs" && (
           <>
             <p>
@@ -660,6 +701,7 @@ export function AdminConsole({
                       max_requests: budget,
                       max_tokens: tokenBudget,
                       consent,
+                      free_tier_acknowledged: consent,
                     }),
                   });
                   router.push("/admin/benchmarks/" + created.id);
@@ -693,7 +735,7 @@ export function AdminConsole({
                     provider: "baseline",
                     name: "Deterministic baseline",
                   },
-                  ...models,
+                  ...models.filter((m) => m.eligible),
                 ].map((m) => {
                   const key = m.provider + ":" + m.id;
                   return (

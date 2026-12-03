@@ -8,6 +8,7 @@ assets = Path(__file__).parent / "app/assets"
 assets.mkdir(exist_ok=True)
 for source, destination in [
     (root / "packages/contracts/categories.json", assets / "categories.json"),
+    (root / "packages/contracts/free-tier-models.json", assets / "free-tier-models.json"),
     (root / "packages/contracts/synthetic-gold.json", assets / "synthetic-gold.json"),
     (root / "apps/web/public/samples/contract.json", assets / "synthetic.json"),
 ]:

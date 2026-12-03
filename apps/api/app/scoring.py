@@ -27,6 +27,19 @@ def score(predicted, gold):
 
 
 def summarize(rows):
+    if not rows:
+        return {
+            "questions": 0,
+            "precision": None,
+            "recall": None,
+            "f1": None,
+            "exact_match": None,
+            "positive_exact_match": None,
+            "positive_token_f1": None,
+            "semantic_category_correctness": None,
+            "scorer": "custom-symmetric-span-v2",
+            "scope": "No completed labelled categories; metrics unavailable",
+        }
     tp = sum(r["positive"] and r["predicted_positive"] for r in rows)
     fp = sum(not r["positive"] and r["predicted_positive"] for r in rows)
     fn = sum(r["positive"] and not r["predicted_positive"] for r in rows)

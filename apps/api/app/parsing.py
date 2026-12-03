@@ -50,28 +50,43 @@ def inspect_pdf(data: bytes) -> PdfReader:
         raise ValueError("Invalid PDF signature")
     try:
         reader = PdfReader(BytesIO(data), strict=True)
-        if reader.is_encrypted:
-            raise ValueError("Encrypted PDFs are unsupported")
-        if not 1 <= len(reader.pages) <= MAX_PAGES:
-            raise ValueError("PDF must have 1–100 pages")
-        return reader
     except Exception as exc:
-        raise ValueError("Invalid, encrypted or unsupported PDF") from exc
+        raise ValueError(
+            "Corrupt or unsupported PDF structure; export a valid unlocked PDF and retry"
+        ) from exc
+    if reader.is_encrypted:
+        raise ValueError("Encrypted PDFs are unsupported; provide an authorized unlocked copy")
+    if not 1 <= len(reader.pages) <= MAX_PAGES:
+        raise ValueError(
+            "PDF must have 1–100 pages; process an explicit bounded page group without discarding pages"
+        )
+    return reader
 
 
 def page(number: int, text: str, ocr: bool = False) -> Page:
-    blocks = []
-    for i, match in enumerate(re.finditer(r"[^\n]+(?:\n(?!\n)[^\n]+)*", text)):
-        value = match.group()
-        blocks.append(
-            Block(
-                id=f"p{number}-b{i}",
-                text=value,
-                start=match.start(),
-                end=match.end(),
-                kind="heading" if len(value) < 100 and value.isupper() else "paragraph",
-            )
-        )
+    blocks: list[Block] = []
+    # Native PDF line offsets survive verbatim; split long lines only at real
+    # character boundaries instead of assigning one source ID to an entire page.
+    for match in re.finditer(r"[^\n]+", text):
+        start = match.start()
+        while start < match.end():
+            end = min(start + 500, match.end())
+            if end < match.end():
+                boundary = text.rfind(" ", start + 250, end)
+                if boundary > start:
+                    end = boundary
+            if text[start:end].strip():
+                value = text[start:end]
+                blocks.append(
+                    Block(
+                        id=f"p{number}-b{len(blocks)}",
+                        text=value,
+                        start=start,
+                        end=end,
+                        kind="heading" if len(value) < 100 and value.isupper() else "paragraph",
+                    )
+                )
+            start = end
     return Page(number=number, text=text, blocks=blocks, ocr=ocr)
 
 

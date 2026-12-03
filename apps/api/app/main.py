@@ -19,6 +19,7 @@ from .auth import current_admin
 from .auth import readiness as admin_readiness
 from .config import enabled, hosted, production
 from .control_api import router as control_router
+from .control_db import BenchmarkRun, PrivateDocumentFile
 from .db import Document, Job, Result, Review, Session
 from .domains.extensions import FEATURES
 from .online import OnlineProvider, ProviderError, credential
@@ -180,6 +181,8 @@ async def upload(file: UploadFile = File()):  # noqa: B008 - FastAPI dependency 
     with Session.begin() as db:
         old = db.scalar(select(Document).where(Document.checksum == checksum))
         if old:
+            if not hosted() and not LocalStorage().path(old.id).exists():
+                LocalStorage().put(old.id, data)
             return document_payload(db, old)
         identifier = str(uuid4())
         filename = (file.filename or "contract.pdf").replace("\\", "/").split("/")[-1][:255]
@@ -222,6 +225,17 @@ def delete(identifier: str):
         doc = get_document(db, identifier)
         if db.scalar(select(Job.id).where(Job.document_id == identifier, Job.state == "running")):
             raise HTTPException(409, "Cancel active processing before deleting")
+        private_runs = list(
+            db.scalars(
+                select(BenchmarkRun).where(
+                    BenchmarkRun.configuration["document_id"].as_string() == identifier
+                )
+            )
+        )
+        if any(r.state in {"running", "queued"} for r in private_runs):
+            raise HTTPException(409, "Cancel private document runs before deleting")
+        for run in private_runs:
+            db.delete(run)
         db.delete(doc)
     LocalStorage().delete(identifier)
 
@@ -230,6 +244,18 @@ def delete(identifier: str):
 def original(identifier: str):
     with Session() as db:
         get_document(db, identifier)
+        if not LocalStorage().path(identifier).exists():
+            artifact = db.get(PrivateDocumentFile, identifier)
+            if artifact is not None:
+                return Response(
+                    artifact.data,
+                    media_type="application/pdf",
+                    headers={
+                        "Content-Disposition": 'inline; filename="contract.pdf"',
+                        "Cache-Control": "no-store",
+                    },
+                )
+            raise HTTPException(404, "Original PDF is unavailable; upload an authorized copy again")
     return FileResponse(
         LocalStorage().path(identifier),
         media_type="application/pdf",
@@ -270,7 +296,9 @@ def process(identifier: str, config: ProcessInput):
         provider = None
         try:
             provider = OnlineProvider(config.provider, credential(config.provider, "admin"))
-            metadata = provider.enforce_model(model, provider.discover(), settings["approved_free_models"])
+            metadata = provider.enforce_model(
+                model, provider.discover(), settings["approved_free_models"], config.consent
+            )
         except ProviderError as exc:
             raise HTTPException(422, exc.code.replace("_", " ")) from None
         finally:

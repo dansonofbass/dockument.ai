@@ -189,8 +189,10 @@ def test_each_online_protocol_and_native_usage(provider):
 
 def test_unknown_pricing_and_routing_alias_are_blocked():
     client = OnlineProvider("openrouter", secrets.token_urlsafe(32))
-    with pytest.raises(ProviderError, match="free tier not verified"):
-        client.enforce_model("exact", [{"id": "exact", "free_status": "requires_review"}])
+    with pytest.raises(ProviderError, match="model pricing unknown"):
+        client.enforce_model(
+            "exact", [{"id": "exact", "free_status": "requires_review", "modalities": ["text"]}]
+        )
     with pytest.raises(ProviderError, match="exact model required"):
         client.enforce_model("openrouter/free", [])
     client.close()
@@ -258,3 +260,167 @@ def test_budget_pauses_before_generation_and_commits_state(monkeypatch):
     assert state["state"] == "paused"
     assert state["progress"]["generation_requests"] == 0
     assert state["tasks"][0]["attempts"] == 0
+
+
+def test_documented_free_model_requires_account_ack_and_unknown_review_is_exact():
+    client = OnlineProvider("groq", secrets.token_urlsafe(32))
+    models = [
+        {"id": "qwen/qwen3.8-27b", "modalities": ["text"]},
+        {"id": "unknown-text", "modalities": ["text"]},
+    ]
+    with pytest.raises(ProviderError, match="account eligibility acknowledgement required"):
+        client.enforce_model(models[0]["id"], models)
+    chosen = client.enforce_model(models[0]["id"], models, [], True)
+    assert chosen["officially_free"] and chosen["verified_on"] and chosen["pricing_url"]
+    with pytest.raises(ProviderError, match="model pricing unknown"):
+        client.enforce_model("unknown-text", models, [], True)
+    reviewed = client.enforce_model("unknown-text", models, ["groq:unknown-text"], True)
+    assert reviewed["administrator_reviewed"] and not reviewed["officially_free"]
+    client.close()
+
+
+def test_paid_model_cannot_be_overridden_by_account_ack_or_owner_review():
+    client = OnlineProvider("openrouter", secrets.token_urlsafe(32))
+    with pytest.raises(ProviderError, match="paid model blocked"):
+        client.enforce_model(
+            "vendor/paid",
+            [
+                {
+                    "id": "vendor/paid",
+                    "modalities": ["text"],
+                    "pricing": {"prompt": "0.001", "completion": "0.002"},
+                }
+            ],
+            ["openrouter:vendor/paid"],
+            True,
+        )
+    client.close()
+
+
+def test_gemini_wire_schema_avoids_grammar_explosion_but_application_limits_remain():
+    from app.online import gemini_wire_schema
+    from app.selections import SelectionBatch
+    from pydantic import ValidationError
+
+    schema = SelectionBatch.model_json_schema()
+    wire = gemini_wire_schema(schema)
+    assert "maxItems" in str(schema) and "maxItems" not in str(wire)
+    with pytest.raises(ValidationError):
+        SelectionBatch.model_validate(
+            {
+                "selections": [
+                    {"category": "governing_law", "state": "found", "source_ids": [str(i) for i in range(9)]}
+                ]
+            }
+        )
+
+
+def test_daily_quota_is_sanitized_and_does_not_retry(monkeypatch):
+    monkeypatch.setenv("AI_MAX_RETRIES", "2")
+    calls = []
+
+    def reply(request):
+        calls.append(request)
+        return httpx.Response(
+            429, json={"error": {"message": "daily quota exhausted"}}, headers={"Retry-After": "3600"}
+        )
+
+    client = OnlineProvider("groq", secrets.token_urlsafe(32), httpx.MockTransport(reply))
+    with pytest.raises(ProviderError) as error:
+        client.generate("requested", "bounded", {})
+    assert error.value.code == "quota_exhausted" and len(calls) == 1 and error.value.requests == 1
+    client.close()
+
+
+def test_hosted_owner_document_run_review_export_and_durable_source(control_environment):
+    import io
+
+    from reportlab.pdfgen.canvas import Canvas
+
+    stream = io.BytesIO()
+    canvas = Canvas(stream)
+    canvas.drawString(50, 700, "This Agreement shall be governed by the laws of New York.")
+    canvas.save()
+    with TestClient(app) as client:
+        assert (
+            client.post(
+                "/api/v1/admin/documents/parse",
+                files={"file": ("synthetic.pdf", stream.getvalue(), "application/pdf")},
+            ).status_code
+            == 401
+        )
+        headers = login(client, control_environment)
+        parsed = client.post(
+            "/api/v1/admin/documents/parse",
+            headers=headers,
+            files={"file": ("synthetic.pdf", stream.getvalue(), "application/pdf")},
+        )
+        assert parsed.status_code == 200, parsed.text
+        document = parsed.json()
+        assert client.get("/api/v1/admin/documents/" + document["id"] + "/file").content.startswith(b"%PDF")
+        created = client.post(
+            "/api/v1/admin/benchmarks",
+            headers=headers,
+            json={
+                "profile": "private",
+                "document_id": document["id"],
+                "categories": ["governing_law"],
+                "models": [{"provider": "baseline", "model": "deterministic-v1"}],
+            },
+        )
+        assert created.status_code == 200, created.text
+        identifier = created.json()["id"]
+        assert (
+            client.post("/api/v1/admin/benchmarks/" + identifier + "/start", headers=headers).status_code
+            == 200
+        )
+        assert (
+            client.post("/api/v1/admin/benchmarks/" + identifier + "/step", headers=headers).json()["state"]
+            == "completed"
+        )
+        before = client.get("/api/v1/admin/document-runs/" + identifier).json()
+        assert "f1" not in before["metrics"]["baseline:deterministic-v1"]
+        review = client.post(
+            "/api/v1/admin/document-runs/" + identifier + "/reviews",
+            headers=headers,
+            json={
+                "model_key": "baseline:deterministic-v1",
+                "category": "governing_law",
+                "review": {
+                    "status": "edited",
+                    "normalized_value": "=formula",
+                    "note": "synthetic regression",
+                },
+            },
+        )
+        assert review.status_code == 200
+        after = client.get("/api/v1/admin/document-runs/" + identifier).json()
+        assert before["models"] == after["models"] and len(after["reviews"]) == 1
+        exported = client.get("/api/v1/admin/document-runs/" + identifier + "/export/csv")
+        assert "'=formula" in exported.text
+
+
+def test_no_completed_benchmark_rows_have_unavailable_metrics():
+    from app.scoring import summarize
+
+    metrics = summarize([])
+    assert metrics["questions"] == 0 and metrics["f1"] is None and metrics["precision"] is None
+
+def test_provider_error_retains_safe_failed_request_measurements():
+    from app.control_api import provider_error
+    from fastapi import HTTPException
+
+    error = ProviderError('quota_exhausted', 60)
+    error.requests = 1
+    error.usage = {'input_tokens': 12, 'output_tokens': 3, 'total_tokens': 15}
+    error.seconds = 1.5
+    error._diagnostic = 'private upstream diagnostic'
+    error.raw_output = 'private provider output'
+    with pytest.raises(HTTPException) as caught:
+        provider_error(error)
+    detail = caught.value.detail
+    assert detail['generation_requests'] == 1
+    assert detail['usage']['total_tokens'] == 15
+    assert detail['seconds'] == 1.5
+    assert 'private' not in str(detail)
+    assert caught.value.headers['Retry-After'] == '60'

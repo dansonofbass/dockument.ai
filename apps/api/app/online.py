@@ -9,7 +9,9 @@ from dataclasses import dataclass
 
 import httpx
 
-from .config import enabled, number
+from .config import number
+from .eligibility import metadata as eligibility_metadata
+from .eligibility import public_approvals
 
 PROVIDERS = {
     "gemini": {
@@ -35,10 +37,30 @@ PROVIDERS = {
 _gate = threading.BoundedSemaphore(1)
 
 
+def gemini_wire_schema(value):
+    """Avoid exponential grammar bounds; strict business limits still validate locally."""
+    if isinstance(value, dict):
+        return {
+            k: gemini_wire_schema(v)
+            for k, v in value.items()
+            if k not in {"maxLength", "minLength", "maxItems", "minItems"}
+            and not (k == "enum" and isinstance(v, list) and len(v) > 4)
+        }
+    if isinstance(value, list):
+        return [gemini_wire_schema(v) for v in value]
+    return value
+
+
 class ProviderError(RuntimeError):
     def __init__(self, code: str, retry_after=0):
         self.code, self.retry_after = code, retry_after
         self.requests = 0
+        self.usage: dict = {}
+        self._diagnostic = ""
+        self.seconds = 0.0
+        self.raw_output: str | None = None
+        self.status: int | None = None
+        self.upstream_code: str | None = None
         super().__init__(code.replace("_", " "))
 
 
@@ -76,6 +98,7 @@ class OnlineProvider:
             raise ProviderError("unsupported_provider")
         self.provider, self._key = provider, key
         self.generation_attempts = 0
+        self._model_metadata: dict = {}
         self.client = httpx.Client(
             base_url=PROVIDERS[provider]["base"],
             transport=transport,
@@ -133,7 +156,32 @@ class OnlineProvider:
                 time.sleep(min(2**attempt, max(0, deadline - time.monotonic())))
                 continue
             if not response.is_success:
-                raise ProviderError("provider_request_rejected")
+                failure = ProviderError("provider_request_rejected")
+                failure.status = response.status_code
+                if response.status_code >= 500:
+                    failure.code = "provider_temporarily_unavailable"
+                if response.status_code == 413:
+                    failure.code = "provider_context_or_token_limit"
+                try:
+                    error_data = response.json().get("error") or {}
+                    code = str(error_data.get("code", ""))
+                    # Private diagnostic only: API responses never serialize this field.
+                    failure._diagnostic = str(error_data.get("message", "")).replace(self._key, "[REDACTED]")[
+                        :1500
+                    ]
+                    if re.fullmatch(r"[A-Za-z0-9_.-]{1,60}", code):
+                        failure.upstream_code = code
+                    if "too many states" in failure._diagnostic.lower():
+                        failure.code = "schema_constraint_too_complex"
+                    if code == "json_validate_failed":
+                        failure.code = "schema_generation_failed"
+                    if code in {"model_decommissioned", "model_not_found"}:
+                        failure.code = "model_retired_or_unavailable"
+                    if code in {"context_length_exceeded", "request_too_large"}:
+                        failure.code = "provider_context_or_token_limit"
+                except (ValueError, AttributeError):
+                    pass
+                raise failure
             try:
                 return (
                     response.json(),
@@ -211,13 +259,18 @@ class OnlineProvider:
                         else identifier in {"openai/gpt-oss-120b", "openai/gpt-oss-20b"}
                     ),
                     "pricing": pricing or None,
+                    "reasoning": row.get("reasoning"),
+                    "supported_parameters": params,
                     "free_status": "advertised_zero_cost" if zero else "requires_review",
                     "account_access": "listed_for_credential"
                     if self.provider != "openrouter"
                     else "catalog_only",
                 }
             )
-        return result
+        approved = public_approvals()
+        annotated = [eligibility_metadata(self.provider, model, approved) for model in result]
+        self._model_metadata = {model["id"]: model for model in annotated}
+        return annotated
 
     def connection(self):
         if self.provider == "openrouter":
@@ -229,20 +282,20 @@ class OnlineProvider:
             "account_free_tier": "not_verifiable_from_model_list",
         }
 
-    def enforce_model(self, model: str, models: list[dict], approved: list[str] | None = None):
+    def enforce_model(
+        self, model: str, models: list[dict], approved: list[str] | None = None, account_acknowledged=False
+    ):
         if model in {"openrouter/auto", "openrouter/free"} or not re.fullmatch(r"[\w./:@-]{1,150}", model):
             raise ProviderError("exact_model_required")
         found = next((m for m in models if m["id"] == model), None)
         if found is None:
             raise ProviderError("model_not_available")
-        restricted = enabled("AI_FREE_TIER_ONLY", True) or not enabled("AI_ALLOW_PAID_MODELS")
-        if (
-            restricted
-            and found["free_status"] != "advertised_zero_cost"
-            and self.provider + ":" + model not in (approved or [])
-        ):
-            raise ProviderError("free_tier_not_verified")
-        return found
+        checked = eligibility_metadata(self.provider, found, approved or [])
+        if not checked["eligible"]:
+            raise ProviderError(checked["eligibility_reason"])
+        if not account_acknowledged:
+            raise ProviderError("account_eligibility_acknowledgement_required")
+        return checked
 
     def generate(
         self,
@@ -255,6 +308,7 @@ class OnlineProvider:
         timeout_seconds=45,
     ) -> Generation:
         deadline, started = time.monotonic() + min(45, max(5, timeout_seconds)), time.perf_counter()
+        self.generation_attempts = 0
         if not _gate.acquire(timeout=2):
             raise ProviderError("concurrency_limit")
         try:
@@ -267,7 +321,7 @@ class OnlineProvider:
                         "temperature": temperature,
                         "maxOutputTokens": output_tokens,
                         "responseMimeType": "application/json",
-                        "responseJsonSchema": schema,
+                        "responseJsonSchema": gemini_wire_schema(schema),
                     },
                 }
                 data, requests, rate = self.request(
@@ -307,9 +361,18 @@ class OnlineProvider:
                     "max_tokens": output_tokens,
                     "response_format": response_format,
                 }
+                if self.provider == "groq" and model.startswith("openai/gpt-oss-"):
+                    payload["reasoning_effort"] = "low"
                 if self.provider == "openrouter":
                     payload["provider"] = {"allow_fallbacks": False, "require_parameters": True}
                     payload["plugins"] = []
+                    options = self._model_metadata.get(model) or {}
+                    reasoning = options.get("reasoning") or {}
+                    if (
+                        "reasoning" in options.get("supported_parameters", [])
+                        and reasoning.get("mandatory") is False
+                    ):
+                        payload["reasoning"] = {"enabled": False, "exclude": True}
                 data, requests, rate = self.request("POST", "/chat/completions", payload, deadline)
                 text = data.get("choices", [{}])[0].get("message", {}).get("content", "")
                 usage = data.get("usage", {})
@@ -322,6 +385,8 @@ class OnlineProvider:
                     data.get("model"),
                     data.get("provider") or ("groq" if self.provider == "groq" else None),
                 )
+                if (data.get("choices") or [{}])[0].get("finish_reason") == "length":
+                    raise ProviderError("output_token_limit")
             try:
                 result = json.loads(text)
                 if not isinstance(result, dict):
@@ -343,6 +408,9 @@ class OnlineProvider:
             )
         except ProviderError as exc:
             exc.requests = self.generation_attempts
+            exc.usage = locals().get("normalized", {})
+            exc.seconds = time.perf_counter() - started
+            exc.raw_output = locals().get("text")
             raise
         finally:
             _gate.release()

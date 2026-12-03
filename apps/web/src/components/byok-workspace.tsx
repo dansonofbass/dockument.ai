@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import PdfViewer from "./pdf-viewer";
-import { request, saveBlob } from "@/lib/api";
+import ModelPicker, { type EligibleModel } from "./model-picker";
+import { ApiError, request, saveBlob } from "@/lib/api";
 import type { Evidence, Extraction } from "@/lib/types";
 
 type Canonical = {
@@ -10,12 +11,7 @@ type Canonical = {
   filename: string;
   pages: { number: number; text: string }[];
 };
-type Model = {
-  id: string;
-  name?: string;
-  advertised_free?: boolean;
-  free?: boolean;
-};
+type Model = EligibleModel;
 type Policy = {
   providers: { id: string; key_link: string; privacy: string }[];
   categories: { id: string; name: string }[];
@@ -31,6 +27,7 @@ type Batch = {
   results: Extraction[];
   requests: number;
   seconds: number;
+  source_scope?:{included_blocks:number;available_blocks:number;note?:string};
   usage: Record<string, number | null>;
   requested_model: string;
   resolved_model: string | null;
@@ -55,6 +52,7 @@ export default function ByokWorkspace() {
   const [notice, setNotice] = useState("");
   const [results, setResults] = useState<Extraction[]>([]);
   const [batches, setBatches] = useState<Batch[]>([]);
+  const [failedBatches, setFailedBatches] = useState<{message: string; measurement?: ApiError["measurement"]}[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [reviewCategory, setReviewCategory] = useState("");
   const [reviewStatus, setReviewStatus] = useState("accepted");
@@ -86,6 +84,7 @@ export default function ByokWorkspace() {
     setModels([]);
     setModel("");
     setConsent(false);
+    setFreeAck(false);
     setBusy(false);
     setNotice("Disconnected. Your key has been cleared from this workspace.");
   }
@@ -94,6 +93,7 @@ export default function ByokWorkspace() {
     setBusy(true);
     setError("");
     setConsent(false);
+    setFreeAck(false);
     try {
       const response = await request<{ models: Model[] }>(
         "/public/providers/test",
@@ -101,7 +101,7 @@ export default function ByokWorkspace() {
       );
       if (attempt !== generation.current) return;
       setModels(response.models);
-      setModel(response.models[0]?.id || "");
+      setModel(response.models.find((m) => m.eligible)?.id || "");
       setNotice(
         "Credential authenticated. Model access does not establish free-tier eligibility.",
       );
@@ -136,14 +136,22 @@ export default function ByokWorkspace() {
     abort.current = controller;
     setBusy(true);
     setError("");
-    setResults([]);
-    setBatches([]);
-    setReviews([]);
+    if (!models.find((m) => m.id === model)?.eligible) {
+      setError("Select a verified eligible model before extraction.");
+      setBusy(false);
+      return;
+    }
+    const completed = new Set(
+      results
+        .filter((r) => r.status !== "validation_failed")
+        .map((r) => r.category),
+    );
+    const pending = selected.filter((id) => !completed.has(id));
     try {
-      for (let i = 0; i < selected.length; i += 8) {
+      for (let i = 0; i < pending.length; i += 8) {
         if (controller.signal.aborted) break;
         setNotice(
-          `Processing categories ${i + 1}–${Math.min(i + 8, selected.length)} of ${selected.length}.`,
+          `Validating and submitting remaining categories ${i + 1}–${Math.min(i + 8, pending.length)} of ${pending.length}. Completed batches are preserved.`,
         );
         const batch = await request<Batch>("/public/extract", {
           method: "POST",
@@ -153,12 +161,12 @@ export default function ByokWorkspace() {
             api_key: key,
             model,
             document,
-            category_ids: selected.slice(i, i + 8),
+            category_ids: pending.slice(i, i + 8),
             config: {
               strategy: "retrieval_grouped",
               retrieval: "bm25",
-              context_chars: 14000,
-              output_tokens: 2048,
+              context_chars: provider === "groq" ? 10000 : 14000,
+              output_tokens: provider === "groq" ? 1536 : 2048,
               temperature: 0,
               group_size: 8,
               timeout_seconds: 60,
@@ -178,8 +186,13 @@ export default function ByokWorkspace() {
           : "Selected categories completed. Every result requires human review.",
       );
     } catch (e) {
-      if (!controller.signal.aborted) setError((e as Error).message);
-      else
+      if (!controller.signal.aborted) {
+        setFailedBatches((previous) => [...previous, {message: (e as Error).message, measurement: e instanceof ApiError ? e.measurement : undefined}]);
+        setError((e as Error).message);
+        setNotice(
+          "Stopped before all selected categories completed. Completed results are preserved. Retry the remaining categories after resolving the error.",
+        );
+      } else
         setNotice(
           "Stopped. An already submitted provider request may still finish.",
         );
@@ -201,12 +214,14 @@ export default function ByokWorkspace() {
               model,
               machine_outputs: results,
               human_reviews: reviews,
+              failed_batches: failedBatches,
               measured_batches: batches.map((b) => ({
                 requested_model: b.requested_model,
                 resolved_model: b.resolved_model,
                 requests: b.requests,
                 seconds: b.seconds,
                 usage: b.usage,
+                source_scope:b.source_scope,
               })),
             },
             null,
@@ -291,6 +306,10 @@ export default function ByokWorkspace() {
             onChange={(e) => {
               disconnect();
               setProvider(e.target.value);
+              setResults([]);
+              setBatches([]);
+              setFailedBatches([]);
+              setReviews([]);
             }}
           >
             {["gemini", "groq", "openrouter"].map((p) => (
@@ -330,7 +349,12 @@ export default function ByokWorkspace() {
             value={key}
             onChange={(e) => {
               setKey(e.target.value);
+              setFreeAck(false);
               setModels([]);
+              setResults([]);
+              setBatches([]);
+              setFailedBatches([]);
+              setReviews([]);
               setConsent(false);
             }}
             disabled={busy}
@@ -348,26 +372,20 @@ export default function ByokWorkspace() {
             Disconnect and clear key
           </button>
         </div>
-        <label>
-          Exact model
-          <select
-            disabled={busy || !models.length}
-            value={model}
-            onChange={(e) => {
-              setModel(e.target.value);
-              setConsent(false);
-            }}
-          >
-            {!models.length && (
-              <option value="">Connect to discover models</option>
-            )}
-            {models.map((m) => (
-              <option key={m.id} value={m.id}>
-                {m.id}
-              </option>
-            ))}
-          </select>
-        </label>
+        <ModelPicker
+          models={models}
+          value={model}
+          disabled={busy}
+          onChange={(id) => {
+            setModel(id);
+            setFreeAck(false);
+            setConsent(false);
+            setResults([]);
+            setBatches([]);
+              setFailedBatches([]);
+            setReviews([]);
+          }}
+        />
         <p className="caption">
           Unknown pricing is blocked unless the owner has reviewed the exact
           model. Free-tier access and provider billing terms depend on your
@@ -474,6 +492,15 @@ export default function ByokWorkspace() {
           >
             Extract selected categories
           </button>
+          {results.length > 0 && (
+            <button
+              className="button outline"
+              disabled={busy || !document || !consent || !freeAck}
+              onClick={() => void extract()}
+            >
+              Retry remaining categories
+            </button>
+          )}
           <button
             className="button outline"
             disabled={!busy}
@@ -494,6 +521,7 @@ export default function ByokWorkspace() {
               seconds. Failed or interrupted requests may consume provider
               quota.
             </p>
+            {failedBatches.length > 0 && <p>{failedBatches.length} failed batch attempts · {failedBatches.reduce((n, b) => n + (b.measurement?.generation_requests || 0), 0)} reported failed generation requests. Missing measurements are unknown; reported usage is included in the JSON export.</p>}
             <div className="actions">
               <button disabled={!results.length} onClick={exportJson}>
                 Download JSON with review history
@@ -502,8 +530,8 @@ export default function ByokWorkspace() {
                 Download CSV
               </button>
             </div>
-            {results.map((r) => (
-              <article className="admin-card" key={r.category}>
+            {results.map((r, attempt) => (
+              <article className="admin-card" key={r.category + ":" + attempt}>
                 <h3>
                   {policy?.categories.find((c) => c.id === r.category)?.name ||
                     r.category}

@@ -19,3 +19,7 @@ docs/archive
 **/.ruff_cache
 **/.mypy_cache
 apps/api/.pytest_cache
+
+contract1.pdf
+contract2.pdf
+reports/private-contract-tests

@@ -17,3 +17,7 @@ reports/evaluations/predictions.json
 .agents
 .codex
 .aws
+contract1.pdf
+contract2.pdf
+reports/private-contract-tests
+.env.*

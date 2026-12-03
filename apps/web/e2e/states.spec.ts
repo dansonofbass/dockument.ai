@@ -14,6 +14,7 @@ test("API loading and failure states are visible", async ({ page }) => {
   });
   await ownerLogin(page);
   await page.goto("/admin/documents");
+  await page.getByText("Self-hosted native / optional OCR workspace",{exact:true}).click();
   await expect(
     page.getByRole("heading", { name: "Your documents." }),
   ).toBeVisible();

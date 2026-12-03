@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "version": "2026-12-03.1",
+  "review_after_days": 90,
+  "models": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "availability": "documented_free_tier",
+      "source_url": "https://ai.google.dev/gemini-api/docs/pricing#gemini-3.8-flash",
+      "verified_on": "2026-12-03",
+      "modalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "structured_output": true,
+      "rate_limits": null,
+      "account_eligibility": "Explicit user acknowledgement required; account billing is not exposed by models API"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "availability": "documented_free_tier",
+      "source_url": "https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-lite",
+      "verified_on": "2026-12-03",
+      "modalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "structured_output": true,
+      "rate_limits": null,
+      "account_eligibility": "Explicit user acknowledgement required; account billing is not exposed by models API"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-4-hydrogen",
+      "availability": "documented_free_tier",
+      "source_url": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-hydrogen",
+      "verified_on": "2026-12-03",
+      "modalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "structured_output": true,
+      "rate_limits": null,
+      "account_eligibility": "Explicit user acknowledgement required; account billing is not exposed by models API"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "availability": "documented_free_tier",
+      "source_url": "https://console.groq.com/docs/rate-limits",
+      "verified_on": "2026-12-03",
+      "modalities": [
+        "text"
+      ],
+      "structured_output": true,
+      "rate_limits": {
+        "requests_per_minute": 30,
+        "requests_per_day": 1000,
+        "tokens_per_minute": 8000,
+        "tokens_per_day": 200000,
+        "scope": "Published Free plan baseline; actual account exceptions and response headers take precedence"
+      },
+      "account_eligibility": "Explicit user acknowledgement required; model listing does not expose account billing"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "availability": "documented_free_tier",
+      "source_url": "https://console.groq.com/docs/rate-limits",
+      "verified_on": "2026-12-03",
+      "modalities": [
+        "text"
+      ],
+      "structured_output": true,
+      "rate_limits": {
+        "requests_per_minute": 30,
+        "requests_per_day": 1000,
+        "tokens_per_minute": 8000,
+        "tokens_per_day": 200000,
+        "scope": "Published Free plan baseline; actual account exceptions and response headers take precedence"
+      },
+      "account_eligibility": "Explicit user acknowledgement required; model listing does not expose account billing"
+    },
+    {
+      "provider": "groq",
+      "model": "qwen/qwen3.8-27b",
+      "availability": "documented_free_tier",
+      "source_url": "https://console.groq.com/docs/rate-limits",
+      "verified_on": "2026-12-03",
+      "modalities": [
+        "text"
+      ],
+      "structured_output": false,
+      "rate_limits": {
+        "requests_per_minute": 30,
+        "requests_per_day": 1000,
+        "tokens_per_minute": 8000,
+        "tokens_per_day": 200000,
+        "scope": "Published Free plan baseline; actual account exceptions and response headers take precedence"
+      },
+      "account_eligibility": "Explicit user acknowledgement required; model listing does not expose account billing"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-4-carbon",
+      "availability": "paid",
+      "source_url": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-carbon",
+      "verified_on": "2026-12-03",
+      "modalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "structured_output": true,
+      "rate_limits": null
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-4-neon",
+      "availability": "paid",
+      "source_url": "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-neon",
+      "verified_on": "2026-12-03",
+      "modalities": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "structured_output": true,
+      "rate_limits": null
+    }
+  ]
+}

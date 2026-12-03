@@ -27,3 +27,8 @@ test-results/
 playwright-report/
 apps/api/app/assets/
 .vercel/
+
+# Owner-supplied private contracts and inference results
+/contract1.pdf
+/contract2.pdf
+/reports/private-contract-tests/

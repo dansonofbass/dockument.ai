@@ -1,0 +1,13 @@
+# Model eligibility — 2026-12-03
+
+The original rejection came from OnlineProvider.enforce_model: Gemini/Groq discovery returned unknown prices, so free-only policy rejected the selected model before generation despite successful authentication and account acknowledgement. Public approvals were also coupled to production authentication readiness. An account acknowledgement could not supply the missing exact model approval.
+
+The versioned packages/contracts/free-tier-models.json now records officially documented availability, URL and verification date. eligibility.py combines that registry with this caller’s actual catalog and exact owner reviews. Public approvals are independent of admin login readiness. Authentication, model availability, documented free offering, account acknowledgement, paid pricing, unknown pricing and quota exhaustion are distinct states. Both owner and BYOK flows share enforcement. Explicit paid metadata wins over acknowledgements or owner reviews; unknown models require an exact documented owner review. Registry entries expire for review after90days.
+
+Documented Gemini entries: gemini-3.8-flash, gemini-3.1-flash-lite and gemini-4-hydrogen. Groq: openai/gpt-oss-120b, openai/gpt-oss-20b and qwen/qwen3.8-27b. Catalog availability still depends on the supplied credential. Actual generation was exercised with Gemini3.1flashlite, GroqGPTOSS120b and OpenRouter nvidia/nemotron-3.5-super-vl:free. Documented availability does not promise current uptime or account billing eligibility.
+
+References: [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing), [Groq free-plan rate limits](https://console.groq.com/docs/rate-limits), [OpenRouter free models](https://openrouter.ai/models?pricing=free). OpenRouter requires actual zero-cost metadata and an exact free model; paid fallback routing is disabled. AI_FREE_TIER_ONLY=true and AI_ALLOW_PAID_MODELS=false remain enforced. Users explicitly acknowledge their own account’s eligibility because billing status is not exposed by Gemini/Groq catalog APIs.
+
+Model selection defaults to eligible free models, displays exact identifiers, input modalities, schema capability, known context/output limits, documented rates and pricing links. This application sends text; catalog image/PDF capability is not an implemented multimodal upload promise. Unverified, paid and incompatible entries are disabled; audio-only models are excluded.
+
+Provider failures preserve completed batches, reset progress and allow retry of remaining categories. Error responses include sanitized measured failed request counts/usage/duration where known. Missing measurements remain unknown. No provider diagnostics, keys or raw model output are exposed in those errors.
