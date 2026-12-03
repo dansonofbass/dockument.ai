@@ -265,3 +265,22 @@ def test_output_admission_error_returns_actionable_cap_without_automatic_retry(m
         assert caught.value.requests == 1 and caught.value.failed_requests == 1
     finally:
         client.close()
+
+
+def test_retrieval_evaluation_uses_category_specific_annotation_offsets(monkeypatch):
+    from scripts import quality_analysis
+
+    doc = document("Alpha then Alpha")
+    monkeypatch.setattr(
+        quality_analysis,
+        "_CATEGORY_GOLD",
+        {
+            (doc.checksum, "category_a"): [{"text": "Alpha", "start": 0}],
+            (doc.checksum, "category_b"): [{"text": "Alpha", "start": 11}],
+        },
+    )
+    first = quality_analysis.gold_spans(doc, "category_a", ["Alpha"])[0][0]
+    second = quality_analysis.gold_spans(doc, "category_b", ["Alpha"])[0][0]
+    assert first.char_start == 0
+    assert second.char_start == 11
+    assert quality_analysis.coverage([second], [(1, 0, 5)]) == 0

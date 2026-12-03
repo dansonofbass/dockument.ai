@@ -1,17 +1,9 @@
-# Quality optimization update —2026-12-03
+# Current acceptance ledger — 2026-12-04
 
-See [Phase1 quality](PHASE1_QUALITY.md). Gemini frozen baseline and matching Qwen baseline completed; exact-anchor/hybrid Qwen smoke improved to73.42%presenceF1/47.16%positiveTokenF1. Larger online validation, private reprocessing and release verification are in progress; free-quota/provider failures are preserved. Historical115private files remain byte-identical. Phase1 is not marked complete.
+The quality update is deployed. Genuine production Qwen inference with exact spans, browser review and export passed. On the matched three-contract subset, Presence F1 is 73.42% and positive token F1 is 47.16%. Strict offline Recall@5 is 75.23% on 25 training-derived validation contracts. See the [quality report](PHASE1_QUALITY.md).
 
-# Current acceptance ledger — 2026-12-03
+All four original three-contract baselines are complete. Improved Qwen and OpenRouter runs completed 123 questions; improved GPT-OSS and Gemini runs remain partial or unavailable. The ten-contract expansion is paused at 163 of 410 questions, and daily quota subsequently blocked further work. The online 25-contract run was not started. Valid checkpoints are retained. Paired verification on 21 focused questions did not improve scores and remains disabled by default.
 
-The eligibility fix, public recovery workflow and dedicated durable owner document workspace are implemented. All three configured providers authenticated and generated real structured source-backed outputs. The two owner-supplied PDFs were evaluated privately with all three providers; no source, predictions or private comparison metrics are published here.
+Both private PDFs were reprocessed and compared locally; historical reports remain unchanged. Cleanup removed 485,680,476 logical file bytes from retired project caches. OCR/shared assets, datasets, credentials, contracts and historical benchmarks were preserved. Vercel/Neon architecture, Ubuntu typography, accessible buttons and the frozen ChatGPT Site remain unchanged.
 
-The small labeled development benchmark completed on Groq/OpenRouter; Gemini paused after two of three contracts on repeated temporary service failures. Its checkpoints and partial scores are retained privately. No held-out tuning or invented private-contract accuracy is claimed. Quality remains experimental: exact source existence does not establish semantic category correctness.
-
-Existing production project: https://dockument-ai.vercel.app . All three production provider environment entries and existing authentication configuration are present; values were not changed. Production Neon migrated to0004 (17tables). Live signed-in production administrator verification is explicitly pending at the owner’s request. No new password, authentication reset or public owner-key fallback was introduced.
-
-Hosted limits remain native PDF3MiB/20pages/100kcharacters; scanned OCR is available only through the supported self-hosted workflow. No local language-model inference or weight downloads were used. Existing ChatGPT Site remains unchanged.
-
-See [final delivery](FINAL_DELIVERY.md), [eligibility](FREE_TIER_ELIGIBILITY.md), [owner guide](ADMIN_GUIDE.md), [public guide](BYOK.md) and [limitations](KNOWN_LIMITATIONS.md). Private run reports remain exclusively under ignored reports/private-contract-tests/.
-
-Production all-three-provider genuine synthetic inference and actual Qwen public browser journey passed. [Release evidence](RELEASE_VERIFICATION.md).
+Validation passed 61 backend tests with 3 optional skips, 30 browser journeys with 2 optional OCR skips, 2 frontend units, lint, types, build and secret scanning. Live signed-in production administrator verification remains pending because authorized access was unavailable. No credentials changed and authentication remains enforced. Phase 1 is not fully accepted; forms and invoices remain disabled.

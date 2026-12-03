@@ -21,6 +21,7 @@ from app.schemas import CanonicalDocument
 from app.selections import ExtractionConfig, prompt
 
 _GOLD_CACHE = {}
+_CATEGORY_GOLD = {}
 
 
 def locate(document, text):
@@ -34,6 +35,16 @@ def locate(document, text):
                 break
         _GOLD_CACHE[key] = matches or verify(document, text)
     return _GOLD_CACHE[key]
+
+
+def gold_spans(document, category, answers):
+    annotated = _CATEGORY_GOLD.get((document.checksum, category), [])
+    if len(annotated) == len(answers) and all(a["text"] == text for a, text in zip(annotated, answers)):
+        return [
+            [SimpleNamespace(page=1, char_start=a["start"], char_end=a["start"] + len(a["text"]))]
+            for a in annotated
+        ]
+    return [locate(document, text) for text in answers]
 
 
 def save(path, value):
@@ -97,7 +108,9 @@ def improved_errors(run, records):
                         verified += 1
                 if row["exact_match"] == 1:
                     continue
-                answer_coverage = [coverage(locate(doc, text), ranges) for text in gold if locate(doc, text)]
+                answer_coverage = [
+                    coverage(s, ranges) for s in gold_spans(doc, result["category"], gold) if s
+                ]
                 predicted = [v["raw_value"] for v in result["values"]]
                 classes = []
                 if result["status"] == "validation_failed":
@@ -159,14 +172,19 @@ def main():
     archive = json.loads(
         (ROOT / "data/raw/cuad/annotations/train_separate_questions.json").read_text(encoding="utf-8")
     )
+    names = {c["name"].casefold(): c["id"] for c in categories()}
     for item in archive["data"]:
         for paragraph in item["paragraphs"]:
             context = paragraph["context"]
             checksum = hashlib.sha256(context.encode()).hexdigest()
             for qa in paragraph["qas"]:
+                category_id = names[qa["question"].split('"')[1].casefold()]
                 for answer in qa["answers"]:
                     start, text = answer["answer_start"], answer["text"]
                     if context[start : start + len(text)] == text:
+                        _CATEGORY_GOLD.setdefault((checksum, category_id), []).append(
+                            {"text": text, "start": start}
+                        )
                         _GOLD_CACHE.setdefault(
                             (checksum, text),
                             [SimpleNamespace(page=1, char_start=start, char_end=start + len(text))],
@@ -211,7 +229,7 @@ def main():
                 category = result["category"]
                 row = scores[category]
                 gold = record["gold"].get(category, [])
-                spans = [locate(document, text) for text in gold]
+                spans = gold_spans(document, category, gold)
                 answer_coverage = [coverage(s, ranges) for s in spans if s]
                 facts = {
                     "run": detail["id"],
@@ -277,7 +295,7 @@ def main():
         doc = CanonicalDocument.model_validate(record["document"])
         for category in registry:
             gold = record["gold"].get(category["id"], [])
-            spans = [locate(doc, text) for text in gold]
+            spans = gold_spans(doc, category["id"], gold)
             locatable = [s for s in spans if s]
             if not locatable:
                 continue
@@ -293,7 +311,7 @@ def main():
                             "method": method,
                             "k": k,
                             "answer_hit": sum(v >= 0.5 for v in values) / len(values),
-                            "strict_answer_recall": sum(v >= 0.999 for v in values) / len(values),
+                            "strict_answer_recall": sum(v >= 1 for v in values) / len(values),
                             "any_answer_hit": float(any(v >= 0.5 for v in values)),
                             "mean_gold_character_coverage": sum(values) / len(values),
                             "gold_answers": len(gold),

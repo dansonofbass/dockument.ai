@@ -1,17 +1,15 @@
-## Extraction quality update —2026-12-03
+# Phase 1 quality delivery — 2026-12-04
 
-See [Phase1 quality optimization](PHASE1_QUALITY.md). The frozen Gemini baseline is now complete and Qwen has a matching complete baseline. New Qwen exact-anchor/hybrid smoke measured73.42%presenceF1/47.16%positiveTokenF1. Older partial-run and test-count notes below describe the preceding release. Larger validation/private reprocessing and the new release record are being finalized.
+Deployed application: https://dockument-ai.vercel.app. See the [measured quality report](PHASE1_QUALITY.md), [release verification](RELEASE_VERIFICATION.md) and [Persian guide](fa/extraction-quality.md).
 
-# Contract extraction follow-up — 2026-12-03
+Balanced retrieval and exact source anchors improved Qwen’s matched three-contract Presence F1 from 62.69% to 73.42%, and positive token F1 from 22.77% to 47.16%. Offline retrieval on 25 training-derived validation contracts measured 77.24% answer-hit Recall@5 and 75.23% complete-answer recall. These custom development metrics do not establish semantic or legal correctness.
 
-The original free-tier rejection is fixed by shared versioned documented model eligibility plus explicit account acknowledgement. See [root cause and policy](FREE_TIER_ELIGIBILITY.md). Public discovery and generation use only the caller’s credential; owner keys remain server-only.
+All four original model baselines completed the same 123 questions, including resumed Gemini and newly added Groq Qwen. The improved Qwen and OpenRouter runs completed; improved GPT-OSS and Gemini runs remain partial or unavailable. The 10-contract expansion is partial at 163 of 410 questions. The selected model subsequently exhausted its daily quota, so the online 25-contract run was not started. Incomplete runs are not ranked as complete. A paired 21-question semantic-verification study showed no score gain despite additional work; verification stays off by default.
 
-A dedicated authenticated Documents workspace now saves bounded PDFs and canonical text durably in PostgreSQL, runs multiple exact eligible models, preserves progress/checkpoints, supports source-page navigation, append-only review and JSON/CSV export. Migration0004 adds private PDF artifacts and document-run review records. Deletion removes associated private runs and refuses active ones.
+Both supplied PDFs were reprocessed privately. Old/new values, evidence and human-review checklists remain under ignored reports/private-contract-tests/. Historical reports were preserved. No private-contract precision, recall or F1 was invented, and no confidential output was published.
 
-Genuine Gemini, Groq and OpenRouter generation was executed. The owner’s two PDFs and all predictions, evidence, failure history, usage, timings, separate26-field extended metadata and development benchmark results remain under ignored reports/private-contract-tests/. A private22-item report accompanies that run. Nothing confidential is included in Git or public assets. Gemini’s labeled benchmark remains partial because of provider unavailability; Groq/OpenRouter completed the same three-document development subset. These are custom metrics, not an official leaderboard.
+Retired project-only caches removed 485,680,476 logical file bytes. OCR/shared assets, datasets, credentials, contracts and historical benchmarks were preserved. Physical free-space change was not measured.
 
-Verification: backend49tests plus3optional skips (SQLite/PostgreSQL), frontend2unit tests, browser26journeys plus2optional OCR skips, lint/types/build, migration/no-drift and secret scans. Release evidence is recorded after deployment. Production: https://dockument-ai.vercel.app ; repository: https://github.com/dansonofbass/dockument.ai . Live signed-in production admin verification remains pending at the owner’s explicit request. Existing production credentials were preserved.
+Validation passed 61 backend tests with 3 optional skips, 30 browser journeys with 2 optional OCR skips, 2 frontend units, lint, types, production build and secret scans. Genuine production synthetic exact-span inference and browser review/export passed with Qwen. Existing provider/auth/database entries were unchanged.
 
-For usage see [Persian public workflow](fa/byok.md), [Persian owner workflow](fa/admin-panel.md), [public workflow](BYOK.md) and [owner guide](ADMIN_GUIDE.md). Universal PDF support and authoritative legal accuracy are not claimed.
-
-Production all-three-provider genuine synthetic inference and actual Qwen public browser journey passed. [Release evidence](RELEASE_VERIFICATION.md).
+Live signed-in production administrator verification remains pending: no authorized session/password was available and computer-use initialization failed. Authentication was not weakened. Phase 1 is not fully accepted while larger validation and live owner verification remain incomplete. Forms and invoices were not started.

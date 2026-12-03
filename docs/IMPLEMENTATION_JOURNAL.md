@@ -1,6 +1,12 @@
+## 2026-12-04 — quality optimization delivery
+
+Completed frozenGemini baseline and matchingQwen baseline; added balanced deterministic retrieval, exact anchored multi-segment answers, category guidance, strict canonical validation and bounded provider output-admission recovery. Qwen three-contractF1/tokenF1=.734177/.471584; offline strict Recall@5=.752252. Reprocessed privatePDFs and preserved all historical artifacts. Verified21-question second pass brought no score gain.10-contract run paused163/410then dailyquota blocked further work; online 25notstarted.60-test deployedcodeCI passed; final61-test suite passed locally before finalcommit.30 browser journeys/2OCRskips and genuineproduction Qwen API/browser passed. Removed485680476project cache file bytes. Liveproductionadmincheckpending; no auth/key/infrastructure/Sites changes. See [quality report](PHASE1_QUALITY.md).
+
+### Earlier progress and release history
+
 # Quality optimization update —2026-12-03
 
-See [Phase1 quality](PHASE1_QUALITY.md). Gemini frozen baseline and matching Qwen baseline completed; exact-anchor/hybrid Qwen smoke improved to73.42%presenceF1/47.16%positiveTokenF1. Larger online validation, private reprocessing and release verification are in progress; free-quota/provider failures are preserved. Historical115private files remain byte-identical. Phase1 is not marked complete.
+See [Phase 1 quality](PHASE1_QUALITY.md). Gemini frozen baseline and matching Qwen baseline completed; exact-anchor/hybrid Qwen smoke improved to73.42%presenceF1/47.16%positive token F1. Larger online validation, private reprocessing and release verification are in progress; free-quota/provider failures are preserved. Historical115private files remain byte-identical. Phase 1 is not marked complete.
 
 ## Update — 2026-12-03
 
@@ -101,6 +107,6 @@ Verified API tests on SQLite and isolated PostgreSQL; both42 passed,3 optional s
 
 Created Vercel dockument-ai in the existing Hobby account. Attached Neon Free to Production only, no paid upgrade. Applied production schema in memory through the integration credential and verified PostgreSQL/revision0003/15 tables. No local `.env` was uploaded; production provider/auth secrets remain manual owner configuration. Deployment Services and the public production alias work; real synthetic hosted PDF parsing returned200. Production private APIs return503 until secrets are configured. An automatic review rejected disabling project-wide deployment protection; that setting was left unchanged because the production alias already works. No bypass workaround was attempted.
 
-Wrote current English/Persian administrator, BYOK, provider, benchmarking, environment, deployment/privacy/migration guides; preserved prior documentation under archive/pre-v3. No ChatGPT Sites tools or publishing calls occurred. Pending: owner keys for genuine online generation/model comparisons, and separate production hash/AUTH_SECRET for live admin verification. Phase1 remains incomplete.
+Wrote current English/Persian administrator, BYOK, provider, benchmarking, environment, deployment/privacy/migration guides; preserved prior documentation under archive/pre-v3. No ChatGPT Sites tools or publishing calls occurred. Pending: owner keys for genuine online generation/model comparisons, and separate production hash/AUTH_SECRET for live admin verification. Phase 1 remains incomplete.
 
 Implementation0e2986a pushed; GitHub Verify47012102179 passed both jobs. Git-linked Vercel deploymentC6hXtDSSc35bR3q6n2qxMSz6nN72 READY. Four real hosted desktop/mobile browser tests passed. Added one shared45-second discovery deadline across Gemini pagination; targeted provider/control regression tests pass. CLI-generated OIDC `.env.local` removed; root `.env` preserved.

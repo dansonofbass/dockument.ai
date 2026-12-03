@@ -29,14 +29,15 @@ test('hosted owner PDF checkpoints, review and export use durable real backend',
  await page.reload();await page.getByRole('button',{name:/Private browser synthetic baseline/}).first().click();await expect(page.getByText(/Browser synthetic review/)).toBeVisible();
 });
 
-test('output exhaustion retries smaller groups without clearing earlier results', async ({page}) => {
+for (const admissionCode of ['output_token_limit', 'provider_output_token_limit']) {
+test(`output recovery ${admissionCode} preserves earlier results`, async ({page}) => {
  const model='qwen/qwen3.8-27b';
  await page.route('**/public/providers/test',r=>r.fulfill({json:{authenticated:true,models:[{id:model,eligible:true,contract_compatible:true,modalities:['text'],pricing_url:'https://console.groq.com/docs/rate-limits'}]}}));
  const sizes:number[]=[];
  await page.route('**/public/extract',async route=>{
   const body=route.request().postDataJSON();sizes.push(body.category_ids.length);
-  expect(body.config.evidence_method).toBe('source_spans');expect(body.config.retrieval).toBe('hybrid');
-  if(sizes.length===2){await route.fulfill({status:422,json:{detail:{message:'Output token limit',code:'output_token_limit',generation_requests:1,usage:{total_tokens:20},seconds:0.2}}});return;}
+  expect(body.config.evidence_method).toBe('source_spans');expect(body.config.retrieval).toBe('hybrid');if(sizes.length>2&&admissionCode==='provider_output_token_limit')expect(body.config.output_tokens).toBe(1000);
+  if(sizes.length===2){await route.fulfill({status:422,json:{detail:{message:'Output token limit',code:admissionCode,suggested_output_tokens:admissionCode==='provider_output_token_limit'?1000:undefined,generation_requests:1,usage:{total_tokens:20},seconds:0.2}}});return;}
   await route.fulfill({json:{results:body.category_ids.map((category:string)=>({category,status:'not_found',values:[],source_verified:false,requires_review:true,method:'explicit-browser-mock'})),requests:1,seconds:0.1,usage:{total_tokens:10},requested_model:model,resolved_model:model,configuration:body.config}});
  });
  await page.goto('/documents');await page.getByRole('combobox',{name:'Provider',exact:true}).selectOption('groq');await page.getByLabel('Your API key',{exact:true}).fill('test-only-key');await page.getByRole('button',{name:'Test connection and list models'}).click();await expect(page.getByRole('combobox',{name:'Exact model',exact:true})).toHaveValue(model);
@@ -44,3 +45,5 @@ test('output exhaustion retries smaller groups without clearing earlier results'
  const categories=page.getByRole('listbox',{name:'Official CUAD categories',exact:true});const ids=await categories.locator('option').evaluateAll(options=>options.slice(0,17).map(o=>(o as HTMLOptionElement).value));await categories.selectOption(ids);await page.getByRole('checkbox',{name:/I authorize sending/}).check();await page.getByRole('checkbox',{name:/I have checked my account/}).check();await page.getByRole('button',{name:'Extract selected categories',exact:true}).click();await expect(page.locator('p[role=alert]')).toContainText('Output token limit');await expect(page.getByText('not_found · review required')).toHaveCount(8);
  await page.getByRole('button',{name:'Retry remaining categories'}).click();await expect(page.getByRole('status')).toContainText('Selected categories completed');await expect(page.getByText('not_found · review required')).toHaveCount(17);expect(sizes).toEqual([8,8,4,4,1]);
 });
+
+}

@@ -98,6 +98,7 @@ def main():
         "dataset_sha256": dataset_hash,
         "split": "training-derived validation only",
         "document_ids": [r["id"] for r in records],
+        "orchestrator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "categories": ids,
         "prompt_version": "exact-anchors-v4-balanced"
         if config.evidence_method == "source_spans"
@@ -129,6 +130,7 @@ def main():
             deterministic_rows.extend(
                 {
                     "category": r.category,
+                    "document": record["id"],
                     **score([v.raw_value for v in r.values], record["gold"].get(r.category, [])),
                 }
                 for r in rules
@@ -187,7 +189,7 @@ def main():
                             "available_blocks": sum(len(p.blocks) for p in document.pages),
                         },
                     }
-                    for retry in range(2):
+                    for retry in range(3):
                         try:
                             output_limit = (
                                 4096
@@ -205,27 +207,39 @@ def main():
                             ]
                             if suggested:
                                 output_limit = min(output_limit, min(suggested))
-                            answer = client.generate(
-                                args.model,
-                                text,
-                                selection_schema(category_ids, config.evidence_method),
-                                output_limit,
-                                0,
-                                metadata["structured_output"],
-                                60,
-                            )
-                            attempts.append(
-                                {
-                                    "success": True,
-                                    **{k: v for k, v in asdict(answer).items() if k != "output"},
-                                }
-                            )
-                            unit["single_pass_output"] = answer.output
+                            cached_initial = old.get("single_pass_output") if old else None
+                            if (
+                                args.variant == "verified"
+                                and cached_initial
+                                and old.get("prompt_sha256") == hashlib.sha256(text.encode()).hexdigest()
+                            ):
+                                initial_output = cached_initial
+                            elif args.variant == "verified" and unit.get("single_pass_output"):
+                                initial_output = unit["single_pass_output"]
+                            else:
+                                answer = client.generate(
+                                    args.model,
+                                    text,
+                                    selection_schema(category_ids, config.evidence_method),
+                                    output_limit,
+                                    0,
+                                    metadata["structured_output"],
+                                    60,
+                                )
+                                attempts.append(
+                                    {
+                                        "success": True,
+                                        "phase": "extraction",
+                                        **{k: v for k, v in asdict(answer).items() if k != "output"},
+                                    }
+                                )
+                                initial_output = answer.output
+                            unit["single_pass_output"] = initial_output
                             resolved = resolve(
                                 document,
                                 category_ids,
                                 supplied,
-                                answer.output,
+                                initial_output,
                                 args.provider + ":" + args.model,
                             )
                             unit["single_pass_scores"] = [
@@ -238,9 +252,11 @@ def main():
                                 for r in resolved
                             ]
                             if args.variant == "verified":
+                                if args.provider == "groq":
+                                    time.sleep(48)
                                 verify_body = {
                                     **body,
-                                    "initial_selections_to_verify": answer.output,
+                                    "initial_selections_to_verify": initial_output,
                                     "verification_task": "Independently check semantic category fit, exact source anchors, omitted responsive evidence and material qualifiers against the supplied source. Correct, abstain or retain each initial answer. This is a fallible second pass, not gold truth. Return the same schema.",
                                 }
                                 checked = client.generate(
@@ -307,20 +323,20 @@ def main():
                                 error.code == "provider_output_token_limit"
                                 and error.suggested_output_tokens
                                 and error.suggested_output_tokens < output_limit
-                                and retry == 0
+                                and retry < 2
                             ):
                                 continue
                             if (
                                 error.code == "output_token_limit"
                                 and args.provider != "groq"
-                                and retry == 0
+                                and retry < 2
                                 and output_limit < 4096
                             ):
                                 continue
                             if (
                                 error.code
                                 in {"rate_limited", "provider_temporarily_unavailable", "request_timeout"}
-                                and retry == 0
+                                and retry < 2
                             ):
                                 time.sleep(min(60, max(15, error.retry_after)))
                                 continue
@@ -355,6 +371,12 @@ def main():
         state, blocked = "paused", error.code
     finally:
         client.close()
+    completed_pairs = {
+        (item["document"], result["category"]) for item in outputs for result in item["results"]
+    }
+    deterministic_rows = [
+        row for row in deterministic_rows if (row["document"], row["category"]) in completed_pairs
+    ]
     summary = {
         "state": state,
         "blocked": blocked,
@@ -370,14 +392,18 @@ def main():
             e.get("failed_requests", e.get("requests", 0) if not e.get("success") else 0) for e in events
         ),
         "tokens_reported": sum(e.get("usage", {}).get("total_tokens") or 0 for e in events),
+        "input_tokens_reported": sum(e.get("usage", {}).get("input_tokens") or 0 for e in events),
+        "output_tokens_reported": sum(e.get("usage", {}).get("output_tokens") or 0 for e in events),
         "request_seconds": sum(e.get("seconds") or 0 for e in events),
         "reported_cost": sum(e.get("cost") or 0 for e in events)
         if events and all(e.get("cost") is not None for e in events)
         else None,
-        "source_verification_rate": sum(
-            r.get("source_verified", False) for r in rows if r["predicted_positive"]
+        "source_verification_rate": (
+            sum(r.get("source_verified", False) for r in rows if r["predicted_positive"])
+            / sum(r["predicted_positive"] for r in rows)
         )
-        / (sum(r["predicted_positive"] for r in rows) or 1),
+        if any(r["predicted_positive"] for r in rows)
+        else None,
         "validation_failed_categories": sum(r["status"] == "validation_failed" for r in rows),
         "category_metrics": {
             c["id"]: summarize([r for r in rows if r["category"] == c["id"]]) for c in categories()
@@ -386,7 +412,9 @@ def main():
             [
                 row
                 for cp in (folder / "checkpoints").glob("*.json")
-                for row in json.loads(cp.read_text(encoding="utf-8")).get("single_pass_scores", [])
+                for unit in [json.loads(cp.read_text(encoding="utf-8"))]
+                if unit.get("state") == "completed" and unit.get("document") in manifest["document_ids"]
+                for row in unit.get("single_pass_scores", [])
             ]
         )
         if (folder / "checkpoints").exists()
