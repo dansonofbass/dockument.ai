@@ -149,14 +149,17 @@ class OnlineProvider:
         raise ProviderError("provider_unavailable")
 
     def discover(self):
-        data, _, _ = self.request("GET", "/models")
+        deadline = time.monotonic() + 45
+        data, _, _ = self.request("GET", "/models", deadline=deadline)
         rows = data.get("models", []) if self.provider == "gemini" else data.get("data", [])
         if self.provider == "gemini":
             pages = 1
             while data.get("nextPageToken") and pages < 10:
                 from urllib.parse import quote
 
-                data, _, _ = self.request("GET", "/models?pageToken=" + quote(data["nextPageToken"], safe=""))
+                data, _, _ = self.request(
+                    "GET", "/models?pageToken=" + quote(data["nextPageToken"], safe=""), deadline=deadline
+                )
                 rows.extend(data.get("models", []))
                 pages += 1
         result = []

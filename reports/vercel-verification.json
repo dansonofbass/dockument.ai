@@ -54,5 +54,15 @@
       "path": "/api/v1/public/extract missing key",
       "status": 422
     }
-  ]
+  ],
+  "deployment_id": "dpl_C6hXtDSSc35bR3q6n2qxMSz6nN72",
+  "source_commit": "0e2986ab5d1463cbaeca66565f3324570eb55b6e",
+  "production_browser_passed": 4,
+  "admin_login_verified": false,
+  "admin_missing": [
+    "ADMIN_PASSWORD_HASH",
+    "AUTH_SECRET"
+  ],
+  "provider_keys_configured": false,
+  "project_protection_unchanged": true
 }
