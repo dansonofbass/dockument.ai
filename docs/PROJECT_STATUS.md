@@ -9,3 +9,5 @@ Existing production project: https://dockument-ai.vercel.app . All three product
 Hosted limits remain native PDF3MiB/20pages/100kcharacters; scanned OCR is available only through the supported self-hosted workflow. No local language-model inference or weight downloads were used. Existing ChatGPT Site remains unchanged.
 
 See [final delivery](FINAL_DELIVERY.md), [eligibility](FREE_TIER_ELIGIBILITY.md), [owner guide](ADMIN_GUIDE.md), [public guide](BYOK.md) and [limitations](KNOWN_LIMITATIONS.md). Private run reports remain exclusively under ignored reports/private-contract-tests/.
+
+Production all-three-provider genuine synthetic inference and actual Qwen public browser journey passed. [Release evidence](RELEASE_VERIFICATION.md).

@@ -9,3 +9,5 @@ Genuine Gemini, Groq and OpenRouter generation was executed. The owner’s two P
 Verification: backend49tests plus3optional skips (SQLite/PostgreSQL), frontend2unit tests, browser26journeys plus2optional OCR skips, lint/types/build, migration/no-drift and secret scans. Release evidence is recorded after deployment. Production: https://dockument-ai.vercel.app ; repository: https://github.com/dansonofbass/dockument.ai . Live signed-in production admin verification remains pending at the owner’s explicit request. Existing production credentials were preserved.
 
 For usage see [Persian public workflow](fa/byok.md), [Persian owner workflow](fa/admin-panel.md), [public workflow](BYOK.md) and [owner guide](ADMIN_GUIDE.md). Universal PDF support and authoritative legal accuracy are not claimed.
+
+Production all-three-provider genuine synthetic inference and actual Qwen public browser journey passed. [Release evidence](RELEASE_VERIFICATION.md).
