@@ -1,15 +1,7 @@
-# Architecture
+# V3 architecture
 
-A modular monolith separates HTTP, parsing, retrieval, extraction, provider I/O, storage and job execution. The browser never performs private inference. The worker polls durable database rows; frontend polling is simpler than SSE for a single user. SQLite and PostgreSQL 17.7 have both been verified. PostgreSQL ran migrations, concurrent recovery, actual container API/worker persistence and review/export.
+Browser → dynamic Next.js → same-origin bounded BFF → private FastAPI service. FastAPI owns provider adapters, source-ID selection, deterministic evidence resolution, authentication, durable benchmark tasks and native document jobs. PostgreSQL stores opaque session hashes, throttles, settings versions, model metadata, benchmark inputs/configuration/tasks/results, leases and sanitized usage/audits. Provider credentials remain environment-only or transient BYOK request values, never table columns.
 
-## Implementation
+Public BYOK is a separate router with strict own-credential resolution and consent. Admin environment keys cannot participate in it. Native single-owner development can use SQLite; production administrator access requires PostgreSQL and strong authentication. Vercel Services preserves the existing Python core rather than duplicating inference in TypeScript. Bounded units replace permanent hosted workers. Local workers retain OCR, storage, immutable predictions and append-only human review.
 
-`apps/api/app/main.py`
-
-## Reproduce and verify
-
-Run the upload-to-export API integration test and the Playwright workspace journey.
-
-## Trade-off and next decision
-
-Read the related ADR and `docs/PROJECT_STATUS.md` before changing supported behavior. Adapter existence is separate from verified runtime compatibility. Changes to parsing, schema, prompts or extraction require cache-version changes and a new saved evaluation run.
+Retrieval uses deterministic lexical BM25/keyword/structural neighbors, not embedding weights. Models select only disclosed source IDs; canonical offsets and genuine geometry determine evidence. Categories cover the official registry of 41; extraction accuracy is experimental. Full datasets and model assets are excluded from hosted bundles. See MULTI_MODEL_BENCHMARKING.md, PROVIDER_PRIVACY.md and historical ADRs.

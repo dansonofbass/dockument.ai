@@ -1,3 +1,7 @@
+# V3 migration note
+
+The methodology and Qwen results below are historical. Local language inference is retired. The 25-contract Qwen validation completed with presence F1 0.428941; the held-out run stopped after nine category checkpoints and has no complete summary. New online runs are not verified without keys. Use [multi-model benchmarking](MULTI_MODEL_BENCHMARKING.md) for current execution. No archived local-model command is current startup guidance.
+
 # Reproducible evaluation
 
 `evaluation/scripts/resumable.py` runs profiles smoke=3, development=10, extended=25, heldout=50 and full-test=102. Development documents are a deterministic training-only title-hash split. Held-out labels are joined only after predictions are checkpointed. Inference gets contract text and the category registry, never answers. The official 408/102 split remains intact. Annotation and original PDF mapping is 510/510 (`data/manifests/cuad-alignment.json`).

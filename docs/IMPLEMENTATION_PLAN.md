@@ -1,3 +1,5 @@
+> V3: current runtime uses online providers, isolated BYOK and private administrator sessions. Any local language-model experiments below are historical. Current commands: [Quickstart](QUICKSTART.md), [Benchmarks](MULTI_MODEL_BENCHMARKING.md), [Status](PROJECT_STATUS.md).
+
 # Implementation plan
 
 1. Inspect environment, reference and upstream schemas; record license strategy.

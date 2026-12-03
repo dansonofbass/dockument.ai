@@ -14,11 +14,10 @@ services:
     build:
       context: .
       dockerfile: infrastructure/api.Dockerfile
+    env_file: .env
     environment: &env
       DATABASE_URL: postgresql+psycopg://dockument:local-development-only@database/dockument
       STORAGE_ROOT: /app/runtime/files
-      OLLAMA_URL: http://host.docker.internal:11434
-      OLLAMA_MODEL: qwen2.5:0.5b
     command: ["python", "-m", "alembic", "-c", "apps/api/alembic.ini", "upgrade", "head"]
     depends_on:
       database: {condition: service_healthy}
@@ -26,6 +25,7 @@ services:
     build:
       context: .
       dockerfile: infrastructure/api.Dockerfile
+    env_file: .env
     environment: *env
     ports: ["127.0.0.1:8000:8000"]
     volumes: ["files:/app/runtime/files"]
@@ -37,6 +37,7 @@ services:
     build:
       context: .
       dockerfile: infrastructure/api.Dockerfile
+    env_file: .env
     environment: *env
     volumes: ["files:/app/runtime/files"]
     command: ["python", "-m", "app.workers"]
@@ -48,6 +49,8 @@ services:
       context: .
       dockerfile: infrastructure/web.Dockerfile
     ports: ["127.0.0.1:3000:3000"]
+    environment:
+      BACKEND_INTERNAL_URL: http://api:8000
     depends_on: [api]
 volumes:
   postgres:

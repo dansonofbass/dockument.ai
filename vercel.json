@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": {
+      "root": "apps/web",
+      "bindings": [{"type":"service","service":"backend","format":"url","env":"BACKEND_INTERNAL_URL"}]
+    },
+    "backend": {
+      "root": "apps/api",
+      "entrypoint": "app.main:app",
+      "buildCommand": "python prepare_assets.py"
+    }
+  },
+  "rewrites": [{"source":"/(.*)","destination":{"service":"frontend"}}]
+}

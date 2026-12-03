@@ -1,0 +1,7 @@
+# Local inference retirement
+
+V3 retires active Ollama/Qwen and local semantic embeddings. Project-owned server and evaluation processes were stopped; no unrelated processes or software were removed. Historical predictions, per-category checkpoints, model configuration, timing and aggregate reports remain untouched. The 25-contract Qwen validation run completed before the stop. The held-out attempt is partial and is not a completed benchmark. See `reports/local-inference-migration.json` and `reports/evaluations/runs/`.
+
+Active provider imports, download/start scripts, local-model integration tests and compose startup configuration were removed or archived as `.py.txt` under `docs/archive/local-inference/`. Old documentation is preserved under `docs/archive/pre-v3/` solely as historical knowledge, not current startup guidance. Git history remains intact. No language-model or embedding weight is needed for V3. Ignored existing caches were retained rather than destructively deleted; resource measurements identify their paths/sizes. A same-run pre-stop RAM sample was unavailable, so no RAM saving is fabricated.
+
+Optional Docling/Tesseract OCR and layout assets remain supported for self-hosted scanned/mixed PDFs. OCR/layout models are not language inference or local embeddings. Native hosted parsing does not claim scanned-PDF support. The deterministic baseline remains a non-LLM control.

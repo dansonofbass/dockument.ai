@@ -5,6 +5,8 @@ from pathlib import Path
 from sqlalchemy import JSON, DateTime, ForeignKey, Integer, String, Text, create_engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
+from .config import hosted
+
 
 def now():
     return datetime.now(UTC)
@@ -59,8 +61,12 @@ class Review(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 
-Path("runtime").mkdir(exist_ok=True)
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./runtime/dockument.db")
+runtime = Path("/tmp/dockument") if hosted() else Path("runtime")
+runtime.mkdir(parents=True, exist_ok=True)
+DATABASE_URL = os.getenv("DATABASE_URL") or ("sqlite:///" + str(runtime / "dockument.db"))
+DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql+psycopg://", 1).replace(
+    "postgresql://", "postgresql+psycopg://", 1
+)
 engine = create_engine(
     DATABASE_URL, connect_args={"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
 )

@@ -13,7 +13,6 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from app.extraction import extract
 from app.parsing import page
-from app.providers import OllamaProvider
 from app.registry import categories
 from app.schemas import CanonicalDocument, Extraction
 
@@ -95,7 +94,9 @@ def run(profile="smoke", provider_name="baseline", count=None, chunking="structu
     data = json.loads(source.read_text(encoding="utf-8"))["data"]
     selected = data if is_test else [d for d in data if development_split(d["title"]) == "validation"]
     selected = selected[: count or COUNTS[profile]]
-    provider = OllamaProvider() if provider_name == "ollama" else None
+    if provider_name != "baseline":
+        raise ValueError("Historical local inference is disabled; use online_benchmark.py")
+    provider = None
     if provider and not provider.available():
         raise RuntimeError("Configured local model is unavailable")
     configuration = {
@@ -212,7 +213,7 @@ def run(profile="smoke", provider_name="baseline", count=None, chunking="structu
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--profile", choices=COUNTS, default="smoke")
-    parser.add_argument("--provider", choices=["baseline", "ollama"], default="baseline")
+    parser.add_argument("--provider", choices=["baseline"], default="baseline")
     parser.add_argument("--count", type=int)
     parser.add_argument("--chunking", choices=["fixed", "structure"], default="structure")
     args = parser.parse_args()

@@ -1,0 +1,40 @@
+{
+  "policy": "V3 online inference only; project-owned evaluation and Ollama server stopped via their known sessions",
+  "historical_runs": [
+    {
+      "id": "ollama-extended-structure-029cedd863a3d76ebb99",
+      "documents": 25,
+      "requested_documents": 25,
+      "questions": 1025,
+      "complete": true
+    }
+  ],
+  "removable_project_caches": [
+    {
+      "path": "C:\\Users\\EliteBook\\Desktop\\dockument.ai\\.cache\\ollama",
+      "bytes": 462167440,
+      "action": "identified only; retained ignored assets, no automatic deletion"
+    },
+    {
+      "path": "C:\\Users\\EliteBook\\Desktop\\dockument.ai\\.cache\\embedding",
+      "bytes": 23513036,
+      "action": "identified only; ignored assets retained"
+    }
+  ],
+  "same_run_pre_stop_ram_available": false,
+  "sites": "Existing v6 frozen; no Sites tool calls or changes in V3",
+  "heldout_partial": {
+    "configuration_sha256_prefix": "d03ff53fe49c150de358",
+    "category_checkpoints": 9,
+    "contracts_with_checkpoints": 1,
+    "complete": false,
+    "summary_present": false
+  },
+  "post_stop_resource_snapshot": {
+    "utc": "2026-12-03T01:12:27.357285+00:00",
+    "ram_total_bytes": 16572002304,
+    "ram_available_bytes": 941408256,
+    "workspace_drive_free_bytes": 10896478208,
+    "note": "Later snapshot includes build/test work, not a controlled before-after delta"
+  }
+}

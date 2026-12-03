@@ -1,0 +1,80 @@
+import { NextRequest } from "next/server";
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+export const maxDuration = 120;
+async function proxy(
+  request: NextRequest,
+  context: { params: Promise<{ path: string[] }> },
+) {
+  const parts = (await context.params).path;
+  if (parts.some((p) => !/^[a-zA-Z0-9_-]+$/.test(p)))
+    return Response.json({ detail: "Invalid API path" }, { status: 400 });
+  const endpoint =
+    process.env.BACKEND_INTERNAL_URL ||
+    (process.env.VERCEL ? "" : "http://127.0.0.1:8000");
+  if (!endpoint)
+    return Response.json(
+      { detail: "Backend service binding is not configured" },
+      { status: 503 },
+    );
+  const destination = new URL(
+    "/api/" + parts.join("/") + request.nextUrl.search,
+    endpoint,
+  );
+  const headers = new Headers();
+  for (const name of [
+    "content-type",
+    "cookie",
+    "origin",
+    "x-csrf-token",
+    "authorization",
+  ]) {
+    const value = request.headers.get(name);
+    if (value) headers.set(name, value);
+  }
+  try {
+    const body = ["GET", "HEAD"].includes(request.method)
+      ? undefined
+      : await request.arrayBuffer();
+    if (body && body.byteLength > (process.env.VERCEL ? 4 : 21) * 1024 ** 2)
+      return Response.json(
+        { detail: "Request exceeds deployment size limit" },
+        { status: 413 },
+      );
+    const upstream = await fetch(destination, {
+      method: request.method,
+      headers,
+      body,
+      cache: "no-store",
+      redirect: "manual",
+      signal: AbortSignal.timeout(110000),
+    });
+    const output = new Headers({ "cache-control": "no-store" });
+    for (const name of ["content-type", "content-disposition", "retry-after"]) {
+      const value = upstream.headers.get(name);
+      if (value) output.set(name, value);
+    }
+    for (const cookie of upstream.headers.getSetCookie())
+      output.append("set-cookie", cookie);
+    return new Response(upstream.body, {
+      status: upstream.status,
+      headers: output,
+    });
+  } catch {
+    console.error(JSON.stringify({ event: "backend_request_failed" }));
+    return Response.json(
+      {
+        detail:
+          "Backend service unavailable; check local startup or Vercel service configuration",
+      },
+      { status: 503 },
+    );
+  }
+}
+export {
+  proxy as GET,
+  proxy as POST,
+  proxy as PUT,
+  proxy as PATCH,
+  proxy as DELETE,
+};

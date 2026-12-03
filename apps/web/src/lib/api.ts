@@ -1,17 +1,25 @@
-export const API =
-  process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api/v1";
+export const API = "/api/v1";
+let csrf = "";
 export async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const token =
-    typeof window !== "undefined"
-      ? sessionStorage.getItem("dockument-token")
-      : null;
+  const mutation = init?.method && !["GET", "HEAD"].includes(init.method);
+  if (mutation && !path.startsWith("/public/") && path !== "/auth/login") {
+    const session = await fetch(API + "/auth/session", {
+      credentials: "same-origin",
+      cache: "no-store",
+    });
+    if (!session.ok) throw new Error("Administrator login required");
+    csrf = (await session.json()).csrf_token;
+  }
   const response = await fetch(API + path, {
     ...init,
+    credentials: "same-origin",
     headers: {
       ...(init?.body instanceof FormData
         ? {}
         : { "Content-Type": "application/json" }),
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...(csrf && mutation && !path.startsWith("/public/")
+        ? { "X-CSRF-Token": csrf }
+        : {}),
       ...init?.headers,
     },
   });
@@ -27,9 +35,8 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return response.status === 204 ? (undefined as T) : response.json();
 }
 export async function download(path: string, name: string) {
-  const token = sessionStorage.getItem("dockument-token");
   const r = await fetch(API + path, {
-    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    credentials: "same-origin",
   });
   if (!r.ok) throw new Error("Download failed");
   saveBlob(await r.blob(), name);

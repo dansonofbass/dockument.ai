@@ -16,7 +16,7 @@ describe("API errors", () => {
   it("handles empty deletion response", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn().mockResolvedValue(new Response(null, { status: 204 })),
+      vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({csrf_token:"test-csrf"}), {status:200})).mockResolvedValueOnce(new Response(null, { status: 204 })),
     );
     await expect(
       request("/documents/id", { method: "DELETE" }),

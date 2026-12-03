@@ -1043,3 +1043,246 @@ button:hover {
     max-height: 550px;
   }
 }
+/* Shared control variants: white normal text; stable backgrounds on hover. */
+button,
+.button {
+  background: #a32c37;
+  color: #fff;
+  border: 1px solid #d35b65;
+  border-radius: 4px;
+  padding: 10px 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+button:hover,
+.button:hover {
+  background: #a32c37;
+  color: #fff;
+  filter: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  box-shadow: 0 0 0 2px #ff8585;
+}
+button:focus-visible,
+.button:focus-visible {
+  outline: 3px solid #ff8585;
+}
+button:disabled,
+.button[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.6;
+  box-shadow: none;
+}
+.button.secondary,
+.button.outline,
+button.outline {
+  background: transparent;
+  color: #fff;
+  border-color: #b6bdc7;
+}
+.button.secondary:hover,
+.button.outline:hover,
+button.outline:hover {
+  background: transparent;
+  color: #fff;
+}
+.button.destructive,
+button.destructive {
+  background: #79212c;
+  color: #fff;
+}
+.button.destructive:hover,
+button.destructive:hover {
+  background: #79212c;
+}
+.button.ghost,
+.evidence-link {
+  background: transparent;
+  color: #fff;
+  border-color: transparent;
+}
+.button.ghost:hover,
+.evidence-link:hover {
+  background: transparent;
+  color: #fff;
+}
+.admin-layout {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 32px;
+  padding: 36px 4vw;
+}
+.admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+}
+.admin-nav a {
+  padding: 10px;
+  border: 1px solid var(--line);
+  text-transform: capitalize;
+}
+.admin-card {
+  background: #283442;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 24px;
+  margin: 20px 0;
+  min-width: 0;
+}
+.admin-card h2 {
+  font-size: 1.6rem;
+}
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+.admin-layout label,
+.byok-workspace label,
+.admin-login label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 16px 0;
+}
+.admin-layout input,
+.admin-layout select,
+.admin-layout textarea,
+.byok-workspace input,
+.byok-workspace select,
+.byok-workspace textarea,
+.admin-login input {
+  background: #1b222c;
+  color: #fff;
+  border: 1px solid #8e9bae;
+  padding: 10px;
+  border-radius: 4px;
+  max-width: 100%;
+}
+label.consent {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+}
+.consent input {
+  flex: 0 0 auto;
+  margin-top: 7px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 18px 0;
+}
+.json {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 14px/1.5 var(--font-mono);
+  max-height: 600px;
+  overflow: auto;
+}
+.byok-workspace {
+  max-width: 1400px;
+  margin: auto;
+  padding: 36px 4vw;
+}
+.byok-workspace > header {
+  display: block;
+  padding: 20px 0;
+  border: 0;
+  position: static;
+  background: transparent;
+}
+.review-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+.evidence-link {
+  display: block;
+  text-align: left;
+  width: 100%;
+  font-weight: 400;
+  margin-bottom: 14px;
+}
+.admin-login {
+  max-width: 520px;
+  margin: 70px auto;
+  padding: 30px;
+}
+@media (max-width: 800px) {
+  .admin-layout,
+  .review-layout {
+    grid-template-columns: 1fr;
+  }
+  .admin-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+.admin-sidebar,
+.admin-content {
+  min-width: 0;
+}
+.admin-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 8px;
+}
+.admin-sidebar nav a {
+  display: block;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  text-transform: capitalize;
+}
+.admin-sidebar nav a[aria-current="page"] {
+  border-color: #ff8585;
+}
+.admin-sidebar > button {
+  margin-top: 20px;
+}
+.consent input[type="checkbox"] {
+  width: 18px;
+  min-width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  padding: 0;
+  margin: 5px 0 0;
+}
+button,
+a.button,
+.tabs button,
+.demo-bottom button,
+.toolbar button,
+.toolbar .button,
+.result-card button,
+.document-list button {
+  color: #fff;
+}
+.toolbar .button {
+  background: #a32c37;
+}
+.toolbar .button:hover {
+  background: #a32c37;
+  color: #fff;
+}
+.skip:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0;
+}
+@media (max-width: 800px) {
+  .admin-sidebar nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}

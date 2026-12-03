@@ -12,11 +12,13 @@ from uuid import uuid4
 from sqlalchemy import case, select, update
 from sqlalchemy.engine import CursorResult
 
+from .control_db import UsageEvent
 from .db import Document, Job, Result, Session, now
 from .extraction import extract
+from .online import OnlineProvider, ProviderError, credential
 from .parsing import parse_isolated
-from .providers import OllamaProvider
 from .registry import REGISTRY
+from .selections import ExtractionConfig, SelectionBatch, groups, prompt, resolve
 from .storage import LocalStorage
 
 log = logging.getLogger("dockument.worker")
@@ -26,11 +28,11 @@ def cache_key(checksum: str, config: dict) -> str:
     payload = {
         "input": checksum,
         "config": config,
-        "pipeline": "1.2.0",
+        "pipeline": "3.0.0",
         "parser": "pypdf-v1/docling-geometry-v2",
         "chunking": "paragraph-1400-180-v1",
         "retrieval": "bm25-v1",
-        "prompt": "bounded-evidence-v3",
+        "prompt": "source-id-groups-v1",
         "implementation": hashlib.sha256(
             b"".join(
                 (Path(__file__).parent / name).read_bytes()
@@ -119,18 +121,63 @@ def run_once() -> bool:
             if doc is None:
                 raise InterruptedError("Document deleted")
             config = job.config
-        provider = None
-        if config["provider"] == "ollama":
-            provider = OllamaProvider()
-            if not provider.available():
-                raise RuntimeError("Configured local Ollama model is unavailable")
-            if config.get("model_digest") and provider.digest() != config["model_digest"]:
-                raise RuntimeError(
-                    "Local model digest changed since this job was registered; enqueue a new configuration"
-                )
         progress("parsing")
         canonical = parse_isolated(LocalStorage().path(doc.id), doc.id, doc.filename, config["parser"])
-        results = extract(canonical, provider=provider, progress=progress, cancelled=cancelled)
+        if config["provider"] == "baseline":
+            results = extract(canonical, progress=progress, cancelled=cancelled)
+        else:
+            if not config.get("consent"):
+                raise ValueError("Explicit provider-transmission consent is required")
+            provider = OnlineProvider(config["provider"], credential(config["provider"], "admin"))
+            options = ExtractionConfig.model_validate(config.get("extraction", {}))
+            results = []
+            try:
+                from .registry import categories
+
+                batches = groups([c["id"] for c in categories()], options)
+                for index, ids in enumerate(batches):
+                    if cancelled():
+                        raise InterruptedError("Job cancelled")
+                    progress(f"online-group:{index + 1}/{len(batches)}")
+                    text, supplied = prompt(canonical, ids, options)
+                    answer = provider.generate(
+                        config["model"],
+                        text,
+                        SelectionBatch.model_json_schema(),
+                        options.output_tokens,
+                        options.temperature,
+                        config.get("model_metadata", {}).get("structured_output", False),
+                        options.timeout_seconds,
+                    )
+                    with Session.begin() as db:
+                        db.add(
+                            UsageEvent(
+                                id=str(uuid4()),
+                                provider=config["provider"],
+                                requested_model=config["model"],
+                                resolved_model=answer.resolved_model,
+                                upstream_provider=answer.upstream_provider,
+                                payload={
+                                    "job_id": identifier,
+                                    "requests": answer.requests,
+                                    "retries": answer.retries,
+                                    "usage": answer.usage,
+                                    "seconds": answer.seconds,
+                                    "cost": answer.cost,
+                                },
+                            )
+                        )
+                    results.extend(
+                        resolve(
+                            canonical,
+                            ids,
+                            supplied,
+                            answer.output,
+                            config["provider"] + ":" + config["model"],
+                        )
+                    )
+            finally:
+                provider.close()
         with Session.begin() as db:
             locked = db.execute(
                 update(Job)
@@ -158,7 +205,9 @@ def run_once() -> bool:
         with Session.begin() as db:
             job = db.get(Job, identifier)
             if job and job.lease == token and job.state == "running":
-                retry = job.attempts < 3 and not isinstance(exc, (ValueError, InterruptedError))
+                retry = job.attempts < 3 and not isinstance(
+                    exc, (ValueError, InterruptedError, ProviderError)
+                )
                 job.state = "queued" if retry else "failed"
                 job.stage = "retry_wait" if retry else "failed"
                 job.available_at = now() + timedelta(seconds=2**job.attempts * 5)

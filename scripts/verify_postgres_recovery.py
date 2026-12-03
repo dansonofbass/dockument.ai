@@ -24,7 +24,8 @@ with Session.begin() as db:
         )
     )
 process = subprocess.run(
-    [sys.executable, "-c", "from app.workers import claim; import os; assert claim(); os._exit(7)"],check=False
+    [sys.executable, "-c", "from app.workers import claim; import os; assert claim(); os._exit(7)"],
+    check=False,
 )
 assert process.returncode == 7
 with Session.begin() as db:

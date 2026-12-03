@@ -1,18 +1,11 @@
-# Known limitations
+# V3 limitations
 
-See [the acceptance ledger](PROJECT_STATUS.md) for current evidence. The historical journal records failures that have since been repaired.
-
-- Baseline supports 11 categories; 30 are explicitly unsupported. Experimental Ollama attempts all 41, but short excerpts are not reliable normalized legal answers. The three-contract Qwen run had zero positive-span exact matches and 43 evidence-validation failures.
-- Qwen 10/25/50/full-test runs are incomplete until their saved reports declare completion. Never generalize the smoke metrics to all CUAD.
-- Native/scanned/mixed OCR is real and verified on synthetic fixtures. The 40-character heuristic is not calibrated; complex/rotated/bad scans and table-cell accuracy need broader testing. Tesseract emits orientation warnings on some small regions. RapidOCR exceeded the budget on this host.
-- Normalization collapses Unicode/whitespace and converts one unambiguous English/ISO date. Ambiguous or multiple dates stay unchanged. Entity aliases are not inferred. Human edits remain separate.
-- Canonical geometry is real only when the parser provides it. Cross-block evidence may have no single box. Native pypdf provides no box and PDF.js draws the original page, not a fabricated highlight.
-- Local trusted single-user deployment only. Optional bearer token is not tenant authorization. Parser subprocess deadlines do not bound memory or sandbox native libraries. Do not expose the private API publicly.
-- Core Docker image excludes optional large layout dependencies and model weights. Core container flow and full native OCR/model flow are separately verified; a full layout-enabled container has not been verified.
-- Fixed/structure × semantic/hybrid comparisons are a small offline study; the application still defaults to keyword retrieval. Query timings exclude index/model acquisition costs.
-- JSON projections avoid excessive early relational fragmentation but limit SQL analytics of pages/spans. Local filesystem storage is not distributed.
-- No GPU inference, throughput SLA, confidence calibration, legal-advice claim, FUNSD processing or invoice extraction.
-
-## Original corpus versus upload limits
-
-The 510 aligned original PDFs range from 1 to 154 pages; seven exceed the API?s deliberately retained 100-page upload limit. Dataset alignment reads the corpus independently, while CUAD evaluation uses official annotated text. Neither is a claim that every original PDF can be uploaded/processed within the local API budget.
+- Genuine Gemini/Groq/OpenRouter generation and multi-model benchmark quality remain unverified until owner API keys are configured. Public catalog observation and mocked adapter tests are separate evidence. Unknown pricing is blocked without owner review; application policy cannot override account billing terms.
+- Production admin is intentionally unavailable until a strong production password hash and AUTH_SECRET are configured manually. The free Neon PostgreSQL schema is migrated; the public native BYOK parser is deployed and verified. Provider keys are not automatically transferred from root `.env`.
+- Hosted native PDFs: 3 MiB, 20 pages, 100,000 canonical characters. Hosted OCR/scanned/sparse PDFs are explicitly unsupported. Self-hosted optional Docling/Tesseract retains synthetic native/scanned/mixed verification. Complex real scans, rotated scans, tables and arbitrary contracts require broader testing. Parser subprocess time bounds do not establish OS-level memory isolation.
+- Model-selected source IDs establish canonical source existence/offsets, not semantic or legal correctness. Human review remains required. Baseline covers 11 categories; 41 registry entries are not evidence of 41-category accuracy. Custom evaluation is not the official CUAD scorer. Unmeasured semantics and insufficient-sample latency percentiles are unavailable.
+- Full CUAD is absent from hosted bundles. Larger online runs use the shared native CLI and durable database; imports are aggregate-only, explicitly historical and non-executable. Browser orchestration stops when the tab closes, while an in-flight request may still finish/consume quota. Failed requests may have unknown billed token usage, so token reservations remain conservative.
+- Public keys/documents/results/reviews are transient. Refresh loses them unless exported. No public account, history database or anonymous owner-key proxy exists. A single owner is supported; multi-tenant enterprise authentication, distributed private PDF storage, OS sandbox guarantees and throughput SLAs are not claimed.
+- Seven of the 510 aligned original PDFs exceed the native API’s 100-page bound; corpus alignment and official-text benchmarking are distinct from upload processing. Local filesystem storage is not shared between hosted instances.
+- Historical Qwen 3/10/25 validation reports are retained. The interrupted 50-contract held-out run has nine category checkpoints for one contract and no complete summary. Local LLM/embedding caches were identified and retained, not deleted; no RAM delta is fabricated.
+- Forms/FUNSD, invoices, calibrated confidence probabilities, GPU inference and legal-advice claims remain outside Phase 1.

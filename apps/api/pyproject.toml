@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dockument-api"
-version = "0.1.0"
+version = "3.0.0"
 requires-python = ">=3.12"
-description = "Local-first evidence-backed contract intelligence"
+description = "Evidence-backed contract intelligence with isolated online providers"
 license = "MIT"
 dependencies = ["fastapi", "uvicorn", "pydantic>=2", "sqlalchemy>=2", "alembic", "pypdf", "python-multipart", "httpx", "psycopg[binary]"]
 

@@ -1,17 +1,55 @@
-import {test,expect} from '@playwright/test';
-test('public sample has no upload or private API traffic', async ({page}) => {
-  test.skip(process.env.PUBLIC_SAMPLE_TEST !== '1', 'Requires the public sample build');
-  const calls:string[]=[];
-  const missingPayloads:string[]=[];
-  page.on('response', response => {if(response.status()>=400 && response.url().includes('/__next.'))missingPayloads.push(response.url())});
-  page.on('request', request => {if(request.url().includes('/api/v1/'))calls.push(request.url())});
-  await page.goto('/documents');
-  await expect(page.getByRole('heading',{name:'Process your own files locally.'})).toBeVisible();
-  await expect(page.locator('input[type=file]')).toHaveCount(0);
-  await page.getByRole('link',{name:'Set up the local workspace'}).click();
-  await expect(page.getByRole('heading',{name:'Run locally.'})).toBeVisible();
-  await page.goto('/playground');
-  await expect(page.getByText('Source verified',{exact:true})).toBeVisible();
-  expect(calls).toEqual([]);
-  expect(missingPayloads).toEqual([]);
+import { test, expect } from "@playwright/test";
+import path from "node:path";
+test("BYOK upload is explicit and key is transient", async ({ page }, info) => {
+  const transmissions: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST") transmissions.push(r.url());
+  });
+  await page.goto("/documents");
+  await expect(
+    page.getByRole("heading", { name: "Review a contract", exact: true }),
+  ).toBeVisible();
+  await page
+    .getByLabel("Your API key", { exact: true })
+    .fill("browser-test-key-only");
+  await page
+    .locator("input[type=file]")
+    .setInputFiles(path.resolve("public/samples/contract.pdf"));
+  expect(transmissions).toEqual([]);
+  await page
+    .getByRole("button", { name: "Upload and read PDF text", exact: true })
+    .click();
+  await expect(page.getByRole("status")).toContainText(
+    "Native PDF text parsed",
+  );
+  await expect(page.locator('canvas[data-rendered="true"]')).toBeVisible();
+  expect(transmissions.every((u) => u.endsWith("/public/parse"))).toBeTruthy();
+  expect(
+    await page.evaluate(() => ({
+      local: localStorage.length,
+      session: sessionStorage.length,
+    })),
+  ).toEqual({ local: 0, session: 0 });
+  await page.getByRole("button", { name: "Disconnect and clear key" }).click();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBeTruthy();
+  const checkbox = page.locator(".consent input").first();
+  expect((await checkbox.boundingBox())!.width).toBeLessThanOrEqual(24);
+  await expect(page.getByLabel("Your API key", { exact: true })).toHaveValue(
+    "",
+  );
+  await page.screenshot({
+    path: `../../design/screenshots/v3-byok-${info.project.name}.png`,
+    fullPage: true,
+  });
+});
+test("private page redirects and direct API rejects anonymous access", async ({
+  page,
+}) => {
+  await page.goto("/admin");
+  await expect(page).toHaveURL(/\/admin\/login/);
+  expect((await page.request.get("/api/v1/admin/settings")).status()).toBe(401);
 });

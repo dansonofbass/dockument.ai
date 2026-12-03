@@ -126,7 +126,7 @@ class DoclingParser:
         if not artifacts.exists():
             raise RuntimeError("Local Docling models are absent; run scripts/acquire_layout_models.py")
         options.artifacts_path = artifacts
-        options.layout_options.engine_options = OnnxRuntimeObjectDetectionEngineOptions()
+        options.layout_options.engine_options = OnnxRuntimeObjectDetectionEngineOptions()  # type: ignore[attr-defined]
         options.ocr_options = RapidOcrOptions(
             backend="onnxruntime",
             lang=["iso:en"],
@@ -158,7 +158,7 @@ class DoclingParser:
                 if text and number in collected:
                     start = sum(len(b.text) + 2 for b in collected[number])
                     piece = text
-                    if len(item.prov) > 1 and hasattr(item, "text"):
+                    if len(getattr(item, "prov", [])) > 1 and hasattr(item, "text"):
                         left, right = prov.charspan
                         piece = text[left:right]
                     if not piece:

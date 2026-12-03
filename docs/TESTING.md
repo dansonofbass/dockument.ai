@@ -1,3 +1,5 @@
+> V3: current runtime uses online providers, isolated BYOK and private administrator sessions. Any local language-model experiments below are historical. Current commands: [Quickstart](QUICKSTART.md), [Benchmarks](MULTI_MODEL_BENCHMARKING.md), [Status](PROJECT_STATUS.md).
+
 # Verification and reproduction
 
 Use a disposable database: backend tests drop their configured tables. Never use a user's document database. The latest full real PostgreSQL/model/OCR run passed **35 tests with six upstream deprecation warnings in 111.37 seconds**. It includes checkpoint reuse/invalidation, original-PDF hashes, conservative normalization and genuine table cells.

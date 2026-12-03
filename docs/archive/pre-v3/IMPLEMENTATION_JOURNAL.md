@@ -1,0 +1,83 @@
+# Engineering journal — 2026-12-02, Asia/Yerevan
+
+## Environment and boundaries
+
+Inspected the initially empty workspace and supplied Docling screenshot before editing. Windows 11, Python 3.14.7, Node 24.18.0, Intel Core Ultra 5 135U, 16 GB RAM. Approximately 1 GB RAM and 15 GB disk were free. WMI hardware queries were denied; Node and Python provided safe fallback measurements. GPU availability remains unknown. Docker CLI exists, daemon pipe does not. Ollama/Tesseract were absent on PATH.
+
+## Dataset inspection changed the adapter
+
+Fetched the official repository through Python HTTPS after Git Schannel authentication failed. The archive has full 510 records and official 408/102 splits. Training repeats each contract context under separate question paragraphs. The CSV has metadata prefixes and a capitalization difference between Notice Period to Terminate Renewal and question labels. We strip prefixes and use case-insensitive matching while preserving the CSV display name. Labels from the held-out test file were not used for prompts or validation.
+
+## Baseline and evidence
+
+Implemented explicit phrase extraction for a limited category set rather than claiming all-category deterministic competence. Other baseline results say unsupported. Unicode normalization carries source-index maps so ligatures and whitespace changes still produce real offsets. Cross-page evidence returns individual page spans. Verified text is not semantic correctness or calibrated probability.
+
+## First failures and corrections
+
+The duplicate-upload test initially generated a different PDF timestamp/identifier each invocation; fixed its synthetic Canvas to invariant output, then checksum deduplication passed. The first evaluation failed on the official category capitalization mismatch; fixed the join rather than changing labels. Initial type checking caught ambiguous result-status types and optional DB records; corrected those and typed SQLAlchemy cursor result handling. Initial browser tests had a route-transition race and an overbroad pre selector; explicit URL waits and scoped selectors now pass desktop.
+
+## Measured result
+
+Three validation contracts, 123 questions: presence F1 0.12245 and positive span token F1 0.03357. Poor recall is expected from the narrow baseline. No tuning against held-out labels or fake model comparison was attempted. Dataset and schema hashes are persisted.
+
+## UI and execution
+
+Built a static-export-capable Next.js frontend with original dock/document SVG brand, required palette, self-hosted IBM Plex fonts and synthetic sample. In-app browser pipe failed; installed Edge worked with Playwright. Inspected actual screenshots. Live native API/worker processing and human review were exercised. Container and OCR execution remain unverified. A Docling resolution dry-run found compatible distributions but would add a large scientific stack; it was not installed under the tight free-memory budget.
+
+## Publication boundary
+
+Connected GitHub reports dansonofbass. Available connector lacks repository creation; Git HTTPS has a Schannel credential error and gh is unavailable. Never substitute an invented repository URL. Public hosting is a separate pending step, not proof that the private API is safe to expose.
+
+
+## Final visual verification found a product defect
+
+The sandboxed native PDF iframe displayed a blocked-plugin placeholder. Replaced it with a local PDF.js 6.5.438 canvas renderer, matching bundled worker and standard fonts, and no PDF action/annotation execution layer. Added a browser assertion for a completed canvas render. Re-ran six browser journeys successfully and inspected the corrected original-PDF review screenshot. A re-opened review now initializes its value from the latest saved correction.
+
+## Dataset duplicates and model installation attempt
+
+Integrity checks found one duplicate text pair in official training, with both names assigned to train. Added an explicit guard against train/validation content leakage; no current split crossing was found. Dataset downloads now pin the inspected commit and validate the known archive SHA-256 before extraction.
+
+The host still has less than 2 GB free RAM. Checked official Ollama release v0.40.19: normal Windows portable package is about 1.6 GB. Attempting the smaller official 254 MiB ROCm package to inspect whether a CPU executable is included; no model success is claimed unless the real integration test completes.
+
+
+## Genuine local-model execution — 2026-12-03
+
+The smaller ROCm archive contained GPU libraries but no executable. Used HTTP Range reads against the official Windows ZIP to acquire just the CPU executable, shared libraries and license files. Authorized startup created Ollama's standard identity directory, kept weights in .cache/ollama/models and disabled cloud operation. Ollama reported CPU compute and no VRAM.
+
+Pulled qwen2.5:0.5b Q4_K_M (397,821,319 bytes) in 106.15 seconds. The first actual extraction returned no quotes because the response schema allowed omitting the field. Made quotes required and included the schema in the prompt, then the genuine test passed. A full 41-category synthetic pass took 28.50196 seconds, found eight source-backed categories and rejected unsupported evidence for one category. This is an observed failed experiment followed by a limited success, not general accuracy. Model digest and Apache-2.0 license were recorded.
+
+Added model digest to new job cache configuration and verified it before worker extraction. Added a parser subprocess deadline (120 seconds), job deadline (15 minutes), UTF-8 subprocess output and timeout-path test. OS memory isolation and robust malicious-file sandboxing remain incomplete.
+
+
+## Labeled local-model experiment did not complete
+
+Attempted the same three CUAD validation contracts with the CPU model. On the first contract, a response exhausted the 600-token output budget and produced incomplete JSON. No completed-document metrics were generated. Added a regression test and category-level validation_failed handling so malformed output does not erase the rest of a document run. Network/model availability failures still fail the job and use durable retries. See reports/errors/local-model-cuad-attempt.json.
+
+
+## Phase 1 completion pass — actual new evidence
+
+User explicitly authorized public GitHub creation/push. Created dansonofbass/dockument.ai, preserved history and identity and pushed main. Initial remote Verify run succeeded. Replaced active typography with self-hosted Ubuntu/Ubuntu Mono and real repository links.
+
+Acquired/hash-verified all 510 original CUAD PDFs; alignment mapped 510/510 with one explicit Harpoon alias, zero missing/ambiguous/low-vocabulary-coverage records. Re-hashed the complete local corpus. Downloaded local optional Docling models and installed the actual layout stack. RapidOCR timed out; Tesseract plus ONNX Heron completed all nine native/scanned/mixed comparisons. Geometry and table data now retain real provenance; the 4×3 synthetic table recovered all 12 expected cells.
+
+Started Docker Desktop and verified actual PostgreSQL migrations, queue concurrency, native integration and container upload/review/export. Initial Docker volume ownership broke upload; fixed image directory ownership without deleting data. A real child crash and four-claimer race verified one stale-lease replacement in an isolated database.
+
+Baseline now covers the full 102-contract official held-out test. A complete three-contract Qwen labeled run measured presence F1 0.510204 with zero positive-span exact matches and 41 schema failures. Bounded short evidence excerpts traded completeness for output limits after the earlier malformed-JSON failure. Expanded Qwen evaluation runs category checkpoints and publishes only completed aggregates. Code formatting invalidated an earlier hash correctly; frozen source copies and additional output-schema/normalization hashes now make that boundary explicit.
+
+Actual retrieval ablations compared fixed/structure × keyword/semantic/hybrid on three training-derived validation contracts. Semantic structure Recall@3 was highest at 0.424359, insufficient evidence to change the application's default. Evidence verification replay reduced model false positives but also recall; no one-number quality claim hides that trade-off.
+
+Browser checks fixed tablet overflow, low-contrast small text, keyboard focus for the evaluation table, and stale completed status while starting a new job. Sixteen browser checks passed with real OCR/geometry and persisted review, plus deliberately intercepted failure tests. Date normalization is conservative and preserves raw evidence; ambiguous/multiple dates are unchanged. No entity alias or legal-semantic correctness is claimed.
+
+Memory reached 96% (0.51 GiB free of 15.43 GiB) and disk 1.71 GiB free during concurrent verification. Removed a redundant failed Ollama distribution archive, preserving CPU executable, weights, corpus and checkpoints. Larger Qwen experiments must disclose actual progress and host limitations. Original journal entries above describe historical states, superseded by the acceptance ledger and latest artifacts.
+
+
+Implementation commit 4257253 was pushed and both remote Verify jobs passed (run 46986147629). The rebuilt core Docker stack passed upload/worker/review/export again. A verification script initially counted historical immutable results as if they were all one run; filtering by job ID corrected that harness error without deleting results. Verification containers were stopped afterward to free RAM, preserving volumes.
+
+
+Final genuine integration suite: 34 passed, six dependency deprecation warnings, 106.97 seconds. Qwen development completed 10 contracts/410 questions: presence F1 0.446541, zero positive exact match, 162 validation failures. AST-guarded checkpoint reuse applies only deterministic date normalization; 410 original model responses were reused with exact prompt/schema/retrieval/model/input guards. The final three-contract subset has F1 0.479167. Historical pre-normalization reports are archived. The ongoing local progressive process now runs 25 validation and then 50 held-out contracts; partial runs are never published as complete.
+
+
+Reporting correction: earlier journal entries called all category validation failures schema failures. Re-reading saved outputs showed the final bounded model responses were valid JSON: zero JSON/schema failures, 43 evidence failures in the final three-contract subset and 162 in ten contracts. The scorer now separates these reasons, with a regression test. Presence/span scores did not change. A public-only contrast failure and segmented static RSC navigation fallback were also found by production-build tests; CSS specificity, plain-text MIME and materialized segment aliases address them.
+
+
+Sites version 6 returned succeeded and four real hosted desktop/mobile browser checks passed, including public-only contrast and static segment navigation. Final full integration suite passed 35 tests in 111.37 seconds with six upstream warnings. A staged Git scanner invocation under the elevated identity failed to read the diff; no success was inferred from its empty report. Exported the exact staged tree and scanned 7.71 MB successfully with Gitleaks instead.

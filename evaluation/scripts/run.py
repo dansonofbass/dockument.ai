@@ -15,7 +15,6 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from app.extraction import extract
 from app.parsing import page
-from app.providers import OllamaProvider
 from app.registry import categories
 from app.schemas import CanonicalDocument
 
@@ -33,7 +32,9 @@ def token_f1(prediction: str, reference: str) -> float:
 
 def run(profile: str, count: int, provider_name: str = "baseline"):
     started = time.perf_counter()
-    provider = OllamaProvider() if provider_name == "ollama" else None
+    if provider_name != "baseline":
+        raise ValueError("Historical local inference is disabled; use online_benchmark.py")
+    provider = None
     if provider and not provider.available():
         raise RuntimeError("Requested local model is unavailable")
     path = ROOT / "data/raw/cuad/annotations/train_separate_questions.json"
@@ -167,6 +168,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--profile", choices=["smoke", "development"], default="smoke")
     parser.add_argument("--count", type=int)
-    parser.add_argument("--provider", choices=["baseline", "ollama"], default="baseline")
+    parser.add_argument("--provider", choices=["baseline"], default="baseline")
     args = parser.parse_args()
     run(args.profile, args.count or (3 if args.profile == "smoke" else 30), args.provider)

@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import {ownerLogin} from "./support";
 test("API loading and failure states are visible", async ({ page }) => {
   let release!: () => void;
   const gate = new Promise<void>((resolve) => {
@@ -11,7 +12,8 @@ test("API loading and failure states are visible", async ({ page }) => {
       json: { detail: "Verification API unavailable" },
     });
   });
-  await page.goto("/documents");
+  await ownerLogin(page);
+  await page.goto("/admin/documents");
   await expect(
     page.getByRole("heading", { name: "Your documents." }),
   ).toBeVisible();

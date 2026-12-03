@@ -1,3 +1,5 @@
+> V3: current runtime uses online providers, isolated BYOK and private administrator sessions. Any local language-model experiments below are historical. Current commands: [Quickstart](QUICKSTART.md), [Benchmarks](MULTI_MODEL_BENCHMARKING.md), [Status](PROJECT_STATUS.md).
+
 # Measured results
 
 See [evaluation](EVALUATION.md), [pipeline](PIPELINE.md) and the machine-readable `reports/` artifacts. Baseline full-test covers 102 official held-out contracts; Qwen covers completed three- and ten-contract training-derived validation profiles. They answer different scope questions and should be compared only on matching profiles. Five complete baseline profiles and the complete Qwen three- and ten-contract profiles are available in the dashboard.

@@ -155,7 +155,7 @@ export default function Home() {
               <dt>Taxonomy</dt>
               <dd>41 official CUAD categories</dd>
               <dt>Execution</dt>
-              <dd>Local baseline or Ollama</dd>
+              <dd>Online providers + baseline</dd>
               <dt>Output</dt>
               <dd>Evidence, review history, JSON, CSV</dd>
               <dt>Next</dt>

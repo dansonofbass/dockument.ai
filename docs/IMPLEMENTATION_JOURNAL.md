@@ -81,3 +81,16 @@ Reporting correction: earlier journal entries called all category validation fai
 
 
 Sites version 6 returned succeeded and four real hosted desktop/mobile browser checks passed, including public-only contrast and static segment navigation. Final full integration suite passed 35 tests in 111.37 seconds with six upstream warnings. A staged Git scanner invocation under the elevated identity failed to read the diff; no success was inferred from its empty report. Exported the exact staged tree and scanned 7.71 MB successfully with Gitleaks instead.
+
+
+## V3 — 2026-12-03
+
+Read the superseding prompt and preserved the repository/history, original dataset alignment, OCR/native pipeline and historical model artifacts. Stopped only the known project evaluation/server sessions. Qwen25 completed before the stop; held-out work stopped after nine category checkpoints. Identified ignored local language-model/embedding caches without deleting them or fabricating RAM savings.
+
+Implemented online-only provider adapters, strict private/public credential separation, canonical root environment loading and hidden-input scrypt setup. Added durable owner sessions/throttles/CSRF, settings versions, model catalogs, benchmark/task/usage/audit/lease tables and migrations0002–0003. Implemented bounded budgeted benchmark units, controls, aggregate import/export and shared native CLI. Replaced static-only Next export with dynamic BFF/admin routes, public transient BYOK and separate review history. Preserved native document workers, adding online groups and sanitized usage. No active local language-model download/start route remains.
+
+Verified API tests on SQLite and isolated PostgreSQL; both42 passed,3 optional skipped. Migrations/check on PostgreSQL pass. Native three-contract baseline completed18 tasks/123 questions with F1 .122449; metrics are custom and not compared to different frozen scopes. Browser22 passed,2 optional OCR skipped; screenshot inspection caught sidebar and checkbox layout issues, fixed and given regression assertions. Native parsing does not invent geometry. Frontend units2 passed, lint/TypeScript/build, Ruff and mypy pass.
+
+Created Vercel dockument-ai in the existing Hobby account. Attached Neon Free to Production only, no paid upgrade. Applied production schema in memory through the integration credential and verified PostgreSQL/revision0003/15 tables. No local `.env` was uploaded; production provider/auth secrets remain manual owner configuration. Deployment Services and the public production alias work; real synthetic hosted PDF parsing returned200. Production private APIs return503 until secrets are configured. An automatic review rejected disabling project-wide deployment protection; that setting was left unchanged because the production alias already works. No bypass workaround was attempted.
+
+Wrote current English/Persian administrator, BYOK, provider, benchmarking, environment, deployment/privacy/migration guides; preserved prior documentation under archive/pre-v3. No ChatGPT Sites tools or publishing calls occurred. Pending: owner keys for genuine online generation/model comparisons, and separate production hash/AUTH_SECRET for live admin verification. Phase1 remains incomplete.

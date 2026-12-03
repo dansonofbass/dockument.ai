@@ -3,12 +3,12 @@ const entries: Record<string, { title: string; body: string; code: string }> = {
   quickstart: {
     title: "Run locally.",
     body: "Use Python 3.12 or newer for the core API. The optional Docling stack was verified on Windows with Python 3.14.7; install its dependencies, local models and Tesseract separately. In PowerShell, use npm.cmd if execution policy blocks npm.ps1. Run these commands from the repository root; keep the API and worker in separate terminals.",
-    code: `python -m venv .venv\n.venv/Scripts/python -m pip install -r apps/api/requirements.lock\n.venv/Scripts/python -m pip install --no-deps -e apps/api\n.venv/Scripts/python -m alembic -c apps/api/alembic.ini upgrade head\n.venv/Scripts/python -m uvicorn app.main:app --host 127.0.0.1\n\n# Separate terminal\n.venv/Scripts/python -m app.workers\n\n# Frontend terminal\ncd apps/web\nnpm.cmd ci\nnpm.cmd run dev\n\n# Optional local inference, after installing Ollama\nollama pull qwen2.5:0.5b`,
+    code: `python -m venv .venv\n.venv/Scripts/python -m pip install -r apps/api/requirements.lock\n.venv/Scripts/python -m pip install --no-deps -e apps/api\n.venv/Scripts/python -m alembic -c apps/api/alembic.ini upgrade head\n.venv/Scripts/python -m uvicorn app.main:app --host 127.0.0.1\n\n# Separate terminal\n.venv/Scripts/python -m app.workers\n\n# Frontend terminal\ncd apps/web\nnpm.cmd ci\nnpm.cmd run dev\n\n# Configure ignored root .env using the secure utility\n.venv/Scripts/python scripts/configure_environment.py --password`,
   },
   architecture: {
-    title: "Small pieces. One local system.",
+    title: "Small pieces. One evidence pipeline.",
     body: "The browser talks to a versioned FastAPI API. Uploads are validated and stored with generated UUID filenames. PostgreSQL is the production-oriented store; SQLite supports native single-user development. A separate worker claims database jobs with compare-and-swap updates and commits results only while its lease is valid. Native pypdf and optional Docling consume the same canonical page schema.",
-    code: `Browser → API → Database job\n                   ↓\n            Leased local worker\n                   ↓\n  PDF → Pages → Chunks → Retrieval\n                   ↓\n   Baseline / Ollama → Evidence verification\n                   ↓\n       Immutable results + review history`,
+    code: `Browser → API → Database job\n                   ↓\n            Leased local worker\n                   ↓\n  PDF → Pages → Chunks → Retrieval\n                   ↓\n   Baseline / Online providers → Evidence verification\n                   ↓\n       Immutable results + review history`,
   },
   api: {
     title: "An API for the whole review loop.",
@@ -18,7 +18,7 @@ const entries: Record<string, { title: string; body: string; code: string }> = {
   evaluation: {
     title: "Scores with a paper trail.",
     body: "Official CUAD training and test documents remain separate. Validation assignment is stable by document hash and derives exclusively from training. Baseline evaluation covers all 102 official test contracts. Qwen has separate disclosed validation runs and remains experimental. Category metrics and configurations are published; raw predictions and source contracts remain local. This is not an official reproduction of CUAD benchmark scoring.",
-    code: `python datasets/scripts/acquire.py\n$env:PYTHONPATH='apps/api'\n.venv/Scripts/python evaluation/scripts/resumable.py --provider baseline --profile full-test\n\n# Separate model run; needs local Ollama\n.venv/Scripts/python evaluation/scripts/resumable.py --provider ollama --profile smoke\n\n# Complete aggregates and per-category metrics\nreports/evaluations/runs/`,
+    code: `python datasets/scripts/acquire.py\n$env:PYTHONPATH='apps/api'\n.venv/Scripts/python evaluation/scripts/resumable.py --provider baseline --profile full-test\n\n# Online runs use private provider keys and explicit consent\n.venv/Scripts/python scripts/online_benchmark.py configuration.json --max-units 1\n\n# Complete aggregates and per-category metrics\nreports/evaluations/runs/`,
   },
 };
 export function generateStaticParams() {

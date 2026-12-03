@@ -1,3 +1,5 @@
+> V3: current runtime uses online providers, isolated BYOK and private administrator sessions. Any local language-model experiments below are historical. Current commands: [Quickstart](QUICKSTART.md), [Benchmarks](MULTI_MODEL_BENCHMARKING.md), [Status](PROJECT_STATUS.md).
+
 # Technical interview guide
 
 This guide describes the implemented initial system and its explicit gaps. Consult PROJECT_STATUS.md for final check counts.

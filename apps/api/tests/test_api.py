@@ -13,6 +13,7 @@ from reportlab.pdfgen.canvas import Canvas
 @pytest.fixture(autouse=True)
 def clean(monkeypatch, tmp_path):
     monkeypatch.delenv("API_TOKEN", raising=False)
+    monkeypatch.setenv("LEGACY_LOCAL_OPEN", "true")
     monkeypatch.setenv("STORAGE_ROOT", str(tmp_path / "files"))
     Base.metadata.drop_all(engine)
     Base.metadata.create_all(engine)
@@ -110,10 +111,13 @@ def test_concurrent_claims_only_one_winner():
 
 
 def test_failure_attempt_limit(monkeypatch):
-    monkeypatch.setattr("app.workers.OllamaProvider.available", lambda self: False)
+    def fail_parser(*args, **kwargs):
+        raise RuntimeError("parser dependency unavailable")
+
+    monkeypatch.setattr("app.workers.parse_isolated", fail_parser)
     with TestClient(app) as client:
         identifier = upload(client)
-        job = client.post(f"/api/v1/documents/{identifier}/process", json={"provider": "ollama"}).json()
+        job = client.post(f"/api/v1/documents/{identifier}/process", json={"provider": "baseline"}).json()
         for _ in range(3):
             assert run_once()
             with Session.begin() as db:
@@ -141,9 +145,10 @@ def test_invalid_upload_and_missing_model(monkeypatch):
             == 422
         )
         identifier = upload(c)
-        monkeypatch.setattr("app.workers.OllamaProvider.available", lambda self: False)
-        job = c.post(f"/api/v1/documents/{identifier}/process", json={"provider": "ollama"}).json()
-        run_once()
-        status = c.get("/api/v1/jobs/" + job["id"]).json()
-        assert status["state"] == "queued" and status["attempts"] == 1
-        assert "unavailable" in status["error"]
+        monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+        response = c.post(
+            f"/api/v1/documents/{identifier}/process",
+            json={"provider": "gemini", "model": "example-model", "consent": True},
+        )
+        assert response.status_code == 422
+        assert "api key" in response.json()["detail"]

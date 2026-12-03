@@ -6,42 +6,104 @@ import os
 from typing import Literal
 from uuid import uuid4
 
-from fastapi import Depends, FastAPI, File, Header, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Header, HTTPException, Request, UploadFile
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
+from .admin_settings import get_settings
+from .auth import current_admin
+from .auth import readiness as admin_readiness
+from .config import enabled, hosted, production
+from .control_api import router as control_router
 from .db import Document, Job, Result, Review, Session
 from .domains.extensions import FEATURES
+from .online import OnlineProvider, ProviderError, credential
 from .parsing import MAX_BYTES, inspect_pdf
-from .providers import OllamaProvider
 from .registry import ROOT, categories
 from .schemas import ReviewInput
 from .storage import LocalStorage
 from .workers import cache_key
 
 
-def authorize(authorization: str | None = Header(default=None), origin: str | None = Header(default=None)):
-    if origin and origin not in {"http://localhost:3000", "http://127.0.0.1:3000"}:
+def authorize(
+    request: Request,
+    authorization: str | None = Header(default=None),
+    origin: str | None = Header(default=None),
+):
+    if request.url.path.startswith(("/api/v1/public/", "/api/v1/auth/", "/api/v1/admin/")):
+        return  # New routes independently enforce their own explicit policy.
+    allowed = {os.getenv("APP_BASE_URL", "http://localhost:3000").rstrip("/")}
+    if not production():
+        allowed |= {"http://localhost:3000", "http://127.0.0.1:3000"}
+    if origin and origin not in allowed:
         raise HTTPException(403, "Origin is not permitted")
+    if request.url.path in {
+        "/api/v1/health",
+        "/api/v1/readiness",
+        "/api/v1/capabilities",
+        "/api/v1/schemas",
+        "/api/v1/schemas/contracts",
+        "/api/v1/evaluations",
+    } or request.url.path.startswith("/api/v1/evaluations/"):
+        return
     expected = os.getenv("API_TOKEN")
-    if expected:
+    if expected and not hosted():
         import secrets
 
-        if not secrets.compare_digest(authorization or "", f"Bearer {expected}"):
-            raise HTTPException(401, "Bearer token required")
+        if secrets.compare_digest(authorization or "", f"Bearer {expected}"):
+            return
+        raise HTTPException(401, "Bearer token required")
+    if enabled("LEGACY_LOCAL_OPEN") and not production():
+        return  # Explicit trusted-local compatibility only; never enabled in production.
+    current_admin(request, mutation=request.method not in {"GET", "HEAD", "OPTIONS"})
 
 
-app = FastAPI(title="dockument.ai", version="0.1.0", dependencies=[Depends(authorize)])
+app = FastAPI(title="dockument.ai", version="3.0.0", dependencies=[Depends(authorize)])
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
-    allow_methods=["GET", "POST", "PATCH", "DELETE"],
-    allow_headers=["Authorization", "Content-Type"],
+    allow_origins=[
+        os.getenv("APP_BASE_URL", "http://localhost:3000"),
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+    ]
+    if not production()
+    else [os.getenv("APP_BASE_URL", "")],
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allow_headers=["Authorization", "Content-Type", "X-CSRF-Token"],
 )
+app.include_router(control_router)
 PREFIX = "/api/v1"
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_request(request: Request, error: RequestValidationError):
+    # FastAPI's default errors can echo body values, including a malformed secret field.
+    return JSONResponse(
+        status_code=422,
+        content={
+            "detail": "Invalid request data",
+            "errors": [{"location": list(item["loc"]), "type": item["type"]} for item in error.errors()],
+        },
+    )
+
+
+@app.middleware("http")
+async def bounded_control_requests(request: Request, call_next):
+    limit = 4 * 1024**2 if hosted() else 21 * 1024**2
+    try:
+        if int(request.headers.get("content-length", "0")) > limit:
+            return JSONResponse(status_code=413, content={"detail": "Request exceeds configured size limit"})
+    except ValueError:
+        return JSONResponse(status_code=400, content={"detail": "Invalid content length"})
+    response = await call_next(request)
+    if request.url.path.startswith(("/api/v1/admin/", "/api/v1/auth/", "/api/v1/public/")):
+        response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 def get_document(db, identifier):
@@ -77,14 +139,19 @@ def document_payload(db, doc):
 
 @app.get(PREFIX + "/health")
 def health():
-    return {"status": "ok", "version": "0.1.0"}
+    return {"status": "ok", "version": "3.0.0"}
 
 
 @app.get(PREFIX + "/readiness")
 def readiness():
     with Session() as db:
         db.execute(select(1))
-    return {"database": True, "ollama_model": OllamaProvider().available()}
+    return {
+        "database": True,
+        "durable_database": os.getenv("DATABASE_URL", "").startswith("postgresql"),
+        "administrator_ready": admin_readiness()[0],
+        "inference": "online providers; explicit connection test required",
+    }
 
 
 @app.get(PREFIX + "/capabilities")
@@ -93,10 +160,10 @@ def capabilities():
 
     return {
         "features": FEATURES,
-        "providers": ["baseline", "ollama"],
+        "providers": ["baseline", "gemini", "groq", "openrouter"],
         "parsers": ["auto", "pypdf", "docling"],
         "docling_installed": importlib.util.find_spec("docling") is not None,
-        "mode": "local-single-user",
+        "mode": os.getenv("DEPLOYMENT_MODE", "local"),
         "max_bytes": MAX_BYTES,
         "max_pages": 100,
     }
@@ -182,17 +249,40 @@ def pages(identifier: str):
 
 class ProcessInput(BaseModel):
     parser: Literal["auto", "pypdf", "docling"] = "auto"
-    provider: Literal["baseline", "ollama"] = "ollama"
+    provider: Literal["baseline", "gemini", "groq", "openrouter"] = "baseline"
     retry: bool = False
+    consent: bool = False
+    model: str | None = None
 
 
 @app.post(PREFIX + "/documents/{identifier}/process", status_code=202)
 def process(identifier: str, config: ProcessInput):
+    if hosted():
+        raise HTTPException(
+            409, "Use bounded admin benchmark units or the transient BYOK workspace on Vercel"
+        )
+    settings = get_settings()
+    model = config.model or settings["model"]
+    metadata = {}
+    if config.provider != "baseline":
+        if not config.consent or not model:
+            raise HTTPException(422, "Select a model and explicitly consent to provider transmission")
+        provider = None
+        try:
+            provider = OnlineProvider(config.provider, credential(config.provider, "admin"))
+            metadata = provider.enforce_model(model, provider.discover(), settings["approved_free_models"])
+        except ProviderError as exc:
+            raise HTTPException(422, exc.code.replace("_", " ")) from None
+        finally:
+            if provider:
+                provider.close()
     configuration = {
         "parser": config.parser,
         "provider": config.provider,
-        "model": os.getenv("OLLAMA_MODEL", "qwen2.5:0.5b") if config.provider == "ollama" else None,
-        "model_digest": OllamaProvider().digest() if config.provider == "ollama" else None,
+        "model": model if config.provider != "baseline" else None,
+        "extraction": settings["extraction"],
+        "consent": config.consent,
+        "model_metadata": metadata,
     }
     with Session.begin() as db:
         doc = get_document(db, identifier)
@@ -327,7 +417,7 @@ def schema():
                 **c,
                 "support": {
                     "baseline": c["name"] in BASELINE_TERMS,
-                    "ollama": "experimental",
+                    "online": "source-ID selection; semantic quality requires review",
                     "scope": "source-backed evidence excerpts; human review required",
                 },
             }

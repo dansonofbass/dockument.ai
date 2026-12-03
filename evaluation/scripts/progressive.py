@@ -6,7 +6,7 @@ from resumable import COUNTS, run
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--provider", choices=["baseline", "ollama"], default="baseline")
+    parser.add_argument("--provider", choices=["baseline"], default="baseline")
     parser.add_argument(
         "--profiles", nargs="+", choices=COUNTS, default=["smoke", "development", "extended", "heldout"]
     )

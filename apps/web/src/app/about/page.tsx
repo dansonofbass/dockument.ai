@@ -4,7 +4,7 @@ export default function About() {
       <p className="eyebrow">ABOUT DOCKUMENT.AI</p>
       <h1 className="page-title">Built around the source.</h1>
       <p>
-        dockument.ai is a local-first contract intelligence project. It connects
+        dockument.ai is an evidence-backed contract intelligence project. It connects
         structured findings to verifiable source text and keeps human review
         separate from machine predictions.
       </p>
@@ -12,8 +12,8 @@ export default function About() {
       <p>
         The deterministic baseline covers a limited set of categories. The
         registry describes all 41 CUAD categories; registry coverage is not
-        evidence of extraction accuracy. Real local Ollama, Docling/Tesseract
-        OCR and PostgreSQL flows are verified within the documented scope.
+        evidence of extraction accuracy. Historical local Qwen, self-hosted Docling/Tesseract
+        OCR and PostgreSQL flows have documented verification reports. New online providers require configured keys for genuine verification.
         Model quality and broader contract evaluation remain experimental.
       </p>
       <h2>Licenses and attribution</h2>
@@ -24,7 +24,7 @@ export default function About() {
         here. Demo contracts are original synthetic fixtures.
       </p>
       <p>
-        Qwen2.5 0.5B is the verified local Apache-2.0 model. Docling and its
+        Historical Qwen2.5 0.5B results used an Apache-2.0 model; local language inference is retired. Docling and its
         optional model assets have separate notices recorded in the repository.
         Ubuntu and Ubuntu Mono use the Ubuntu Font Licence. FUNSD
         is disabled and is not downloaded or redistributed.

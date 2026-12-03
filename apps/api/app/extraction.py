@@ -98,7 +98,7 @@ def extract(
             raise InterruptedError("Job cancelled")
         if progress:
             progress(f"extracting:{category['name']}", i, len(registry))
-        method = "ollama" if provider else "deterministic-v1"
+        method = "online-quote-compatibility" if provider else "deterministic-v1"
         selected = retrieve(candidates, category["name"] + " " + " ".join(category["terms"]))
         quotes = []
         if provider and selected:
@@ -110,7 +110,7 @@ def extract(
                         category=category["id"],
                         status="validation_failed",
                         method=method,
-                        warning="Local model output failed JSON schema validation; no value accepted",
+                        warning="Model output failed JSON schema validation; no value accepted",
                     )
                 )
                 continue
@@ -126,7 +126,13 @@ def extract(
         for quote in dict.fromkeys(quotes):
             evidence = verify(doc, quote)
             if evidence:
-                values.append(Value(raw_value=quote, normalized_value=normalize_value(category["name"], quote), evidence=evidence))
+                values.append(
+                    Value(
+                        raw_value=quote,
+                        normalized_value=normalize_value(category["name"], quote),
+                        evidence=evidence,
+                    )
+                )
             else:
                 rejected += 1
         status: Literal["found", "not_found", "validation_failed", "unsupported"] = (

@@ -5,24 +5,7 @@ import { API, download, request } from "@/lib/api";
 import type { Document, Extraction, Evidence } from "@/lib/types";
 import PdfViewer from "./pdf-viewer";
 export default function ReviewWorkspace() {
-  return process.env.NEXT_PUBLIC_DEMO_ONLY === "1" ? (
-    <PublicReview />
-  ) : (
-    <LocalReview />
-  );
-}
-function PublicReview() {
-  if (process.env.NEXT_PUBLIC_DEMO_ONLY === "1")
-    return (
-      <div className="wrap section">
-        <h1 className="page-title">Local workspace required.</h1>
-        <p>
-          Private document review is disabled in hosted sample mode. Follow the
-          local setup guide.
-        </p>
-      </div>
-    );
-  return null;
+  return <LocalReview />;
 }
 function LocalReview() {
   const id = useSearchParams().get("id");
@@ -30,7 +13,8 @@ function LocalReview() {
   const [results, setResults] = useState<Extraction[]>([]);
   const [error, setError] = useState("");
   const [starting, setStarting] = useState(false);
-  const [provider, setProvider] = useState("ollama");
+  const [provider, setProvider] = useState("baseline");
+  const [transmissionConsent, setTransmissionConsent] = useState(false);
   const [parser, setParser] = useState("auto");
   const [page, setPage] = useState(1);
   const [zoom, setZoom] = useState(100);
@@ -65,10 +49,7 @@ function LocalReview() {
   useEffect(() => {
     if (!id) return;
     let url = "";
-    const token = sessionStorage.getItem("dockument-token");
-    fetch(API + "/documents/" + id + "/file", {
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
-    })
+    fetch(API + "/documents/" + id + "/file", { credentials: "same-origin" })
       .then(async (r) => {
         if (!r.ok) throw Error("Could not load PDF");
         url = URL.createObjectURL(await r.blob());
@@ -84,7 +65,12 @@ function LocalReview() {
     try {
       await request("/documents/" + id + "/process", {
         method: "POST",
-        body: JSON.stringify({ provider, parser, retry: true }),
+        body: JSON.stringify({
+          provider,
+          parser,
+          retry: true,
+          consent: transmissionConsent,
+        }),
       });
       await load();
     } catch (e) {
@@ -119,7 +105,9 @@ function LocalReview() {
             value={provider}
             onChange={(e) => setProvider(e.target.value)}
           >
-            <option value="ollama">Local Ollama</option>
+            <option value="gemini">Gemini</option>
+            <option value="groq">Groq</option>
+            <option value="openrouter">OpenRouter</option>
             <option value="baseline">Deterministic baseline</option>
           </select>
         </label>
@@ -153,6 +141,17 @@ function LocalReview() {
           </button>
         )}
       </div>
+      {provider !== "baseline" && (
+        <label className="consent">
+          <input
+            type="checkbox"
+            checked={transmissionConsent}
+            onChange={(e) => setTransmissionConsent(e.target.checked)}
+          />
+          I consent to sending document evidence to the selected online provider
+          and model configured in admin settings.
+        </label>
+      )}
       {starting ? (
         <p className="notice" role="status">
           Starting processing…

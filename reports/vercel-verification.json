@@ -1,0 +1,58 @@
+{
+  "base_url": "https://dockument-ai.vercel.app",
+  "provider_generation_verified": false,
+  "checks": [
+    {
+      "path": "/",
+      "status": 200
+    },
+    {
+      "path": "/documents",
+      "status": 200
+    },
+    {
+      "path": "/admin/login",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/readiness",
+      "status": 200,
+      "data": {
+        "database": true,
+        "durable_database": true,
+        "administrator_ready": false,
+        "inference": "online providers; explicit connection test required"
+      }
+    },
+    {
+      "path": "/api/v1/public/policy",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/admin/settings",
+      "status": 503,
+      "data": {
+        "detail": "Configure ADMIN_PASSWORD_HASH and AUTH_SECRET"
+      }
+    },
+    {
+      "path": "/admin",
+      "status": 307,
+      "location": "/admin/login"
+    },
+    {
+      "path": "/api/v1/public/parse",
+      "status": 200,
+      "pages": 2,
+      "no_provider_transmission": true
+    },
+    {
+      "path": "/api/v1/public/extract missing key",
+      "status": 422
+    }
+  ]
+}

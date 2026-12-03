@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "dockument.ai — Read the contract. Keep the evidence.",
   description:
-    "Local-first contract intelligence with verifiable source evidence.",
+    "Contract intelligence with online providers and verifiable source evidence.",
   icons: { icon: "/brand/favicon.svg" },
 };
 export default function Layout({
@@ -41,7 +41,7 @@ export default function Layout({
             </Link>
             <p>Read the contract. Keep the evidence.</p>
             <small>
-              Local-first software. Human judgment stays in the loop.
+              Evidence-backed review. Human judgment stays in the loop.
             </small>
           </div>
           <div>
@@ -49,6 +49,7 @@ export default function Layout({
             <Link href="/docs/architecture">Architecture</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/about">About & licenses</Link>
+            <Link href="/admin/login">Admin</Link>
           </div>
           <div>
             <Link href="/playground">Sample playground</Link>

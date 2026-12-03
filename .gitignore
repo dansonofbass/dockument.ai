@@ -1,4 +1,4 @@
-.venv/
+﻿.venv/
 .cache/
 node_modules/
 .next/
@@ -25,3 +25,5 @@ data/processed/
 *.db
 test-results/
 playwright-report/
+apps/api/app/assets/
+.vercel/

@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import path from "node:path";
+import {ownerLogin} from "./support";
 test("landing, sample evidence and export", async ({ page }, testInfo) => {
   await page.goto("/");
   await expect(
@@ -29,7 +30,8 @@ test("landing, sample evidence and export", async ({ page }, testInfo) => {
   });
 });
 test("upload, process, review and export", async ({ page }) => {
-  await page.goto("/documents");
+  await ownerLogin(page);
+  await page.goto("/admin/documents");
   const registration = page.waitForResponse(response => response.request().method() === "POST" && response.url().endsWith("/api/v1/documents"));
   await page
     .locator("input[type=file]")

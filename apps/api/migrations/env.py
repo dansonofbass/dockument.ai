@@ -1,11 +1,10 @@
-import os
-
 from alembic import context
-from app.db import Base
+from app import control_db  # noqa: F401 - register control-plane migration metadata
+from app.db import DATABASE_URL, Base
 from sqlalchemy import engine_from_config, pool
 
 config = context.config
-config.set_main_option("sqlalchemy.url", os.getenv("DATABASE_URL", "sqlite:///./runtime/dockument.db"))
+config.set_main_option("sqlalchemy.url", DATABASE_URL.replace("%", "%%"))
 if context.is_offline_mode():
     context.configure(
         url=config.get_main_option("sqlalchemy.url"), target_metadata=Base.metadata, literal_binds=True

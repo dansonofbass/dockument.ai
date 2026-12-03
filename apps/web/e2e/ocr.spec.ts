@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import path from "node:path";
+import {ownerLogin} from "./support";
 test("real scanned PDF, durable OCR and geometry navigation", async ({
   page,
 }, testInfo) => {
@@ -8,7 +9,8 @@ test("real scanned PDF, durable OCR and geometry navigation", async ({
     "Requires native Docling/Tesseract services and local models",
   );
   test.setTimeout(180000);
-  await page.goto("/documents");
+  await ownerLogin(page);
+  await page.goto("/admin/documents");
   await page
     .locator("input[type=file]")
     .setInputFiles(
