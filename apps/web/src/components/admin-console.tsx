@@ -585,11 +585,18 @@ export function AdminConsole({
                   })
                 }
               >
-                {["bm25", "keyword", "structure"].map((s) => (
+                  {["bm25", "keyword", "structure", "hybrid", "heading", "expanded", "neighbors"].map((s) => (
                   <option key={s}>{s}</option>
                 ))}
               </select>
             </label>
+              <label>
+                Evidence selection
+                <select value={settings.extraction.evidence_method} onChange={(e) => setSettings({...settings, extraction: {...settings.extraction, evidence_method:e.target.value}})}>
+                  <option value="source_ids">Whole source blocks (legacy)</option>
+                  <option value="source_spans">Exact anchored spans (experimental)</option>
+                </select>
+              </label>
             {(
               [
                 "context_chars",

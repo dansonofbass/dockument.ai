@@ -52,6 +52,7 @@ export default function AdminDocuments() {
     [selected, setSelected] = useState<string[]>([]),
     [consent, setConsent] = useState(false),
     [ack, setAck] = useState(false),
+    [precise, setPrecise] = useState(true),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [notice, setNotice] = useState(""),
@@ -162,14 +163,14 @@ export default function AdminDocuments() {
           categories: selected,
           extraction: {
             strategy: "retrieval_grouped",
-            retrieval: "bm25",
+            retrieval: precise ? "hybrid" : "bm25",
             context_chars: 10000,
-            output_tokens: 1536,
-            group_size: 12,
+            output_tokens: precise ? 2048 : 1536,
+            group_size: precise ? 4 : 12,
             temperature: 0,
             timeout_seconds: 45,
             concurrency: 1,
-            evidence_method: "source_ids",
+            evidence_method: precise ? "source_spans" : "source_ids",
           },
           max_requests: 100,
           max_tokens: 1000000,
@@ -332,6 +333,11 @@ export default function AdminDocuments() {
             ))}
           </select>
         </label>
+        <label className="consent">
+          <input type="checkbox" checked={precise} disabled={busy} onChange={(e) => {setPrecise(e.target.checked);setConsent(false);}} />
+          Exact evidence spans with category-balanced retrieval (experimental)
+        </label>
+        <p>Precise mode uses smaller groups to preserve clause qualifiers within bounded output limits. Saved runs retain their frozen configuration; machine agreement is not ground truth.</p>
         <label className="consent">
           <input
             type="checkbox"

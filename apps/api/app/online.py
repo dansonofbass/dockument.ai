@@ -90,6 +90,7 @@ class Generation:
     retries: int
     rate_limit: dict
     cost: float | None = None
+    structured_output_mode: str = "native_schema"
 
 
 class OnlineProvider:
@@ -315,15 +316,19 @@ class OnlineProvider:
             resolved: str | None
             upstream: str | None
             if self.provider == "gemini":
-                payload = {
+                # Nested anchor schemas can stall the provider grammar compiler.
+                # JSON mode retains strict downstream schema and source validation.
+                native_schema = structured and "Segment" not in schema.get("$defs", {})
+                payload: dict = {
                     "contents": [{"role": "user", "parts": [{"text": prompt}]}],
                     "generationConfig": {
                         "temperature": temperature,
                         "maxOutputTokens": output_tokens,
                         "responseMimeType": "application/json",
-                        "responseJsonSchema": gemini_wire_schema(schema),
                     },
                 }
+                if native_schema:
+                    payload["generationConfig"]["responseJsonSchema"] = gemini_wire_schema(schema)
                 data, requests, rate = self.request(
                     "POST", "/models/" + model + ":generateContent", payload, deadline
                 )
@@ -339,6 +344,8 @@ class OnlineProvider:
                     "output_tokens": usage.get("candidatesTokenCount"),
                     "total_tokens": usage.get("totalTokenCount"),
                 }
+                if (data.get("candidates") or [{}])[0].get("finishReason") == "MAX_TOKENS":
+                    raise ProviderError("output_token_limit")
             else:
                 response_format = (
                     {
@@ -405,6 +412,10 @@ class OnlineProvider:
                 requests - 1,
                 rate,
                 cost if isinstance(cost, (float, int)) else None,
+                "json_app_validated"
+                if (self.provider == "gemini" and not native_schema)
+                or (self.provider != "gemini" and not structured)
+                else "native_schema",
             )
         except ProviderError as exc:
             exc.requests = self.generation_attempts

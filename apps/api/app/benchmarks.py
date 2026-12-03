@@ -102,11 +102,21 @@ def create(config: BenchmarkCreate):
         **config.model_dump(),
         "dataset_sha256": dataset_hash,
         "registry_sha256": hashlib.sha256(REGISTRY.read_bytes()).hexdigest(),
-        "prompt_version": PROMPT_VERSION,
+        "prompt_version": "exact-anchors-v4-balanced"
+        if config.extraction.evidence_method == "source_spans"
+        else PROMPT_VERSION,
         "implementation_sha256": hashlib.sha256(
             b"".join(
                 (Path(__file__).parent / name).read_bytes()
-                for name in ["online.py", "selections.py", "retrieval.py", "normalization.py", "scoring.py"]
+                for name in [
+                    "online.py",
+                    "selections.py",
+                    "retrieval.py",
+                    "quality_retrieval.py",
+                    "precise_selection.py",
+                    "normalization.py",
+                    "scoring.py",
+                ]
             )
         ).hexdigest(),
         "settings_version": get_settings()["version"],
@@ -384,7 +394,7 @@ def step(identifier):
                 generation = provider.generate(
                     model,
                     request_prompt,
-                    selection_schema(category_ids),
+                    selection_schema(category_ids, config.evidence_method),
                     config.output_tokens,
                     config.temperature,
                     metadata["structured_output"],
@@ -415,6 +425,7 @@ def step(identifier):
             },
             "generation": {
                 "requested_model": generation.requested_model,
+                "structured_output_mode": generation.structured_output_mode,
                 "resolved_model": generation.resolved_model,
                 "upstream_provider": generation.upstream_provider,
                 "usage": generation.usage,

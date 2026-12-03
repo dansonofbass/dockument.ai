@@ -1,3 +1,7 @@
+# Quality optimization update —2026-12-03
+
+See [Phase1 quality](PHASE1_QUALITY.md). Gemini frozen baseline and matching Qwen baseline completed; exact-anchor/hybrid Qwen smoke improved to73.42%presenceF1/47.16%positiveTokenF1. Larger online validation, private reprocessing and release verification are in progress; free-quota/provider failures are preserved. Historical115private files remain byte-identical. Phase1 is not marked complete.
+
 # Current acceptance ledger — 2026-12-03
 
 The eligibility fix, public recovery workflow and dedicated durable owner document workspace are implemented. All three configured providers authenticated and generated real structured source-backed outputs. The two owner-supplied PDFs were evaluated privately with all three providers; no source, predictions or private comparison metrics are published here.

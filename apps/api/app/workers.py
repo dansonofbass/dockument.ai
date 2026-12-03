@@ -32,7 +32,9 @@ def cache_key(checksum: str, config: dict) -> str:
         "parser": "pypdf-v1/docling-geometry-v2",
         "chunking": "paragraph-1400-180-v1",
         "retrieval": "bm25-v1",
-        "prompt": PROMPT_VERSION,
+        "prompt": "exact-anchors-v4-balanced"
+        if config.get("extraction", {}).get("evidence_method") == "source_spans"
+        else PROMPT_VERSION,
         "implementation": hashlib.sha256(
             b"".join(
                 (Path(__file__).parent / name).read_bytes()
@@ -43,6 +45,8 @@ def cache_key(checksum: str, config: dict) -> str:
                     "providers.py",
                     "online.py",
                     "selections.py",
+                    "quality_retrieval.py",
+                    "precise_selection.py",
                     "eligibility.py",
                     "schemas.py",
                     "normalization.py",
@@ -146,7 +150,7 @@ def run_once() -> bool:
                     answer = provider.generate(
                         config["model"],
                         text,
-                        selection_schema(ids),
+                        selection_schema(ids, options.evidence_method),
                         options.output_tokens,
                         options.temperature,
                         config.get("model_metadata", {}).get("structured_output", False),

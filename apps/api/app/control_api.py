@@ -493,7 +493,7 @@ def public_extract(request: Request, payload: PublicExtract):
         result = client.generate(
             payload.model,
             text,
-            selection_schema(payload.category_ids),
+            selection_schema(payload.category_ids, payload.config.evidence_method),
             payload.config.output_tokens,
             payload.config.temperature,
             metadata["structured_output"],
@@ -509,6 +509,7 @@ def public_extract(request: Request, payload: PublicExtract):
         return {
             "results": [v.model_dump() for v in values],
             "requested_model": result.requested_model,
+            "structured_output_mode": result.structured_output_mode,
             "resolved_model": result.resolved_model,
             "upstream_provider": result.upstream_provider,
             "usage": result.usage,
@@ -518,6 +519,7 @@ def public_extract(request: Request, payload: PublicExtract):
             "rate_limit": result.rate_limit,
             "cost": result.cost,
             "storage": "transient; not persisted",
+            "configuration": payload.config.model_dump(),
             "source_scope": {
                 "included_blocks": len(supplied),
                 "available_blocks": sum(len(p.blocks) for p in payload.document.pages),

@@ -31,6 +31,7 @@ type Batch = {
   usage: Record<string, number | null>;
   requested_model: string;
   resolved_model: string | null;
+  configuration?: Record<string, unknown>;
 };
 
 export default function ByokWorkspace() {
@@ -52,6 +53,8 @@ export default function ByokWorkspace() {
   const [notice, setNotice] = useState("");
   const [results, setResults] = useState<Extraction[]>([]);
   const [batches, setBatches] = useState<Batch[]>([]);
+  const [precise, setPrecise] = useState(true);
+  const [retrySize, setRetrySize] = useState(8);
   const [failedBatches, setFailedBatches] = useState<{message: string; measurement?: ApiError["measurement"]}[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [reviewCategory, setReviewCategory] = useState("");
@@ -148,10 +151,10 @@ export default function ByokWorkspace() {
     );
     const pending = selected.filter((id) => !completed.has(id));
     try {
-      for (let i = 0; i < pending.length; i += 8) {
+      for (let i = 0; i < pending.length; i += retrySize) {
         if (controller.signal.aborted) break;
         setNotice(
-          `Validating and submitting remaining categories ${i + 1}–${Math.min(i + 8, pending.length)} of ${pending.length}. Completed batches are preserved.`,
+          `Validating and submitting remaining categories ${i + 1}–${Math.min(i + retrySize, pending.length)} of ${pending.length}. Completed batches are preserved.`,
         );
         const batch = await request<Batch>("/public/extract", {
           method: "POST",
@@ -161,17 +164,17 @@ export default function ByokWorkspace() {
             api_key: key,
             model,
             document,
-            category_ids: pending.slice(i, i + 8),
+            category_ids: pending.slice(i, i + retrySize),
             config: {
               strategy: "retrieval_grouped",
-              retrieval: "bm25",
-              context_chars: provider === "groq" ? 10000 : 14000,
-              output_tokens: provider === "groq" ? 1536 : 2048,
+              retrieval: precise ? "hybrid" : "bm25",
+              context_chars: precise || provider === "groq" ? 10000 : 14000,
+              output_tokens: precise ? (provider === "groq" ? 2048 : 4096) : (provider === "groq" ? 1536 : 2048),
               temperature: 0,
-              group_size: 8,
+              group_size: retrySize,
               timeout_seconds: 60,
               concurrency: 1,
-              evidence_method: "source_ids",
+              evidence_method: precise ? "source_spans" : "source_ids",
             },
             consent: true,
             free_tier_acknowledged: true,
@@ -187,6 +190,7 @@ export default function ByokWorkspace() {
       );
     } catch (e) {
       if (!controller.signal.aborted) {
+        if (e instanceof ApiError && ["output_token_limit", "provider_context_or_token_limit"].includes(e.measurement?.code || "")) setRetrySize((previous) => Math.max(1, Math.floor(previous / 2)));
         setFailedBatches((previous) => [...previous, {message: (e as Error).message, measurement: e instanceof ApiError ? e.measurement : undefined}]);
         setError((e as Error).message);
         setNotice(
@@ -222,6 +226,7 @@ export default function ByokWorkspace() {
                 seconds: b.seconds,
                 usage: b.usage,
                 source_scope:b.source_scope,
+                configuration: b.configuration,
               })),
             },
             null,
@@ -430,6 +435,11 @@ export default function ByokWorkspace() {
       </section>
       <section className="admin-card">
         <h2>3. Authorize extraction</h2>
+        <label className="consent">
+          <input type="checkbox" checked={precise} disabled={busy || results.length > 0} onChange={(e) => {setPrecise(e.target.checked);setConsent(false);setRetrySize(8);}} />
+          Exact evidence spans with category-balanced retrieval (experimental)
+        </label>
+        <p>Groups fragments belonging to one answer and verifies exact source anchors. It can use more tokens; semantic correctness still requires review. Existing results keep their original configuration. After an output-limit error, Retry uses smaller remaining batches.</p>
         <label>
           Official CUAD categories
           <select

@@ -1,3 +1,7 @@
+## Extraction quality update —2026-12-03
+
+See [Phase1 quality optimization](PHASE1_QUALITY.md). The frozen Gemini baseline is now complete and Qwen has a matching complete baseline. New Qwen exact-anchor/hybrid smoke measured73.42%presenceF1/47.16%positiveTokenF1. Older partial-run and test-count notes below describe the preceding release. Larger validation/private reprocessing and the new release record are being finalized.
+
 # Contract extraction follow-up — 2026-12-03
 
 The original free-tier rejection is fixed by shared versioned documented model eligibility plus explicit account acknowledgement. See [root cause and policy](FREE_TIER_ELIGIBILITY.md). Public discovery and generation use only the caller’s credential; owner keys remain server-only.
