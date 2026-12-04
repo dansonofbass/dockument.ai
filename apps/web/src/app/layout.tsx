@@ -1,70 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Navigation } from "@/components/navigation";
 import "./globals.css";
 export const metadata: Metadata = {
-  title: "dockument.ai — Read the contract. Keep the evidence.",
-  description:
-    "Contract intelligence with online providers and verifiable source evidence.",
+  metadataBase: new URL("https://dockument.ai"),
+  title: { default: "dockument.ai — Private Offline Contract Intelligence", template: "%s | dockument.ai" },
+  description: "Explore privacy-first contract intelligence, evidence-grounded extraction, structured legal insights, and local deployment with dockument.ai.",
   icons: { icon: "/brand/favicon.svg" },
 };
-export default function Layout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
-  return (
-    <html lang="en">
-      <body>
-        <a className="skip" href="#main">
-          Skip to content
-        </a>
-        <header>
-          <Link href="/" className="brand">
-            <img src="/brand/logo-mark.svg" alt="" width="32" height="32" />
-            dockument<span>.ai</span>
-          </Link>
-          <nav aria-label="Main">
-            <Link href="/#product">Product</Link>
-            <Link href="/playground">Playground</Link>
-            <Link href="/docs">Documentation</Link>
-            <Link href="/evaluations">Evaluation</Link>
-            <Link href="/roadmap">Roadmap</Link>
-            <a href="https://github.com/dansonofbass/dockument.ai">GitHub</a>
-          </nav>
-          <Link className="button small" href="/documents">
-            Open workspace
-          </Link>
-        </header>
-        <main id="main">{children}</main>
-        <footer>
-          <div>
-            <Link className="brand" href="/">
-              dockument<span>.ai</span>
-            </Link>
-            <p>Read the contract. Keep the evidence.</p>
-            <small>
-              Evidence-backed review. Human judgment stays in the loop.
-            </small>
-          </div>
-          <div>
-            <Link href="/docs">Documentation</Link>
-            <Link href="/docs/architecture">Architecture</Link>
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/about">About & licenses</Link>
-            <Link href="/admin/login">Admin</Link>
-          </div>
-          <div>
-            <Link href="/playground">Sample playground</Link>
-            <Link href="/evaluations">Evaluation</Link>
-            <Link href="/roadmap">Roadmap</Link>
-            <a href="https://github.com/dansonofbass/dockument.ai">
-              GitHub repository
-            </a>
-          </div>
-          <p className="footnote">
-            CUAD category definitions © The Atticus Project, CC BY 4.0.
-            Synthetic sample documents. Not legal advice.
-          </p>
-        </footer>
-      </body>
-    </html>
-  );
+export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en"><body><a className="skip" href="#main">Skip to content</a><Navigation /><main id="main">{children}</main><footer className="wrap site-footer"><div className="footer-lead"><Link className="brand" href="/"><img src="/brand/logo-mark.svg" width="30" height="30" alt="" />dockument<span>.ai</span></Link><p>Your contracts. Your infrastructure.<br />Your control.</p><small>Built by <a href="https://thevel0per.dev">Danial Farahbakhshi</a>.</small></div><div><span className="eyebrow">EXPLORE</span><Link href="/#product">Product</Link><Link href="/demo">Interactive demo</Link><Link href="/#architecture">Architecture</Link><Link href="/#performance">Performance</Link></div><div><span className="eyebrow">RESOURCES</span><Link href="/docs">Documentation</Link><Link href="/early-access">Early access & contact</Link><a href="https://github.com/dansonofbass/dockument.ai">GitHub repository</a><a href="https://thevel0per.dev">Developer portfolio</a></div><div><span className="eyebrow">DETAILS</span><Link href="/privacy">Privacy policy</Link><Link href="/terms">Terms of use</Link><Link href="/docs/releases">Release information</Link></div><p className="footer-bottom">© 2026 dockument.ai · Synthetic, precomputed demonstration. Not legal advice.<span>CUAD definitions © The Atticus Project · CC BY 4.0</span></p></footer></body></html>;
 }

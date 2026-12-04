@@ -113,3 +113,6 @@ Implementation0e2986a pushed; GitHub Verify47012102179 passed both jobs. Git-lin
 
 ## 2026-12-04 — public showcase separation
 Inspected Next.js routes/proxy, FastAPI authorization/control plane, SQLAlchemy models, Alembic, tests, assets and Vercel Services configuration. Preserved parsers, OCR, providers, evaluations, private artifacts and root environment. Closed public engine routes at both proxy and backend. Legacy route pages redirect or return not found. Browser/build verification pending. GitHub profile confirms existing configured email and repository owner; commit author display name uses Danial Farahbakhshi without changing local Git configuration.
+
+### Landing experience
+Implemented responsive charcoal/red-orange product presentation, original SVG brand, self-hosted Ubuntu and Ubuntu Mono, accessible mobile navigation, evidence illustration and explicit intended offline architecture/release boundary. No deployment or inference executed.
