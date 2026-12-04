@@ -116,3 +116,6 @@ Inspected Next.js routes/proxy, FastAPI authorization/control plane, SQLAlchemy 
 
 ### Landing experience
 Implemented responsive charcoal/red-orange product presentation, original SVG brand, self-hosted Ubuntu and Ubuntu Mono, accessible mobile navigation, evidence illustration and explicit intended offline architecture/release boundary. No deployment or inference executed.
+
+### Deterministic demonstration
+Added typed synthetic three-page software agreement, authored HTML coordinates (not inferred PDF geometry), predefined findings, stage reducer, source/result navigation, zoom/search, pause/replay/step, JSON/report downloads and append-only browser-session reviews. No provider calls. React quality guidance applied. Browser verification pending.
