@@ -22,6 +22,7 @@ from .control_api import router as control_router
 from .control_db import BenchmarkRun, PrivateDocumentFile
 from .db import Document, Job, Result, Review, Session
 from .domains.extensions import FEATURES
+from .early_access import router as early_access_router
 from .online import OnlineProvider, ProviderError, credential
 from .parsing import MAX_BYTES, inspect_pdf
 from .registry import ROOT, categories
@@ -80,6 +81,7 @@ app.add_middleware(
     allow_headers=["Authorization", "Content-Type", "X-CSRF-Token"],
 )
 app.include_router(control_router)
+app.include_router(early_access_router)
 PREFIX = "/api/v1"
 
 
@@ -103,6 +105,14 @@ async def bounded_control_requests(request: Request, call_next):
         "/api/v1/health", "/api/v1/early-access"
     }:
         return JSONResponse(status_code=410, content={"detail": "Analysis is unavailable on the public showcase"})
+    if request.url.path == "/api/v1/early-access":
+        chunks, size = [], 0
+        async for chunk in request.stream():
+            size += len(chunk)
+            if size > 16 * 1024:
+                return JSONResponse(status_code=413, content={"detail": "Submission is too large"})
+            chunks.append(chunk)
+        request._body = b"".join(chunks)
     limit = 4 * 1024**2 if hosted() else 21 * 1024**2
     try:
         if int(request.headers.get("content-length", "0")) > limit:
@@ -110,7 +120,7 @@ async def bounded_control_requests(request: Request, call_next):
     except ValueError:
         return JSONResponse(status_code=400, content={"detail": "Invalid content length"})
     response = await call_next(request)
-    if request.url.path.startswith(("/api/v1/admin/", "/api/v1/auth/", "/api/v1/public/")):
+    if request.url.path.startswith(("/api/v1/admin/", "/api/v1/auth/", "/api/v1/public/", "/api/v1/early-access")):
         response.headers["Cache-Control"] = "no-store"
     return response
 

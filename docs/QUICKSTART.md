@@ -1,3 +1,5 @@
+> Historical/preserved V3 engineering guide. Public uploads, inference and administrator workflows are now disabled. Read [the showcase architecture](SHOWCASE_ARCHITECTURE.md) for the current public boundary. Offline distribution is not yet released.
+
 # V3 local quickstart
 
 From the repository root, use Python 3.12+ and Node 24+:

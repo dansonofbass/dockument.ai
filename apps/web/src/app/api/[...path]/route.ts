@@ -36,14 +36,24 @@ async function proxy(
     if (value) headers.set(name, value);
   }
   try {
-    const body = ["GET", "HEAD"].includes(request.method)
-      ? undefined
-      : await request.arrayBuffer();
-    if (body && body.byteLength > (process.env.VERCEL ? 4 : 21) * 1024 ** 2)
+    const reader = request.body?.getReader();
+    const chunks: Uint8Array[] = [];
+    let size = 0;
+    if (reader) {
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        size += value.byteLength;
+        if (size > 16 * 1024) { await reader.cancel(); break; }
+        chunks.push(value);
+      }
+    }
+    if (size > 16 * 1024)
       return Response.json(
         { detail: "Request exceeds deployment size limit" },
         { status: 413 },
       );
+    const body = Buffer.concat(chunks);
     const upstream = await fetch(destination, {
       method: request.method,
       headers,

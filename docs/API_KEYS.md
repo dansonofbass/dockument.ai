@@ -1,3 +1,5 @@
+> Historical/preserved V3 engineering guide. Public uploads, inference and administrator workflows are now disabled. Read [the showcase architecture](SHOWCASE_ARCHITECTURE.md) for the current public boundary. Offline distribution is not yet released.
+
 # API keys
 
 Owner keys belong only in the ignored root `.env` locally and server-side Secret variables in Vercel Production. Leave `.env.example` placeholders empty. Never use NEXT_PUBLIC, browser storage, source files, screenshots, URL parameters, logs or benchmark configuration for keys. The public BYOK key is a separate credential path.

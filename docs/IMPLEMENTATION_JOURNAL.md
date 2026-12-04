@@ -119,3 +119,6 @@ Implemented responsive charcoal/red-orange product presentation, original SVG br
 
 ### Deterministic demonstration
 Added typed synthetic three-page software agreement, authored HTML coordinates (not inferred PDF geometry), predefined findings, stage reducer, source/result navigation, zoom/search, pause/replay/step, JSON/report downloads and append-only browser-session reviews. No provider calls. React quality guidance applied. Browser verification pending.
+
+### Onboarding, documentation and evaluation
+Added private onboarding records and additive migration 0005, origin validation, 16 KiB streaming bounds, durable atomic per-peer/email throttles, consent, honeypot, generic duplicate acknowledgement and production fail-closed requirements. Added 16 technical documentation topics plus privacy/terms and centralized typed preliminary performance configuration. Supplied 89.54/92.67 scores yield 3.13 percentage points and 3.50% relative improvement; matched artifact verification remains pending. TypeScript, frontend lint, existing 2 unit tests and targeted Ruff passed; migration upgrade executed on disposable SQLite. Production build/browser checks in progress.

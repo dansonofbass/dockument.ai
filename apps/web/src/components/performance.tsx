@@ -1,0 +1,4 @@
+import { performance as p } from "@/lib/performance";
+export function PerformanceComparison() {
+  return <div className="performance-comparison"><p className="caption">{p.evaluationStatus}</p><div className="benchmark-bars">{[[p.baselineModel,p.baselineScore],[p.currentModel,p.currentScore]].map(([name,score]) => <div key={name}><div className="benchmark-label"><span>{name}</span><strong>{Number(score).toFixed(2)}% <small>{p.metric}</small></strong></div><div className="benchmark-track"><span style={{width:`${score}%`}} /></div></div>)}</div><p className="benchmark-delta"><strong>+{p.absoluteImprovement.toFixed(2)} percentage points</strong><span>{p.relativeImprovement?.toFixed(2)}% relative improvement</span></p><p className="caption">{p.provenance} This is not a final independent test result or general contract analysis accuracy.</p></div>;
+}

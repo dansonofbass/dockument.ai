@@ -1,11 +1,36 @@
 # dockument.ai
 
-Evidence-backed contract intelligence with Gemini, Groq and OpenRouter, a private administrator console, public BYOK, durable benchmarks and human review.
+Private contract intelligence. Built to run locally.
 
-V3 replaces local language inference. Native PDF parsing, optional self-hosted Docling/Tesseract OCR, PostgreSQL, all 510 CUAD alignments, official 408/102 split, 41 categories, deterministic baseline, immutable outputs, append-only review and JSON/CSV export remain supported. Source evidence is checked deterministically; semantic/legal correctness still requires human review.
+The public website is now a product showcase with a deterministic, synthetic contract demonstration. It accepts no contract uploads, exposes no inference or administrator workflows, and runs without AI provider credentials. Offline distribution is being prepared; the current repository does **not** contain a verified offline language-model release.
 
-Start with [Quickstart](docs/QUICKSTART.md), [Admin guide](docs/ADMIN_GUIDE.md), [API keys](docs/API_KEYS.md), [BYOK](docs/BYOK.md), [benchmarks](docs/MULTI_MODEL_BENCHMARKING.md), [environment](docs/ENVIRONMENT_VARIABLES.md) and [Vercel deployment](docs/VERCEL_DEPLOYMENT.md). Root `.env` is canonical, ignored and loaded locally. No API key or plaintext administrator password belongs in source. Production admin fails closed without strong secrets and durable PostgreSQL.
+## Current architecture
 
-The public sample is precomputed synthetic content. Online provider integration is not considered genuinely verified until real credentials complete generation/evidence checks. Hosted scanned OCR is unavailable; self-hosted OCR remains optional. Larger CUAD runs use the local online CLI and durable checkpoints; the full dataset is not deployed. See [status](docs/PROJECT_STATUS.md) and [delivery](docs/FINAL_DELIVERY.md) for measured results and current blockers.
+- **Public Next.js showcase:** product, architecture, preliminary evaluation, documentation, interactive demo, early access and contact. The proxy permits only POST early-access.
+- **FastAPI boundary:** showcase mode defaults on; production always enforces it. Only health and early-access routes are available. All analysis/control-plane paths return 410.
+- **Private onboarding:** additive Alembic migration 0005, existing PostgreSQL integration, origin validation, durable limits and consent. No public read/lookup endpoints. Missing production storage or strong secrets fails closed.
+- **Preserved engine:** native PDF parsing, optional Docling/Tesseract OCR, evidence validation, retrieval, deterministic baseline, approved online adapters, immutable results, append-only review, exports, job fencing and evaluation infrastructure. No local LLM download/startup path is introduced.
 
-The public GitHub repository and history are preserved. The existing ChatGPT Site is frozen and unchanged. MIT source; CUAD definitions/annotations © The Atticus Project, CC BY 4.0. Original contracts have separate rights. Ubuntu fonts use the Ubuntu Font Licence. Historical reports and prior architecture are preserved in Git and [archive](docs/archive/pre-v3/README.md). Forms and invoices remain disabled.
+See [showcase architecture](docs/SHOWCASE_ARCHITECTURE.md), [current status](docs/PROJECT_STATUS.md) and [implementation journal](docs/IMPLEMENTATION_JOURNAL.md). The website documentation at /docs distinguishes intended offline installation from actual source-development commands.
+
+## Development
+
+Configure the ignored root .env using .env.example placeholders. Never transfer it automatically to hosting. Keep SHOWCASE_ONLY=true for the showcase. Install core dependencies and migrate a local development database:
+
+```powershell
+python -m venv .venv
+.venv/Scripts/python -m pip install -r apps/api/requirements.lock
+.venv/Scripts/python -m pip install --no-deps -e apps/api
+.venv/Scripts/python -m alembic -c apps/api/alembic.ini upgrade head
+.venv/Scripts/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+# Another terminal
+cd apps/web
+npm.cmd ci
+npm.cmd run dev
+```
+
+Trusted engine developers may explicitly set SHOWCASE_ONLY=false on a nonproduction API, with existing authorization still required. The public frontend proxy remains closed. This is not an offline-model installer. Historical engineering guides describe the preserved V3 implementation and are labelled accordingly.
+
+New deployment targets remain Vercel (Services is beta). The existing ChatGPT Sites deployment is frozen. This work does not publish, transfer secrets or run inference.
+
+Source: MIT. CUAD category definitions © The Atticus Project, CC BY 4.0; original contracts have separate rights. Ubuntu fonts retain their license. Private datasets, checkpoints, historical predictions, reports and environment files remain preserved and uncommitted. Forms and invoices are disabled extension interfaces; FUNSD remains isolated pending license verification.

@@ -1,3 +1,5 @@
+> Historical/preserved V3 engineering guide. Public uploads, inference and administrator workflows are now disabled. Read [the showcase architecture](SHOWCASE_ARCHITECTURE.md) for the current public boundary. Offline distribution is not yet released.
+
 # Dedicated owner PDF workspace
 
 Use the existing /admin/login account. In Documents, test the selected server provider connection; no API key needs to be re-entered in this workspace. Pick eligible exact models and add them to the comparison (up to6). Read a bounded native PDF to store its bytes and canonical text privately in the database, then explicitly consent to provider transmission and account free-tier eligibility.

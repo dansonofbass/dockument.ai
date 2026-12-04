@@ -1,3 +1,5 @@
+> Historical/preserved V3 engineering guide. Public uploads, inference and administrator workflows are now disabled. Read [the showcase architecture](SHOWCASE_ARCHITECTURE.md) for the current public boundary. Offline distribution is not yet released.
+
 # Environment variables
 
 Root `.env` is the canonical local configuration, loaded automatically without overwriting nonempty process variables. `.env.example` contains placeholders only. Production/VERCEL does not load that file. Enter deployment values individually in Vercel Settings → Environment Variables; choose Production only for secrets. Environment edits require redeployment; database-backed model/settings edits do not.

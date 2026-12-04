@@ -1,3 +1,5 @@
+> Historical/preserved V3 engineering guide. Public uploads, inference and administrator workflows are now disabled. Read [the showcase architecture](SHOWCASE_ARCHITECTURE.md) for the current public boundary. Offline distribution is not yet released.
+
 # Vercel deployment
 
 Target project: **dockument-ai**, account **dansonofbass-projects**. Vercel Services beta runs Next.js and the existing FastAPI core together. Root `vercel.json` defines frontend/backend services and a private backend URL binding. All public ingress reaches Next; its bounded same-origin BFF forwards to FastAPI. Every private backend endpoint independently authenticates the session. No permanent hosted worker is assumed. Hosted tasks run bounded units with PostgreSQL checkpoints and optional browser orchestration. See https://vercel.com/docs/services and https://vercel.com/docs/functions/limitations.

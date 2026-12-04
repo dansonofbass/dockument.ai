@@ -1,3 +1,5 @@
+> Historical/preserved V3 engineering guide. Public uploads, inference and administrator workflows are now disabled. Read [the showcase architecture](SHOWCASE_ARCHITECTURE.md) for the current public boundary. Offline distribution is not yet released.
+
 # Public document workflow
 
 Open https://dockument-ai.vercel.app/documents . Select a provider, enter your own masked API key and test the connection. Choose a verified eligible model; Free models only is enabled by default. The key remains in browser memory and is transmitted only to the same-origin provider proxy. It is never replaced with an owner key.

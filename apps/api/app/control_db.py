@@ -8,6 +8,24 @@ from sqlalchemy.orm import Mapped, mapped_column
 from .db import Base, now
 
 
+class EarlyAccessRequest(Base):
+    """Private onboarding records. No public listing or lookup route exists."""
+
+    __tablename__ = "early_access_requests"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    email: Mapped[str] = mapped_column(String(254), unique=True)
+    payload: Mapped[dict] = mapped_column(JSON)
+    consent_version: Mapped[str] = mapped_column(String(30))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class EarlyAccessThrottle(Base):
+    __tablename__ = "early_access_throttles"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    count: Mapped[int] = mapped_column(Integer)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
 class AdminSession(Base):
     __tablename__ = "admin_sessions"
     token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
