@@ -1,4 +1,31 @@
-import { performance as p } from "@/lib/performance";
+import {
+  performanceConfiguration,
+  verifiedPerformance,
+} from "@/lib/performance";
+import { VerifiedPerformanceComparison } from "./verified-performance";
 export function PerformanceComparison() {
-  return <div className="performance-comparison"><p className="caption">{p.evaluationStatus}</p><div className="benchmark-bars">{[[p.baselineModel,p.baselineScore],[p.currentModel,p.currentScore]].map(([name,score]) => <div key={name}><div className="benchmark-label"><span>{name}</span><strong>{Number(score).toFixed(2)}% <small>{p.metric}</small></strong></div><div className="benchmark-track"><span style={{width:`${score}%`}} /></div></div>)}</div><p className="benchmark-delta"><strong>+{p.absoluteImprovement.toFixed(2)} percentage points</strong><span>{p.relativeImprovement?.toFixed(2)}% relative improvement</span></p><p className="caption">{p.provenance} This is not a final independent test result or general contract analysis accuracy.</p></div>;
+  const comparison = verifiedPerformance(performanceConfiguration);
+  if (comparison)
+    return <VerifiedPerformanceComparison comparison={comparison} />;
+  return (
+    <div className="performance-comparison benchmark-pending">
+      <div className="benchmark-seal" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor">
+          <path d="M12 34V23m12 11V15m12 19V7" strokeWidth="3" />
+          <path d="M5 40h38" strokeOpacity=".35" />
+        </svg>
+      </div>
+      <div>
+        <p className="eyebrow">EVIDENCE BEFORE NUMBERS</p>
+        <h3>Verified comparison pending.</h3>
+        <p>
+          Matched Presence F1 scores and measured improvements will appear here
+          once validation is complete.
+        </p>
+        <span className="caption">
+          Clause-presence detection. Not general contract analysis accuracy.
+        </span>
+      </div>
+    </div>
+  );
 }

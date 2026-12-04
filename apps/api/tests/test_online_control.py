@@ -150,7 +150,7 @@ def test_production_fails_closed(monkeypatch):
     monkeypatch.setenv("APP_ENV", "production")
     assert auth.readiness()[0] is False
     with TestClient(app) as client:
-        assert client.get("/api/v1/admin/overview").status_code == 503
+        assert client.get("/api/v1/admin/overview").status_code == 410
 
 
 @pytest.mark.parametrize("provider", ["gemini", "groq", "openrouter"])

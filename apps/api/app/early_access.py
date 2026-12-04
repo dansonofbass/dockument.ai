@@ -22,8 +22,11 @@ from .db import DATABASE_URL, Session, now
 
 router = APIRouter()
 DEPLOYMENTS = Literal[
-    "Personal offline installation", "Company-managed infrastructure", "On-premises deployment",
-    "Evaluation and research", "Other",
+    "Personal offline installation",
+    "Company-managed infrastructure",
+    "On-premises deployment",
+    "Evaluation and research",
+    "Other",
 ]
 
 
@@ -35,16 +38,27 @@ class EarlyAccessInput(BaseModel):
     role: str = Field(min_length=2, max_length=100)
     use_case: str = Field(min_length=10, max_length=1000)
     deployment: DEPLOYMENTS
-    purpose: Literal["Join early access", "Request product information", "Send a message", "Evaluate the offline product"]
+    purpose: Literal[
+        "Join early access", "Request product information", "Send a message", "Evaluate the offline product"
+    ]
     message: str = Field(default="", max_length=2000)
     consent: Literal[True]
     website: str = Field(default="", max_length=200)
+
+    @field_validator("consent", mode="before")
+    @classmethod
+    def explicit_consent(cls, value):
+        if value is not True:
+            raise ValueError("Explicit consent is required")
+        return value
 
     @field_validator("email")
     @classmethod
     def email_address(cls, value):
         value = value.lower()
-        if not re.fullmatch(r"[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,63}", value):
+        if not re.fullmatch(
+            r"[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,63}", value
+        ):
             raise ValueError("Enter a valid email address")
         if ".." in value or len(value.split("@")[0]) > 64:
             raise ValueError("Enter a valid email address")
@@ -68,25 +82,35 @@ def rate_limit(request: Request, email: str):
     exceeded = False
     with Session.begin() as db:
         for scope, value, limit in [("peer", ip, 30), ("email", email, 3)]:
-            key = hmac.new(secret.encode(), f"early-access:{scope}:{value}".encode(), hashlib.sha256).hexdigest()
+            key = hmac.new(
+                secret.encode(), f"early-access:{scope}:{value}".encode(), hashlib.sha256
+            ).hexdigest()
             statement = insert(EarlyAccessThrottle).values(id=key, count=1, expires_at=deadline)
-            statement = statement.on_conflict_do_update(
+            upsert = statement.on_conflict_do_update(
                 index_elements=[EarlyAccessThrottle.id],
                 set_={
-                    "count": case((EarlyAccessThrottle.expires_at <= moment, 1), else_=EarlyAccessThrottle.count + 1),
-                    "expires_at": case((EarlyAccessThrottle.expires_at <= moment, deadline), else_=EarlyAccessThrottle.expires_at),
+                    "count": case(
+                        (EarlyAccessThrottle.expires_at <= moment, 1), else_=EarlyAccessThrottle.count + 1
+                    ),
+                    "expires_at": case(
+                        (EarlyAccessThrottle.expires_at <= moment, deadline),
+                        else_=EarlyAccessThrottle.expires_at,
+                    ),
                 },
             ).returning(EarlyAccessThrottle.count)
-            exceeded |= (db.scalar(statement) or 0) > limit
+            exceeded |= (db.scalar(upsert) or 0) > limit
     if exceeded:
-        raise HTTPException(429, "Too many requests. Please try again in 15 minutes.", headers={"Retry-After": "900"})
+        raise HTTPException(
+            429, "Too many requests. Please try again in 15 minutes.", headers={"Retry-After": "900"}
+        )
 
 
 @router.post("/api/v1/early-access", status_code=202)
 def submit(request: Request, body: EarlyAccessInput):
     validate_origin(request)
     if production() and (
-        not DATABASE_URL.startswith("postgresql") or len(os.getenv("AUTH_SECRET", "")) < 32
+        not DATABASE_URL.startswith("postgresql")
+        or len(os.getenv("AUTH_SECRET", "")) < 32
         or len(set(os.getenv("AUTH_SECRET", ""))) < 12
         or not os.getenv("APP_BASE_URL", "").startswith("https://")
     ):
@@ -97,14 +121,22 @@ def submit(request: Request, body: EarlyAccessInput):
         rate_limit(request, body.email)
         insert = pg_insert if DATABASE_URL.startswith("postgresql") else sqlite_insert
         with Session.begin() as db:
-            db.execute(insert(EarlyAccessRequest).values(
-                id=str(uuid4()), email=body.email,
-                payload=body.model_dump(exclude={"email", "website", "consent"}),
-                consent_version="2026-12-04", created_at=now(),
-            ).on_conflict_do_nothing(index_elements=[EarlyAccessRequest.email]))
+            db.execute(
+                insert(EarlyAccessRequest)
+                .values(
+                    id=str(uuid4()),
+                    email=body.email,
+                    payload=body.model_dump(exclude={"email", "website", "consent"}),
+                    consent_version="2026-12-04",
+                    created_at=now(),
+                )
+                .on_conflict_do_nothing(index_elements=[EarlyAccessRequest.email])
+            )
     except SQLAlchemyError as exc:
         # No request data or database exception details are returned or logged.
         raise HTTPException(503, "Registration is temporarily unavailable. Please try again later.") from exc
     # Identical response for duplicates prevents address enumeration. First submission
     # is retained unchanged; no unauthenticated overwrite by someone knowing an email.
-    return {"message": "Your request has been received. If this email is already registered, your original request is retained."}
+    return {
+        "message": "Your request has been received. If this email is already registered, your original request is retained."
+    }

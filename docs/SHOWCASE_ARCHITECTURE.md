@@ -16,7 +16,7 @@ Only server-side credentials configure database/storage. No AI keys, NEXT_PUBLIC
 
 Offline distribution, approved local model packaging and hardware requirements remain unpublished. The existing V3 language-model adapters use approved online APIs, and the current public showcase cannot reach them. Local native/OCR parsing and evidence/review systems remain intact. No local LLM execution or download is started.
 
-The preliminary owner-supplied benchmark scores (89.54%, 92.67% Presence F1) are stored in a typed module and labelled as owner-reported pending matched artifact verification. Derived differences are 3.13 percentage points and approximately 3.50% relative improvement. The conflicting requested 14.13/14.94 figures and unsupported 32% claim are not published. Private evaluation report contents are not copied into public assets.
+The typed performance configuration separates a 14% relative Presence F1 research target from measured benchmarks. No verified matched comparison is currently configured: unvalidated owner-reported scores are withheld from the public landing and evaluation documentation. A verified benchmark must include valid baseline/model scores, reviewed report reference, run IDs, verification date and scope. Relative and absolute improvements are calculated from measured scores, never from the target. Once verified, viewport-triggered counters/bars and a prominent measured percentage appear, with stable accessible values and reduced-motion alternatives. Private evaluation report contents are not copied into public assets.
 
 ## Deployment
 

@@ -1,2 +1,4 @@
 import { notFound } from "next/navigation";
-export default function ClosedAdmin() { notFound(); }
+export default function ClosedAdmin() {
+  notFound();
+}
