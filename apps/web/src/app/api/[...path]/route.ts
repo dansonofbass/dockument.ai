@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { publicEndpoint } from "@/lib/showcase-policy";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
@@ -7,6 +8,8 @@ async function proxy(
   context: { params: Promise<{ path: string[] }> },
 ) {
   const parts = (await context.params).path;
+  if (!publicEndpoint(parts, request.method))
+    return Response.json({ detail: "This product showcase does not accept contracts or run analysis." }, { status: 410 });
   if (parts.some((p) => !/^[a-zA-Z0-9_-]+$/.test(p)))
     return Response.json({ detail: "Invalid API path" }, { status: 400 });
   const endpoint =

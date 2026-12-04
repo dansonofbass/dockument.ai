@@ -1,2 +1,1 @@
-import ByokWorkspace from "@/components/byok-workspace";
-export default function Documents(){return <ByokWorkspace/>}
+import { redirect } from "next/navigation"; export default function SampleRoute() { redirect("/demo"); }

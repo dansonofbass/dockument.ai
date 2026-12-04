@@ -35,6 +35,8 @@ def authorize(
     authorization: str | None = Header(default=None),
     origin: str | None = Header(default=None),
 ):
+    if request.url.path == "/api/v1/early-access":
+        return  # Validated, origin-checked and durably throttled by its own handler.
     if request.url.path.startswith(("/api/v1/public/", "/api/v1/auth/", "/api/v1/admin/")):
         return  # New routes independently enforce their own explicit policy.
     allowed = {os.getenv("APP_BASE_URL", "http://localhost:3000").rstrip("/")}
@@ -95,6 +97,12 @@ async def invalid_request(request: Request, error: RequestValidationError):
 
 @app.middleware("http")
 async def bounded_control_requests(request: Request, call_next):
+    # Production is always a showcase. Local developers must explicitly opt in
+    # to the preserved engine; API tokens/admin cookies cannot bypass this boundary.
+    if (production() or enabled("SHOWCASE_ONLY", True)) and request.url.path not in {
+        "/api/v1/health", "/api/v1/early-access"
+    }:
+        return JSONResponse(status_code=410, content={"detail": "Analysis is unavailable on the public showcase"})
     limit = 4 * 1024**2 if hosted() else 21 * 1024**2
     try:
         if int(request.headers.get("content-length", "0")) > limit:
