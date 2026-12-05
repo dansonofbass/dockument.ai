@@ -8,7 +8,7 @@ export const contentType = "image/png";
 export default async function SocialPreview() {
   const [font, logo] = await Promise.all([
     readFile(path.join(process.cwd(), "public/fonts/Ubuntu-Regular.ttf")),
-    readFile(path.join(process.cwd(), "public/brand/logo-mark.svg")),
+    readFile(path.join(process.cwd(), "public/brand/logo-horizontal.png")),
   ]);
   return new ImageResponse(
     <div
@@ -26,15 +26,21 @@ export default async function SocialPreview() {
       }}
     >
       <div
-        style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 36 }}
+        style={{
+          display: "flex",
+          alignItems: "center",
+          alignSelf: "flex-start",
+          padding: 8,
+          borderRadius: 8,
+          background: "#f3f1ed",
+        }}
       >
         <img
-          src={`data:image/svg+xml;base64,${logo.toString("base64")}`}
+          src={`data:image/png;base64,${logo.toString("base64")}`}
           alt=""
-          width={46}
-          height={46}
+          width={240}
+          height={80}
         />
-        dockument.ai
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         <div style={{ fontSize: 66, lineHeight: 1.12 }}>

@@ -1,14 +1,18 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import { BrandLogo } from "./brand-logo";
 export function Navigation() {
   const [open, setOpen] = useState(false);
   return (
     <header className="site-header">
       <div className="nav-inner wrap">
-        <Link href="/" className="brand" onClick={() => setOpen(false)}>
-          <img src="/brand/logo-mark.svg" width="32" height="32" alt="" />
-          dockument<span>.ai</span>
+        <Link
+          href="/"
+          className="brand brand-lockup"
+          onClick={() => setOpen(false)}
+        >
+          <BrandLogo />
         </Link>
         <button
           className="menu-toggle"

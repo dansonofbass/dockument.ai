@@ -2547,3 +2547,29 @@ select {
     font-size: 0.88rem;
   }
 }
+
+/* Owner-supplied duck lockup and favicon, preserved without artwork edits. */
+.brand-lockup {
+  width: max-content;
+  flex-shrink: 0;
+  padding: 0 8px;
+  background: #f3f1ed;
+  border: 1px solid #ffffff28;
+  border-radius: 6px;
+  line-height: 1;
+}
+.brand-image {
+  display: block;
+  width: 210px;
+  height: 70px;
+  object-fit: contain;
+}
+@media (max-width: 600px) {
+  .brand-lockup {
+    padding: 0 6px;
+  }
+  .brand-image {
+    width: 168px;
+    height: 56px;
+  }
+}

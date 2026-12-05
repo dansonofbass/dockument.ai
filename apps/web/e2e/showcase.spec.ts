@@ -1,6 +1,35 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFile } from "node:fs/promises";
+
+test("supplied duck logo and favicon are used without changing the artwork", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/");
+  for (const area of ["header", "footer"]) {
+    const logo = page.locator(`${area} .brand-image`);
+    await expect(logo).toHaveAttribute("src", "/brand/logo-horizontal.png");
+    await expect(logo).toHaveAttribute("alt", "dockument.ai");
+    expect(
+      await logo.evaluate(
+        (img: HTMLImageElement) => img.complete && img.naturalWidth === 2172,
+      ),
+    ).toBe(true);
+  }
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute(
+    "href",
+    "/brand/favicon-duck.png",
+  );
+  for (const asset of ["logo-horizontal.png", "favicon-duck.png"]) {
+    const response = await request.get("/brand/" + asset);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toContain("image/png");
+    expect(await response.body()).toEqual(
+      await readFile("public/brand/" + asset),
+    );
+  }
+});
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { VerifiedPerformanceComparison } from "../src/components/verified-performance";

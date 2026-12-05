@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Navigation } from "@/components/navigation";
+import { BrandLogo } from "@/components/brand-logo";
 import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://dockument.ai"),
@@ -10,7 +11,15 @@ export const metadata: Metadata = {
   },
   description:
     "Explore privacy-first contract intelligence, evidence-grounded extraction, structured legal insights, and local deployment with dockument.ai.",
-  icons: { icon: "/brand/favicon.svg" },
+  icons: {
+    icon: {
+      url: "/brand/favicon-duck.png",
+      type: "image/png",
+      sizes: "1254x1254",
+    },
+    shortcut: "/brand/favicon-duck.png",
+    apple: "/brand/favicon-duck.png",
+  },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -40,9 +49,8 @@ export default function Layout({
         <main id="main">{children}</main>
         <footer className="wrap site-footer">
           <div className="footer-lead">
-            <Link className="brand" href="/">
-              <img src="/brand/logo-mark.svg" width="30" height="30" alt="" />
-              dockument<span>.ai</span>
+            <Link className="brand brand-lockup" href="/">
+              <BrandLogo />
             </Link>
             <p>
               Your contracts. Your infrastructure.
