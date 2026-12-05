@@ -1,9 +1,9 @@
-/** Exact owner-supplied lockup; the light surface preserves its dark lettering. */
+/** Exact transparent owner-supplied lockup, without an added background. */
 export function BrandLogo() {
   return (
     <img
       className="brand-image"
-      src="/brand/logo-horizontal.png"
+      src="/brand/logo-transparent.png"
       width={210}
       height={70}
       alt="dockument.ai"

@@ -8,7 +8,7 @@ export const contentType = "image/png";
 export default async function SocialPreview() {
   const [font, logo] = await Promise.all([
     readFile(path.join(process.cwd(), "public/fonts/Ubuntu-Regular.ttf")),
-    readFile(path.join(process.cwd(), "public/brand/logo-horizontal.png")),
+    readFile(path.join(process.cwd(), "public/brand/logo-transparent.png")),
   ]);
   return new ImageResponse(
     <div
@@ -30,9 +30,6 @@ export default async function SocialPreview() {
           display: "flex",
           alignItems: "center",
           alignSelf: "flex-start",
-          padding: 8,
-          borderRadius: 8,
-          background: "#f3f1ed",
         }}
       >
         <img
@@ -40,6 +37,7 @@ export default async function SocialPreview() {
           alt=""
           width={240}
           height={80}
+          style={{ objectFit: "cover", objectPosition: "center" }}
         />
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>

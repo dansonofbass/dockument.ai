@@ -9,19 +9,26 @@ test("supplied duck logo and favicon are used without changing the artwork", asy
   await page.goto("/");
   for (const area of ["header", "footer"]) {
     const logo = page.locator(`${area} .brand-image`);
-    await expect(logo).toHaveAttribute("src", "/brand/logo-horizontal.png");
+    await expect(logo).toHaveAttribute("src", "/brand/logo-transparent.png");
     await expect(logo).toHaveAttribute("alt", "dockument.ai");
     expect(
       await logo.evaluate(
-        (img: HTMLImageElement) => img.complete && img.naturalWidth === 2172,
+        (img: HTMLImageElement) => img.complete && img.naturalWidth === 1672,
       ),
     ).toBe(true);
+    const background = await logo
+      .locator("..")
+      .evaluate((el) => ({
+        color: getComputedStyle(el).backgroundColor,
+        border: getComputedStyle(el).borderTopWidth,
+      }));
+    expect(background).toEqual({ color: "rgba(0, 0, 0, 0)", border: "0px" });
   }
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute(
     "href",
     "/brand/favicon-duck.png",
   );
-  for (const asset of ["logo-horizontal.png", "favicon-duck.png"]) {
+  for (const asset of ["logo-transparent.png", "favicon-duck.png"]) {
     const response = await request.get("/brand/" + asset);
     expect(response.status()).toBe(200);
     expect(response.headers()["content-type"]).toContain("image/png");

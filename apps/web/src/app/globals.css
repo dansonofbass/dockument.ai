@@ -2552,21 +2552,21 @@ select {
 .brand-lockup {
   width: max-content;
   flex-shrink: 0;
-  padding: 0 8px;
-  background: #f3f1ed;
-  border: 1px solid #ffffff28;
-  border-radius: 6px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
   line-height: 1;
 }
 .brand-image {
   display: block;
   width: 210px;
   height: 70px;
-  object-fit: contain;
+  object-fit: cover;
 }
 @media (max-width: 600px) {
   .brand-lockup {
-    padding: 0 6px;
+    padding: 0;
   }
   .brand-image {
     width: 168px;
